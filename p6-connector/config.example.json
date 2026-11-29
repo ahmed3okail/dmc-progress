@@ -1,0 +1,9 @@
+{
+  "mode": "eppm",
+  "projects": [
+    { "p6": "PRJ-001", "region": "nc", "opening": true },
+    { "p6": "PRJ-002" }
+  ],
+  "pull": { "opening": true },
+  "push": { "enabled": false, "overwriteHigher": false }
+}
