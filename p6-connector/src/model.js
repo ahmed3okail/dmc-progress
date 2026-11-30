@@ -6,6 +6,7 @@
 // xerRows, p6Disc, p6NameDisc) so a live sync gives exactly the same result as
 // uploading the .xer file on the Import screen, using the same saved choices
 // (app_settings key `p6map:<project code>`).
+import { inflateSync } from 'node:zlib';
 
 export const ENG = ['CIV', 'ARC', 'LND', 'MEC', 'ELE'];
 const ALIAS = { CIVIL: 'CIV', ARCH: 'ARC', ARCHITECTURAL: 'ARC', MECH: 'MEC', MECHANICAL: 'MEC', ELEC: 'ELE', ELECTRICAL: 'ELE', LAND: 'LND', LANDSCAPE: 'LND' };
@@ -26,8 +27,19 @@ export function p6Disc(v) {
 export function p6NameDisc(n) { const m = P6_NAME.find(([re]) => re.test(String(n || ''))); return m ? m[1] : ''; }
 
 // Working weekdays (0=Sun…6=Sat) from a P6 calendar's clndr_data
+// The P6 database keeps clndr_data as a BLOB (sometimes zlib-compressed); an .xer has it as text.
+export function calText(d) {
+  if (d == null) return '';
+  if (typeof d === 'string') return d;
+  if (d instanceof Uint8Array || (d && d.buffer instanceof ArrayBuffer)) {
+    let b = Buffer.from(d.buffer ? new Uint8Array(d.buffer, d.byteOffset || 0, d.byteLength) : d);
+    if (b[0] === 0x78) { try { b = inflateSync(b); } catch { /* not compressed */ } }
+    const t = b.toString('utf8'); return t.includes('DaysOfWeek') ? t : b.toString('utf16le');
+  }
+  return String(d);
+}
 export function calWD(d) {
-  d = String(d || ''); const i = d.indexOf('DaysOfWeek'); if (i < 0) return '';
+  d = calText(d); const i = d.indexOf('DaysOfWeek'); if (i < 0) return '';
   let seg = d.slice(i); const j = seg.search(/VIEW|Exceptions/); if (j > 0) seg = seg.slice(0, j);
   const pos = []; for (let n = 1; n <= 7; n++) { const m = new RegExp('\\(0\\|\\|' + n + '\\(\\)\\(').exec(seg); pos.push(m ? m.index : -1); }
   if (pos.some(x => x < 0)) return '';
@@ -64,13 +76,15 @@ export function buildModel(T) {
   });
   (T.PROJCOST || []).forEach(x => { const c = Number(x.target_cost) || 0; if (c > 0) cost[x.task_id] = (cost[x.task_id] || 0) + c; });
   const pathOf = id => { const out = []; let w = wbs[id], n = 0; while (w && w.proj_node_flag !== 'Y' && n < 30) { out.unshift(w.wbs_name || w.wbs_short_name); w = wbs[w.parent_wbs_id]; n++; } return out; };
-  const cal = {}; (T.CALENDAR || []).forEach(c => { cal[c.clndr_id] = calWD(c.clndr_data); });
+  const cal = {}, calN = {}, calS = {}; (T.CALENDAR || []).forEach(c => { cal[c.clndr_id] = calWD(c.clndr_data); calN[c.clndr_id] = c.clndr_name || String(c.clndr_id); if (!cal[c.clndr_id]) calS[c.clndr_id] = calText(c.clndr_data).replace(/\s+/g, ' ').slice(0, 160); });
   const pc = {};
   proj.forEach(p => {
     const root = (T.PROJWBS || []).find(w => w.proj_id === p.proj_id && w.proj_node_flag === 'Y');
-    const cn = {}; (T.TASK || []).forEach(x => { if (x.proj_id === p.proj_id && x.clndr_id) cn[x.clndr_id] = (cn[x.clndr_id] || 0) + 1; });
+    // the calendar most construction activities use (milestones and engineering / procurement / T&C don't count)
+    const cn = {}; (T.TASK || []).forEach(x => { if (x.proj_id === p.proj_id && x.clndr_id && !P6_SKIP[x.task_type] && !P6_PHASE.test(pathOf(x.wbs_id).join(' '))) cn[x.clndr_id] = (cn[x.clndr_id] || 0) + 1; });
     const top = Object.keys(cn).sort((a, b) => cn[b] - cn[a])[0] || p.clndr_id;
-    pc[p.proj_id] = { key: p.proj_id, code: p.proj_short_name, name: root ? root.wbs_name : (p.proj_name || p.proj_short_name), wd: p.work_days || cal[top] || cal[p.clndr_id] || '', dataDate: d10(p.last_recalc_date || p.next_data_date || '') };
+    pc[p.proj_id] = { key: p.proj_id, code: p.proj_short_name, name: root ? root.wbs_name : (p.proj_name || p.proj_short_name), wd: p.work_days || cal[top] || cal[p.clndr_id] || '', dataDate: d10(p.last_recalc_date || p.next_data_date || ''),
+      cals: Object.keys(cn).sort((a, b) => cn[b] - cn[a]).map(id => ({ id, name: calN[id] || id, wd: cal[id] || '', n: cn[id], read: id in cal, sample: calS[id] || '' })) };
   });
   const byId = {}, all = T.TASK || []; all.forEach(x => byId[x.task_id] = x);
   const preds = {};

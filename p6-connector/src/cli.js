@@ -36,7 +36,9 @@ async function peek(env) {
     const m = buildModel(await p6.readProject(code)), g = guessMap(m);
     const r = toInjaz(m, Object.assign({}, g, { region: 'test' }), code, { project: null, acts: new Map() });
     const P = m.projects.find(p => p.code === code);
-    console.log(`\nProject ${code} "${P.name}"  working days: ${P.wd || '(all 7)'}  data date: ${P.dataDate || '-'}`);
+    console.log(`\nProject ${code} "${P.name}"  working days: ${P.wd ? P.wd.split('').map(i => ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][i]).join(' ') : '(all 7)'}  data date: ${P.dataDate || '-'}`);
+    const DN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], wdTxt = w => w ? DN.filter((_, i) => w.includes(String(i))).join(' ') : 'all 7 days (or not readable)';
+    (P.cals || []).forEach(c => { console.log(`  calendar "${c.name}": ${c.n} activities, working days: ${c.read ? wdTxt(c.wd) : 'calendar not found'}`); if (c.read && !c.wd && c.sample) console.log(`    data starts: ${c.sample}`); });
     console.log(`  activities read: ${m.tasks.length + m.skipped}  milestones/LOE/summary skipped: ${m.skipped}  relationships: ${m.rels}`);
     console.log(`  activity code types: ${m.types.map(t => t.name).join(', ') || '(none)'}`);
     const src = v => !v ? '-' : v === 'n:' ? 'activity name' : v.startsWith('w:') ? 'WBS level ' + v.slice(2) : 'code "' + ((m.types.find(t => t.id === v.slice(2)) || {}).name || v) + '"';
