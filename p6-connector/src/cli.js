@@ -39,7 +39,14 @@ async function peek(env) {
     console.log(`\nProject ${code} "${P.name}"  working days: ${P.wd || '(all 7)'}  data date: ${P.dataDate || '-'}`);
     console.log(`  activities read: ${m.tasks.length + m.skipped}  milestones/LOE/summary skipped: ${m.skipped}  relationships: ${m.rels}`);
     console.log(`  activity code types: ${m.types.map(t => t.name).join(', ') || '(none)'}`);
-    console.log(`  guessed: discipline from ${g.disc}  zone ${g.zone || '-'}  building ${g.bldg || '-'}  type ${g.btype || '-'}  weight ${g.wb}`);
+    const src = v => !v ? '-' : v === 'n:' ? 'activity name' : v.startsWith('w:') ? 'WBS level ' + v.slice(2) : 'code "' + ((m.types.find(t => t.id === v.slice(2)) || {}).name || v) + '"';
+    console.log(`  guessed:  discipline = ${src(g.disc)}  |  zone = ${src(g.zone)}  |  building = ${src(g.bldg)}  |  building type = ${src(g.btype)}  |  weight = ${g.wb}`);
+    const cnt = (a, k) => Object.entries(a.reduce((o, x) => (o[x[k]] = (o[x[k]] || 0) + 1, o), {})).sort((a, b) => b[1] - a[1]);
+    console.log(`  by discipline: ${cnt(r.activities, 'discipline').map(([k, n]) => k + ' ' + n).join(', ')}`);
+    console.log(`  buildings: ${cnt(r.activities, 'building').length}  (e.g. ${cnt(r.activities, 'building').slice(0, 5).map(x => x[0]).join(', ')})`);
+    const why = cnt(r.skipped, 'why'), errs = {}; r.invalid.forEach(x => x.errors.forEach(e => errs[e] = (errs[e] || 0) + 1));
+    if (why.length) console.log(`  left out: ${why.map(([k, n]) => k + ' ' + n).join(', ')}`);
+    if (r.invalid.length) console.log(`  errors: ${Object.entries(errs).map(([k, n]) => k + ' ' + n).join(', ')}`);
     console.log(`  → would import ${r.activities.length}, left out ${r.skipped.length}, with errors ${r.invalid.length}, opening balances ${r.opening.length}`);
     const q = v => { v = v == null ? '' : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
     const cols = ['status', 'note', 'code', 'name', 'discipline', 'zone', 'building_type', 'building', 'wbs', 'planned_start', 'planned_finish', 'weight', 'pct_type', 'p6_pct', 'actual_start', 'actual_finish', 'predecessors'];

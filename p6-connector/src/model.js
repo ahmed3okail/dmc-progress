@@ -92,8 +92,9 @@ export function buildModel(T) {
 
 // Best guess when the project has no saved choices yet (same as the app's xerGuess)
 export function guessMap(m) {
-  const f = re => { const x = m.types.find(t => re.test(t.name)); return x ? 'c:' + x.id : ''; };
-  const g = { disc: f(/discipl|trade|disc\b|تخصص/i), zone: f(/zone|area|phase|منطق|زون/i), bldg: f(/build|plot|block|villa|unit|مبنى|قطع|عمار/i), btype: f(/type|model|نوع/i), dmap: {} };
+  const f = (re, not) => { const x = m.types.find(t => re.test(t.name) && !(not && not.test(t.name))); return x ? 'c:' + x.id : ''; };
+  // "Building Types" is the building type, "Building Numbers" the building — don't mix them up
+  const g = { disc: f(/discipl|trade|disc\b|تخصص/i), zone: f(/zone|area|phase|منطق|زون/i), bldg: f(/build|plot|block|villa|unit|مبنى|قطع|عمار/i, /type|model|نوع|نموذج/i), btype: f(/type|model|نوع/i), dmap: {} };
   if (!g.disc) { const x = m.types.find(t => t.vals.length && t.vals.filter(v => p6Disc(v)).length >= t.vals.length / 2); if (x) g.disc = 'c:' + x.id; }
   if (!g.disc) { for (let n = 1; n <= 3 && !g.disc; n++) { const v = uniq(m.tasks.map(t => t.wbs[n - 1]).filter(Boolean)); const hit = v.map(p6Disc).filter(Boolean); if (v.length > 1 && hit.length >= v.length * 0.6 && uniq(hit).length > 1) g.disc = 'w:' + n; } }
   if (!g.disc) g.disc = 'n:';
