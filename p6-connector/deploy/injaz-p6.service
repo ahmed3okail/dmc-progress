@@ -1,0 +1,9 @@
+[Unit]
+Description=Injaz <-> Primavera P6 sync (one run)
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=injaz
+WorkingDirectory=/opt/injaz-p6
+ExecStart=/usr/bin/node --no-warnings src/cli.js sync

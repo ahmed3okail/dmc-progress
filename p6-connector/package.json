@@ -1,0 +1,18 @@
+{
+  "name": "injaz-p6-connector",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Direct link between Injaz and Primavera P6 (EPPM REST API or P6 Professional database)",
+  "type": "module",
+  "engines": { "node": ">=22.5" },
+  "bin": { "injaz-p6": "src/cli.js" },
+  "scripts": {
+    "test": "node --test --no-warnings test/*.test.js",
+    "check": "node --no-warnings src/cli.js check",
+    "sync": "node --no-warnings src/cli.js sync"
+  },
+  "optionalDependencies": {
+    "mssql": "^11.0.1",
+    "oracledb": "^6.6.0"
+  }
+}
