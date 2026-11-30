@@ -46,7 +46,8 @@ export async function openDb(env) {
 
   return {
     kind,
-    async listProjects() { return q(`select proj_id, proj_short_name from ${T('PROJECT')} where 1=1${live}`); },
+    // real projects only (P6 keeps EPS nodes in PROJECT with project_flag = 'N')
+    async listProjects() { try { return await q(`select proj_id, proj_short_name from ${T('PROJECT')} where project_flag = 'Y'${live}`); } catch { return q(`select proj_id, proj_short_name from ${T('PROJECT')} where 1=1${live}`); } },
     // All P6 tables for one project, filtered to what that project uses
     async readProject(code) {
       const P = await q(`select * from ${T('PROJECT')} where proj_short_name = ?${live}`, [code]);
