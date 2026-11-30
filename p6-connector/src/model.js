@@ -13,6 +13,8 @@ const ALIAS = { CIVIL: 'CIV', ARCH: 'ARC', ARCHITECTURAL: 'ARC', MECH: 'MEC', ME
 const P6_DISC = [[/^(st|cv|ci|sc|str)$|^(st|cv|str)[-_ .]|civil|structur|concrete|إنشائ|مدني/i, 'CIV'], [/^(ar|fi)$|^ar[-_ .]|archit|finishing|معمار|تشطيب/i, 'ARC'], [/^(la|ls|lnd)$|landsc|لاندس|زراع/i, 'LND'], [/^(me|mp|pl|hv|fp|ff)$|^(me|mp)[-_ .]|mechan|plumb|hvac|ميكان|صحي|تكييف/i, 'MEC'], [/^(el|lv|ec)$|^el[-_ .]|electr|كهرب/i, 'ELE']];
 const P6_NAME = [[/landscap|irrigat|planting|hardscape|softscape|lawn|لاندسكيب|زراع|\bري\b/i, 'LND'], [/plumb|drain|sanitar|hvac|duct|chiller|pump|fire.?fight|sprinkler|water supply|pipe|mechanical|\bac\b|صحي|تكييف|مكافحة|مواسير|صرف|تغذية|ميكان/i, 'MEC'], [/electr|lighting|cable|panel|socket|switch|earthing|lightning|fire alarm|cctv|low current|\bdb\b|كهرب|إنارة|انارة|كابل|لوح/i, 'ELE'], [/block|masonry|plaster|paint|til(e|ing)|ceramic|marble|porcelain|door|window|alumin|gypsum|ceiling|screed|insulat|waterproof|cladding|finish|joinery|skirting|مباني|محار|دهان|بلاط|سيراميك|رخام|بورسلين|أبواب|ابواب|شباب|ألومنيوم|الومنيوم|جبس|عزل|تشطيب/i, 'ARC'], [/excavat|backfill|concrete|footing|foundation|column|slab|beam|rebar|formwork|reinforc|pile|raft|\bpc\b|\brc\b|stair|structur|shoring|حفر|ردم|خرسان|قواعد|أعمدة|اعمدة|سقف|بلاطة|حديد|شدات|سلم/i, 'CIV']];
 export const P6_PHASE = /engineer|design|procure|submittal|testing|commission|handover|hand over|t\s*&\s*c\b|تصميم|توريد|اختبار|تشغيل|تسليم|هندس/i;
+const NOT_SITE = /provis\w*\s*sum|\bIPCs?\b|price variance|processing fee|steel deduction|take ?off amount|additional scope|مبلغ احتياطي|مستخلص|فروق? أسعار/i;
+const SNAG = /snag|ملاحظات التسليم/i;
 const P6_SKIP = { TT_Mile: 1, TT_FinMile: 1, TT_LOE: 1, TT_WBS: 1 };
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -155,7 +157,10 @@ export function toInjaz(m, g, p6code, existing) {
   for (const t of tasks) {
     const fx = FX[t.code] || {};
     const dv = g.disc ? srcVal(t, g.disc) : '';
-    const known = fx.eng || g.dmap[dv] || p6Disc(dv), eng = known || g.ddef || '';
+    const known = fx.eng || g.dmap[dv] || p6Disc(dv);
+    // activities with no discipline code: money lines are not site work, snagging goes to Architectural (Ahmed 2026-11-30)
+    if (!known && NOT_SITE.test(t.name)) { skipped.push({ code: t.code, why: 'not site work (provisional sum / financial)' }); continue; }
+    const eng = known || (SNAG.test(t.name) ? 'ARC' : '') || g.ddef || '';
     const ph = P6_PHASE.test(t.wbs.join(' '));
     if (fx.skip) { skipped.push({ code: t.code, why: 'manual' }); continue; }
     if (eng === 'NON') { skipped.push({ code: t.code, why: 'not ours' }); continue; }
