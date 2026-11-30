@@ -64,3 +64,16 @@ Loop safety: after the first pull, P6 progress is never pulled again (Injaz is t
 
 ## Tests
 `npm test` runs 7 tests against a fake EPPM API, a P6-layout SQLite database, and an in-memory Injaz. They cover the mapping, opening balance, dry run, required region, the role check, push rules (only new, never lower, never twice), duration-type remaining days, and the DB write-back.
+
+## Try it first on a stand-alone P6 (read only, on your own PC)
+`peek` reads P6 only. It doesn't sign in to Injaz and writes nothing to P6.
+1. Close P6. Copy its database file (P6 18+ stand-alone = a SQLite `.db` file; the login screen › Database › "…" shows its path) to a test folder.
+2. Install Node.js 22.5 or newer (the LTS from nodejs.org), then download this branch as a ZIP and unzip it.
+3. In `p6-connector`, run:
+   ```
+   node --no-warnings src/cli.js peek --file "C:\P6-test\copy.db"
+   node --no-warnings src/cli.js peek --file "C:\P6-test\copy.db" --project <code>
+   ```
+4. Open `peek-<code>.csv` in Excel. It shows each activity with its guessed discipline, building, dates, weight, P6 %, and the activities left out or with errors. Compare it with P6.
+
+Older stand-alone installs (P6 ≤ 17) use Oracle XE or SQL Server Express instead of SQLite. For those, use `P6_DB_KIND` and the related settings in `.env` instead of `--file`.

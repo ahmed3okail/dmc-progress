@@ -16,7 +16,7 @@ const chunk = (a, n) => { const out = []; for (let i = 0; i < a.length; i += n) 
 export async function openDb(env) {
   const kind = (env.P6_DB_KIND || '').toLowerCase();
   const schema = env.P6_DB_SCHEMA ? env.P6_DB_SCHEMA + '.' : '';
-  const softDel = (env.P6_DB_SOFT_DELETE || 'yes') !== 'no'; // P6 marks deleted rows with delete_session_id
+  let softDel = (env.P6_DB_SOFT_DELETE || 'yes') !== 'no'; // P6 marks deleted rows with delete_session_id
   let q, close;
   if (kind === 'sqlite') {
     const { DatabaseSync } = await import('node:sqlite');
@@ -40,6 +40,8 @@ export async function openDb(env) {
     close = async () => conn.close();
   } else throw new Error('P6_DB_KIND must be sqlite, sqlserver or oracle');
   const T = n => schema + n;
+  // some installs have no delete_session_id column: detect it instead of failing
+  if (softDel) { try { await q(`select delete_session_id from ${T('PROJECT')} where 1=0`); } catch { softDel = false; } }
   const live = softDel ? ' and delete_session_id is null' : '';
 
   return {
