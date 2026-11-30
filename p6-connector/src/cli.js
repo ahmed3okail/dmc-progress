@@ -20,7 +20,12 @@ function loadEnv(p) { if (!existsSync(p)) return; for (const line of readFileSyn
 
 // Read-only look at a P6 database (e.g. a COPY of the stand-alone SQLite file) without Injaz.
 async function peek(env) {
-  if (opt('file')) Object.assign(env, { P6_DB_KIND: 'sqlite', P6_DB_FILE: opt('file') });
+  if (opt('file')) {
+    let f = String(opt('file'));
+    // Windows hides extensions, so a renamed copy often ends in ".db.db"
+    if (!existsSync(f)) { const alt = [f + '.db', f.replace(/\.db$/i, '')].find(x => existsSync(x)); if (alt) { console.log('Using ' + alt); f = alt; } else throw new Error('File not found: ' + f + '  (check the name with:  dir "' + f.replace(/[\\/][^\\/]*$/, '') + '")'); }
+    Object.assign(env, { P6_DB_KIND: 'sqlite', P6_DB_FILE: f });
+  }
   env.P6_DB_WRITE = 'no';
   const p6 = await openDb(env);
   try {
