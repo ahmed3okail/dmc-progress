@@ -2141,7 +2141,7 @@ function warnsOf(u,a,t){const w=[];if(u.pct>0&&a.seqOpen&&a.seqOpen.length)w.pus
 // QR codes per building: link opens the app on that building (#b=<project id>|<building>)
 const qrLink=(pid,b)=>location.origin+location.pathname+'#b='+encodeURIComponent(pid+'|'+b);
 let _qrLib=null;function loadQR(){if(window.qrcode)return Promise.resolve(window.qrcode);if(_qrLib)return _qrLib;
-  _qrLib=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';sc.onload=()=>res(window.qrcode);sc.onerror=()=>{_qrLib=null;rej(new Error('qr lib'));};document.head.appendChild(sc);});return _qrLib;}
+  _qrLib=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='vendor/qrcode-generator-1.4.4.js';sc.onload=()=>res(window.qrcode);sc.onerror=()=>{_qrLib=null;rej(new Error('qr lib'));};document.head.appendChild(sc);});return _qrLib;}
 async function qrCanvas(text,title,size){const qr=(await loadQR())(0,'M');qr.addData(text);qr.make();const n=qr.getModuleCount(),cell=Math.floor(size/(n+8)),q=cell*(n+8),pad=cell*4,lab=title?Math.round(size*0.16):0;
   const c=document.createElement('canvas');c.width=q;c.height=q+lab;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.fillStyle='#0f3d3e';
   for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(qr.isDark(r,k))g.fillRect(pad+k*cell,pad+r*cell,cell,cell);
@@ -2342,7 +2342,7 @@ function xerRows(m,g){const used=['zone','bldg','btype'].map(k=>g[k]).filter(v=>
 function xerToCSV(m,g){const q=v=>{v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
   return[CSV_COLS.join(',')].concat(xerRows(m,g).filter(r=>!r.skip).map(r=>r.cells.map(q).join(','))).join('\n');}
 let _xlsLib=null;function loadXLSX(){if(window.XLSX)return Promise.resolve(window.XLSX);if(_xlsLib)return _xlsLib;
-  _xlsLib=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.min.js';sc.onload=()=>res(window.XLSX);sc.onerror=()=>{_xlsLib=null;rej(new Error('xlsx lib'));};document.head.appendChild(sc);});return _xlsLib;}
+  _xlsLib=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='vendor/xlsx-js-style-1.2.0.min.js';sc.onload=()=>res(window.XLSX);sc.onerror=()=>{_xlsLib=null;rej(new Error('xlsx lib'));};document.head.appendChild(sc);});return _xlsLib;}
 function parseCSV(text){text=text.replace(/^\ufeff/,'');const rows=[];let row=[],cell='',q=false;
   for(let i=0;i<text.length;i++){const c=text[i];
     if(q){if(c==='"'){if(text[i+1]==='"'){cell+='"';i++;}else q=false;}else cell+=c;}
@@ -2378,7 +2378,11 @@ function sampleCSV(){const d=n=>addD(TODAY,n);return [CSV_COLS.join(','),
 function connCfg(){const w=window.DMC_CONFIG||{};let l={};try{l=JSON.parse(localStorage.getItem(CONN_KEY)||'{}');}catch(e){}
   return{url:String(w.SUPABASE_URL||l.url||'').trim(),key:String(w.SUPABASE_ANON_KEY||l.key||'').trim(),fromFile:!!(w.SUPABASE_URL&&w.SUPABASE_ANON_KEY)};}
 let _sb=null,_sbKey='';
-async function getSB(c){if(_sb&&_sbKey===c.url+c.key)return _sb;const m=await import('https://esm.sh/@supabase/supabase-js@2.45.4');
+// supabase-js 2.45.4 is kept in this repo (vendor/), not loaded from a CDN (security review 2026-12-02)
+let _sbLib=null;
+function sbLib(){if(window.supabase&&window.supabase.createClient)return Promise.resolve(window.supabase);if(_sbLib)return _sbLib;
+  _sbLib=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='vendor/supabase-2.45.4.js';sc.onload=()=>window.supabase&&window.supabase.createClient?res(window.supabase):rej(new Error('supabase lib'));sc.onerror=()=>{_sbLib=null;rej(new Error('supabase lib'));};document.head.appendChild(sc);});return _sbLib;}
+async function getSB(c){if(_sb&&_sbKey===c.url+c.key)return _sb;const m=await sbLib();
   _sb=m.createClient(c.url,c.key,{auth:{persistSession:true,storageKey:'dmc-erp-auth'}});_sbKey=c.url+c.key;return _sb;}
 const toTs=s=>s?new Date(s.length<=10?s+'T00:00':s).toISOString():null;
 const fromTs=s=>s?fmtMs(Date.parse(s)).replace(' ','T'):'';
@@ -2428,7 +2432,7 @@ class Component extends DCLogic {
   // Builds a real PDF file from the report sheet HTML and downloads it (no print dialog)
   async pdfSave(html,no,lang){const t=this.T();if(this._pdfBusy)return;this._pdfBusy=true;const dk=document.getElementById('dmc-dark-css');if(dk)dk.disabled=true;this.setState({pdfBusy:true});this.toast(t.pdfMaking);
     let box=null;try{
-      if(!window.html2pdf)await new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc);});
+      if(!window.html2pdf)await new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='vendor/html2pdf-0.10.1.bundle.min.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc);});
       box=document.createElement('div');box.id='dmc-pdfbox';box.setAttribute('dir',lang==='ar'?'rtl':'ltr');
       box.style.cssText="position:fixed;left:-10000px;top:0;width:760px;background:#fff;color:#1d1b18;font-family:'IBM Plex Sans','Cairo','IBM Plex Sans Arabic',system-ui,sans-serif";
       box.innerHTML=cleanHtml('<style>#dmc-pdfbox [data-printonly]{display:block!important}#dmc-pdfbox [data-noprint],#dmc-pdfbox textarea{display:none!important}#dmc-pdfbox [data-sheet]{margin:0!important;padding:0!important;box-shadow:none!important;max-width:none!important}#dmc-pdfbox *{-webkit-print-color-adjust:exact;print-color-adjust:exact}</style>'+html).replace(OKLCH_RE,oklchRgb);
@@ -2605,7 +2609,7 @@ class Component extends DCLogic {
     catch(e){this.toast(t.syncErr+' '+(e.message||e));}this.setState({syncing:false});await this.reloadLive();}
   async createUser(){const s=this.state,t=this.T(),f=s.nu,name=(f.name||'').trim();if(!name||(f.pw||'').length<8){this.toast(t.signUpNeed);return;}
     const email=name.indexOf('@')<0?name.toLowerCase().replace(/\s+/g,'.')+'@dmc.local':name;this.setState({nuBusy:true});
-    try{const c=connCfg(),m=await import('https://esm.sh/@supabase/supabase-js@2.45.4');
+    try{const c=connCfg(),m=await sbLib();
       // separate client without a stored session, so the administrator stays signed in
       const tmp=m.createClient(c.url,c.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'dmc-erp-newuser'}});
       const full=(f.full||'').trim()||name;const al=await this._sb.rpc('admin_allow_signup',{p_email:email});if(al.error)throw al.error;const r=await tmp.auth.signUp({email,password:f.pw,options:{data:{full_name:full}}});if(r.error)throw r.error;
