@@ -243,7 +243,7 @@ Deno.serve(async (req) => {
     if (!r) return json({ skipped: true });
     return json(await send(r[0], r[1]));
   } catch (e: any) {
-    console.error(e);
-    return json({ error: String(e?.message || e) }, 500);
+    console.error("push error", String(e?.message || e).slice(0, 500));
+    return json({ error: "failed" }, 500);
   }
 });
