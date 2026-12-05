@@ -1916,9 +1916,9 @@ err_adjComment:'التعليق مطلوب عند التعديل',err_adjFinish:'
 Object.assign(I18N.en,{title:'Injaz',modules:'Modules',roleView:'Role view',demoUser:'Demo mode · no sign-in',
 connTitle:'Database connection',connDemo:'Not connected — DEMO mode (this browser only)',connLive:h=>'Connected to shared database · '+h,connHelp:'Paste your Supabase Project URL and anon public key (Project Settings → API). Saved in this browser.',connFile:'Connection is set by the site administrator (config.js).',connect:'Connect',disconnect:'Disconnect (back to demo)',connBad:'Enter a valid https URL and anon key',
 signIn:'Sign in',signUp:'Create account',signOut:'Sign out',wait:'Please wait…',email:'Username or email',tab_users:'Users',usersTitle:'Users & permissions',usersHelp:'Add colleagues with “+ Add user” using their work e-mail (or a username). Set role, discipline, projects and who they report to. Changes apply immediately.',you:'You',uActive:'Active',uDisabled:'Disabled',uRole:'Role',uDisc:'Discipline',uProj:'Projects (site engineers & CM see only these)',cantDemoteSelf:'You cannot remove your own admin role',savedOk:'Saved',password:'Password',loginTag:'Site progress · Planning · Reporting',loginSub:'Sign in with your company account. Your role and discipline are assigned by the administrator.',
-signUpNote:'No account? The administrator creates accounts — ask them for your username and password.',loginNeed:'Enter username and password',signUpNeed:'Enter a username and a password of at least 8 characters',signUpOk:'Account created — confirm your email, then sign in.',
+signUpNote:'No account? The administrator creates accounts — ask them for your username and password.',loginNeed:'Enter username and password',signUpNeed:'Enter a username and a password of at least 10 characters',signUpOk:'Account created — confirm your email, then sign in.',
 noProfile:'No profile found for this account. Ask the administrator.',inactive:'Your account is disabled.',openDemo:'Open demo mode instead',connecting:'Connecting…',
-liveBar:(h,s)=>'LIVE · Shared database'+(s?' · '+s:''),syncing:'Saving…',syncedAt:x=>'synced '+x,syncErr:'Not saved:',bvFloors:'Floors — tap a floor to see its activities',loadingData:'Loading data…',al_pw:n=>'Set a new password for '+n,pwNew:'New password',pwPh:'At least 8 characters',pwSave:'Save password',pwShort:'Password must be at least 8 characters',pwDemo:'Only in the live app',pwDone:n=>'Password changed for '+n+' — send it to them privately',planAt:d=>'as of cut-off '+d,offSaved:'No connection — saved on this device. It will be sent automatically when the internet is back.',offOpened:x=>`No internet — showing the data saved on this phone (${x}). Your updates are kept here and sent when the internet is back.`,offRelogin:'Please sign in again. Your saved updates are still on this phone and will be sent after you sign in.',offSent:n=>n+' saved update(s) sent',offBar:n=>'📶 Offline'+(n?' · '+n+' update(s) saved on this device, waiting to send':' · showing the last loaded data'),offWait:n=>'⏳ '+n+' update(s) waiting to send',offSendNow:'Send now',loadErrTxt:'Could not load data',
+liveBar:(h,s)=>'LIVE · Shared database'+(s?' · '+s:''),syncing:'Saving…',syncedAt:x=>'synced '+x,syncErr:'Not saved:',bvFloors:'Floors — tap a floor to see its activities',loadingData:'Loading data…',al_pw:n=>'Set a new password for '+n,pwNew:'New password',pwPh:'At least 8 characters',pwSave:'Save password',pwShort:'Password must be at least 10 characters',soUnsent:n=>n+' update(s) on this device have not been sent yet. If you sign out now they will be deleted. Sign out anyway?',pwDemo:'Only in the live app',pwDone:n=>'Password changed for '+n+' — send it to them privately',planAt:d=>'as of cut-off '+d,offSaved:'No connection — saved on this device. It will be sent automatically when the internet is back.',offOpened:x=>`No internet — showing the data saved on this phone (${x}). Your updates are kept here and sent when the internet is back.`,offRelogin:'Please sign in again. Your saved updates are still on this phone and will be sent after you sign in.',offSent:n=>n+' saved update(s) sent',offBar:n=>'📶 Offline'+(n?' · '+n+' update(s) saved on this device, waiting to send':' · showing the last loaded data'),offWait:n=>'⏳ '+n+' update(s) waiting to send',offSendNow:'Send now',loadErrTxt:'Could not load data',
 adminTools:'Administrator tools',adminHelp:'Demo rows are marked is_demo and can be removed at any time without touching real data.',demoLoading:'Loading sample data… keep this page open',loadDemoDb:'Load demo data into database',removeDemoDb:'Remove demo data',demoLoaded:'Demo data loaded',demoRemoved:'Demo data removed',
 storageBadgeLive:'Shared · Supabase PostgreSQL · real-time',storageLive1:'Data is stored in a shared PostgreSQL database (Supabase). Every signed-in user sees the same data, and changes appear for others within seconds.',
 storageLive2:'Workflow rules (CM → Planning approval, approved updates locked, roles per discipline) are enforced by the database itself, not only by this screen. Every change is written to an audit log.',
@@ -1927,9 +1927,9 @@ prole_site:'Site engineer',prole_cm:'Construction Manager',prole_planner:'Planni
 Object.assign(I18N.ar,{title:'إنجاز',modules:'الوحدات',roleView:'عرض حسب الدور',demoUser:'وضع تجريبي · بدون تسجيل دخول',
 connTitle:'الاتصال بقاعدة البيانات',connDemo:'غير متصل — وضع تجريبي (هذا المتصفح فقط)',connLive:h=>'متصل بقاعدة بيانات مشتركة · '+h,connHelp:'الصق رابط مشروع Supabase والمفتاح العام anon، وتلاقيهم في إعدادات المشروع في صفحة الـ API. بيتحفظوا في المتصفح ده بس.',connFile:'الاتصال مضبوط من مسؤول الموقع (config.js).',connect:'اتصال',disconnect:'قطع الاتصال (العودة للتجريبي)',connBad:'أدخل رابط https صحيح والمفتاح العام',
 signIn:'تسجيل الدخول',signUp:'إنشاء حساب',signOut:'تسجيل الخروج',wait:'انتظر…',email:'اسم المستخدم أو البريد',tab_users:'المستخدمون',usersTitle:'المستخدمون والصلاحيات',usersHelp:'ضيف الزملاء من «+ إضافة مستخدم» بإيميل الشغل (أو اسم مستخدم). حدد الدور والتخصص والمشاريع وهو تابع لمين. التغيير يطبق فوراً.',you:'أنت',uActive:'نشط',uDisabled:'موقوف',uRole:'الدور',uDisc:'التخصص',uProj:'المشاريع (مهندس الموقع ومدير الإنشاءات يرون هذه فقط)',cantDemoteSelf:'لا يمكنك إزالة صلاحية المسؤول عن نفسك',savedOk:'تم الحفظ',password:'كلمة المرور',loginTag:'متابعة تقدم الموقع · التخطيط · التقارير',loginSub:'سجّل الدخول بحساب الشركة. الدور والتخصص يحددهما مسؤول النظام.',
-signUpNote:'معندكش حساب؟ الحسابات بيعملها الأدمن بس — اطلب منه اسم المستخدم وكلمة المرور.',loginNeed:'أدخل البريد وكلمة المرور',signUpNeed:'أدخل البريد وكلمة مرور 8 أحرف على الأقل',signUpOk:'تم إنشاء الحساب — أكّد بريدك ثم سجّل الدخول.',
+signUpNote:'معندكش حساب؟ الحسابات بيعملها الأدمن بس — اطلب منه اسم المستخدم وكلمة المرور.',loginNeed:'أدخل البريد وكلمة المرور',signUpNeed:'أدخل البريد وكلمة مرور 10 أحرف على الأقل',signUpOk:'تم إنشاء الحساب — أكّد بريدك ثم سجّل الدخول.',
 noProfile:'لا يوجد ملف لهذا الحساب. تواصل مع المسؤول.',inactive:'حسابك موقوف.',openDemo:'فتح الوضع التجريبي بدلاً من ذلك',connecting:'جارٍ الاتصال…',
-liveBar:(h,s)=>'مباشر · قاعدة بيانات مشتركة'+(s?' · '+s:''),syncing:'جارٍ الحفظ…',syncedAt:x=>'آخر مزامنة '+x,syncErr:'لم يُحفظ:',bvFloors:'الأدوار — اضغط على أي دور لعرض أنشطته',loadingData:'جارٍ تحميل البيانات…',al_pw:n=>'عمل كلمة مرور جديدة لـ '+n,pwNew:'كلمة مرور جديدة',pwPh:'8 حروف على الأقل',pwSave:'حفظ كلمة المرور',pwShort:'كلمة المرور لازم 8 حروف على الأقل',pwDemo:'متاح في النسخة المباشرة فقط',pwDone:n=>'تم تغيير كلمة مرور '+n+' — ابعتها له في رسالة خاصة',planAt:d=>'حتى يوم القطع '+d,offSaved:'لا يوجد اتصال — تم الحفظ على هذا الجهاز وسيُرسل تلقائياً عند عودة الإنترنت.',offOpened:x=>`مفيش نت — بنعرض البيانات المحفوظة على الموبايل (${x}). تحديثاتك بتتحفظ هنا وتتبعت لما النت يرجع.`,offRelogin:'سجّل الدخول تاني. تحديثاتك المحفوظة لسه على الموبايل وهتتبعت بعد ما تدخل.',offSent:n=>'تم إرسال '+n+' تحديث محفوظ',offBar:n=>'📶 بدون إنترنت'+(n?' · '+n+' تحديث محفوظ على الجهاز في انتظار الإرسال':' · يتم عرض آخر بيانات محمّلة'),offWait:n=>'⏳ '+n+' تحديث في انتظار الإرسال',offSendNow:'إرسال الآن',loadErrTxt:'تعذر تحميل البيانات',
+liveBar:(h,s)=>'مباشر · قاعدة بيانات مشتركة'+(s?' · '+s:''),syncing:'جارٍ الحفظ…',syncedAt:x=>'آخر مزامنة '+x,syncErr:'لم يُحفظ:',bvFloors:'الأدوار — اضغط على أي دور لعرض أنشطته',loadingData:'جارٍ تحميل البيانات…',al_pw:n=>'عمل كلمة مرور جديدة لـ '+n,pwNew:'كلمة مرور جديدة',pwPh:'8 حروف على الأقل',pwSave:'حفظ كلمة المرور',pwShort:'كلمة المرور لازم 10 حروف على الأقل',soUnsent:n=>'فيه '+n+' تحديث على الجهاز ده لسه ما اتبعتش. لو خرجت دلوقتي هيتمسحوا. تخرج برضه؟',pwDemo:'متاح في النسخة المباشرة فقط',pwDone:n=>'تم تغيير كلمة مرور '+n+' — ابعتها له في رسالة خاصة',planAt:d=>'حتى يوم القطع '+d,offSaved:'لا يوجد اتصال — تم الحفظ على هذا الجهاز وسيُرسل تلقائياً عند عودة الإنترنت.',offOpened:x=>`مفيش نت — بنعرض البيانات المحفوظة على الموبايل (${x}). تحديثاتك بتتحفظ هنا وتتبعت لما النت يرجع.`,offRelogin:'سجّل الدخول تاني. تحديثاتك المحفوظة لسه على الموبايل وهتتبعت بعد ما تدخل.',offSent:n=>'تم إرسال '+n+' تحديث محفوظ',offBar:n=>'📶 بدون إنترنت'+(n?' · '+n+' تحديث محفوظ على الجهاز في انتظار الإرسال':' · يتم عرض آخر بيانات محمّلة'),offWait:n=>'⏳ '+n+' تحديث في انتظار الإرسال',offSendNow:'إرسال الآن',loadErrTxt:'تعذر تحميل البيانات',
 adminTools:'أدوات المسؤول',adminHelp:'الصفوف التجريبية معلّمة is_demo ويمكن حذفها في أي وقت دون المساس بالبيانات الحقيقية.',demoLoading:'جارٍ تحميل البيانات التجريبية… لا تغلق الصفحة',loadDemoDb:'تحميل بيانات تجريبية في القاعدة',removeDemoDb:'حذف البيانات التجريبية',demoLoaded:'تم تحميل البيانات التجريبية',demoRemoved:'تم حذف البيانات التجريبية',
 storageBadgeLive:'مشترك · Supabase PostgreSQL · لحظي',storageLive1:'البيانات محفوظة في قاعدة بيانات PostgreSQL مشتركة (Supabase). كل المستخدمين المسجلين يرون نفس البيانات، والتغييرات تظهر للآخرين خلال ثوانٍ.',
 storageLive2:'قواعد سير العمل (موافقة مدير الإنشاءات ثم التخطيط، قفل التحديثات المعتمدة، الصلاحيات حسب التخصص) تفرضها قاعدة البيانات نفسها وليس الشاشة فقط. كل تغيير يُسجَّل في سجل تدقيق.',
@@ -2141,7 +2141,7 @@ function warnsOf(u,a,t){const w=[];if(u.pct>0&&a.seqOpen&&a.seqOpen.length)w.pus
 // QR codes per building: link opens the app on that building (#b=<project id>|<building>)
 const qrLink=(pid,b)=>location.origin+location.pathname+'#b='+encodeURIComponent(pid+'|'+b);
 let _qrLib=null;function loadQR(){if(window.qrcode)return Promise.resolve(window.qrcode);if(_qrLib)return _qrLib;
-  _qrLib=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';sc.onload=()=>res(window.qrcode);sc.onerror=()=>{_qrLib=null;rej(new Error('qr lib'));};document.head.appendChild(sc);});return _qrLib;}
+  _qrLib=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='vendor/qrcode-generator-1.4.4.js';sc.onload=()=>res(window.qrcode);sc.onerror=()=>{_qrLib=null;rej(new Error('qr lib'));};document.head.appendChild(sc);});return _qrLib;}
 async function qrCanvas(text,title,size){const qr=(await loadQR())(0,'M');qr.addData(text);qr.make();const n=qr.getModuleCount(),cell=Math.floor(size/(n+8)),q=cell*(n+8),pad=cell*4,lab=title?Math.round(size*0.16):0;
   const c=document.createElement('canvas');c.width=q;c.height=q+lab;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.fillStyle='#0f3d3e';
   for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(qr.isDark(r,k))g.fillRect(pad+k*cell,pad+r*cell,cell,cell);
@@ -2342,7 +2342,7 @@ function xerRows(m,g){const used=['zone','bldg','btype'].map(k=>g[k]).filter(v=>
 function xerToCSV(m,g){const q=v=>{v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
   return[CSV_COLS.join(',')].concat(xerRows(m,g).filter(r=>!r.skip).map(r=>r.cells.map(q).join(','))).join('\n');}
 let _xlsLib=null;function loadXLSX(){if(window.XLSX)return Promise.resolve(window.XLSX);if(_xlsLib)return _xlsLib;
-  _xlsLib=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.min.js';sc.onload=()=>res(window.XLSX);sc.onerror=()=>{_xlsLib=null;rej(new Error('xlsx lib'));};document.head.appendChild(sc);});return _xlsLib;}
+  _xlsLib=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='vendor/xlsx-js-style-1.2.0.min.js';sc.onload=()=>res(window.XLSX);sc.onerror=()=>{_xlsLib=null;rej(new Error('xlsx lib'));};document.head.appendChild(sc);});return _xlsLib;}
 function parseCSV(text){text=text.replace(/^\ufeff/,'');const rows=[];let row=[],cell='',q=false;
   for(let i=0;i<text.length;i++){const c=text[i];
     if(q){if(c==='"'){if(text[i+1]==='"'){cell+='"';i++;}else q=false;}else cell+=c;}
@@ -2350,8 +2350,12 @@ function parseCSV(text){text=text.replace(/^\ufeff/,'');const rows=[];let row=[]
     else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cell);rows.push(row);row=[];cell='';}
     else cell+=c;}
   if(cell||row.length){row.push(cell);rows.push(row);}
-  return rows.filter(r=>r.some(x=>x.trim()));}
-const toCSV=rows=>rows.map(r=>r.map(v=>{v=v==null?'':String(v);return /[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}).join(',')).join('\r\n');
+  // a leading ' added by toCSV (formula guard) is removed again on import
+  return rows.filter(r=>r.some(x=>x.trim())).map(r=>r.map(x=>/^'[=+\-@\t\r]/.test(x)?x.slice(1):x));}
+// Formula guard (security review ق7): a text cell that starts with = + - @ would run as a formula when the
+// CSV is opened in Excel, so it gets a leading ' (negative numbers like -5 are left as they are).
+const csvSafe=v=>/^[=+@\t\r]/.test(v)||/^-(?![\d.]+$)/.test(v)?"'"+v:v;
+const toCSV=rows=>rows.map(r=>r.map(v=>{v=csvSafe(v==null?'':String(v));return /[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}).join(',')).join('\r\n');
 function download(name,text,type){const blob=new Blob([type==='application/json'?text:'\ufeff'+text],{type:type||'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);}
 // Offline store (IndexedDB): 'outbox' = progress updates waiting to be sent, 'snap' = last loaded data per user
 function idb(store,op,key,val){return new Promise(res=>{try{const rq=indexedDB.open('dmc-offline',1);
@@ -2378,7 +2382,11 @@ function sampleCSV(){const d=n=>addD(TODAY,n);return [CSV_COLS.join(','),
 function connCfg(){const w=window.DMC_CONFIG||{};let l={};try{l=JSON.parse(localStorage.getItem(CONN_KEY)||'{}');}catch(e){}
   return{url:String(w.SUPABASE_URL||l.url||'').trim(),key:String(w.SUPABASE_ANON_KEY||l.key||'').trim(),fromFile:!!(w.SUPABASE_URL&&w.SUPABASE_ANON_KEY)};}
 let _sb=null,_sbKey='';
-async function getSB(c){if(_sb&&_sbKey===c.url+c.key)return _sb;const m=await import('https://esm.sh/@supabase/supabase-js@2.45.4');
+// supabase-js 2.45.4 is kept in this repo (vendor/), not loaded from a CDN (security review 2026-12-02)
+let _sbLib=null;
+function sbLib(){if(window.supabase&&window.supabase.createClient)return Promise.resolve(window.supabase);if(_sbLib)return _sbLib;
+  _sbLib=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='vendor/supabase-2.45.4.js';sc.onload=()=>window.supabase&&window.supabase.createClient?res(window.supabase):rej(new Error('supabase lib'));sc.onerror=()=>{_sbLib=null;rej(new Error('supabase lib'));};document.head.appendChild(sc);});return _sbLib;}
+async function getSB(c){if(_sb&&_sbKey===c.url+c.key)return _sb;const m=await sbLib();
   _sb=m.createClient(c.url,c.key,{auth:{persistSession:true,storageKey:'dmc-erp-auth'}});_sbKey=c.url+c.key;return _sb;}
 const toTs=s=>s?new Date(s.length<=10?s+'T00:00':s).toISOString():null;
 const fromTs=s=>s?fmtMs(Date.parse(s)).replace(' ','T'):'';
@@ -2428,7 +2436,7 @@ class Component extends DCLogic {
   // Builds a real PDF file from the report sheet HTML and downloads it (no print dialog)
   async pdfSave(html,no,lang){const t=this.T();if(this._pdfBusy)return;this._pdfBusy=true;const dk=document.getElementById('dmc-dark-css');if(dk)dk.disabled=true;this.setState({pdfBusy:true});this.toast(t.pdfMaking);
     let box=null;try{
-      if(!window.html2pdf)await new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc);});
+      if(!window.html2pdf)await new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='vendor/html2pdf-0.10.1.bundle.min.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc);});
       box=document.createElement('div');box.id='dmc-pdfbox';box.setAttribute('dir',lang==='ar'?'rtl':'ltr');
       box.style.cssText="position:fixed;left:-10000px;top:0;width:760px;background:#fff;color:#1d1b18;font-family:'IBM Plex Sans','Cairo','IBM Plex Sans Arabic',system-ui,sans-serif";
       box.innerHTML=cleanHtml('<style>#dmc-pdfbox [data-printonly]{display:block!important}#dmc-pdfbox [data-noprint],#dmc-pdfbox textarea{display:none!important}#dmc-pdfbox [data-sheet]{margin:0!important;padding:0!important;box-shadow:none!important;max-width:none!important}#dmc-pdfbox *{-webkit-print-color-adjust:exact;print-color-adjust:exact}</style>'+html).replace(OKLCH_RE,oklchRgb);
@@ -2567,7 +2575,7 @@ class Component extends DCLogic {
   async loadAdmin(){const sb=this._sb,p=this.state.profile;if(!sb||!p||p.role!=='admin')return;
     const r=await Promise.all([sb.from('profiles').select('*').order('created_at'),sb.from('project_members').select('*')]);
     this.setState({users:r[0].data||[],members:r[1].data||[]});}
-  async setPw(uid,name){const t=this.T(),pw=(this.state.pwVal||'').trim();if(this.state.pwBusy)return;if(pw.length<8){this.toast(t.pwShort);return;}
+  async setPw(uid,name){const t=this.T(),pw=(this.state.pwVal||'').trim();if(this.state.pwBusy)return;if(pw.length<10){this.toast(t.pwShort);return;}
     if(!this.live()){this.toast(t.pwDemo);return;}this.setState({pwBusy:true});const r=await this._sb.rpc('admin_set_password',{p_user:uid,p_password:pw});
     this.setState({pwBusy:false});if(r.error){this.toast(t.syncErr+' '+r.error.message);return;}this.setState({pwFor:null,pwVal:''});this.toast(t.pwDone(name));}
   async updProfile(id,patch){const r=await this._sb.from('profiles').update(patch).eq('id',id);if(r.error)this.toast(this.T().syncErr+' '+r.error.message);else this.toast(this.T().savedOk);await this.loadAdmin();}
@@ -2576,12 +2584,17 @@ class Component extends DCLogic {
   async signIn(){const s=this.state,t=this.T();if(!s.loginEmail.trim()||!s.loginPw){this.setState({loginErr:t.loginNeed});return;}
     this.setState({loginBusy:true,loginErr:''});const r=await this._sb.auth.signInWithPassword({email:this.loginId(),password:s.loginPw});
     if(r.error){this.setState({loginBusy:false,loginErr:r.error.message});return;}this.setState({loginBusy:false,loginPw:''});await this.afterLogin(r.data.user);}
-  async signUp(){const s=this.state,t=this.T();if(!s.loginEmail.trim()||s.loginPw.length<8){this.setState({loginErr:t.signUpNeed});return;}
+  async signUp(){const s=this.state,t=this.T();if(!s.loginEmail.trim()||s.loginPw.length<10){this.setState({loginErr:t.signUpNeed});return;}
     this.setState({loginBusy:true,loginErr:''});const r=await this._sb.auth.signUp({email:this.loginId(),password:s.loginPw,options:{data:{full_name:s.loginEmail.trim()}}});
     this.setState({loginBusy:false});if(r.error){this.setState({loginErr:r.error.message});return;}
     if(r.data&&r.data.session)await this.afterLogin(r.data.user);else this.setState({loginErr:t.signUpOk});}
-  async signOut(){try{const sub=await this.pushSub();if(sub){await this._sb.rpc('push_unsubscribe',{p_endpoint:sub.endpoint});}}catch(e){}
-    try{localStorage.removeItem('dmc-erp:lastUser');}catch(e){}this._offAuth=false;if(this._reTimer){clearInterval(this._reTimer);this._reTimer=null;}try{await this._sb.auth.signOut();}catch(e){}this.setState({auth:'signedOut',user:null,profile:null,settings:false,chatOpen:false,chatRoom:null,chatMsgs:[],chatReads:[],chatDir:[],users:[],members:[],data:{projects:[],activities:[],updates:[],reminders:[]}});}
+  async signOut(){const uid=this.obKey();
+    // Security review ق6: nothing of this user stays on the device after sign-out (offline copy, unsent updates, cached profile).
+    const ob=uid?await this.obItems():[];if(ob.length&&!window.confirm(this.T().soUnsent(ob.length)))return;
+    try{const sub=await this.pushSub();if(sub){await this._sb.rpc('push_unsubscribe',{p_endpoint:sub.endpoint});}}catch(e){}
+    if(uid){await idb('snap','del',uid);for(const o of ob)await idb('outbox','del',uid+'|'+o.x.id);try{localStorage.removeItem('dmc-erp:prof:'+uid);}catch(e){}}
+    if(this._obTimer){clearInterval(this._obTimer);this._obTimer=null;}
+    try{localStorage.removeItem('dmc-erp:lastUser');}catch(e){}this._offAuth=false;if(this._reTimer){clearInterval(this._reTimer);this._reTimer=null;}try{await this._sb.auth.signOut();}catch(e){}this.setState({auth:'signedOut',user:null,profile:null,settings:false,chatOpen:false,chatRoom:null,chatMsgs:[],chatReads:[],chatDir:[],users:[],members:[],botMsgs:[],botOpen:false,obN:0,data:{projects:[],activities:[],updates:[],reminders:[]}});}
   connect(){const s=this.state,t=this.T();if(!/^https:\/\/.+/.test(s.connUrl.trim())||s.connKey.trim().length<20){this.toast(t.connBad);return;}
     try{localStorage.setItem(CONN_KEY,JSON.stringify({url:s.connUrl.trim(),key:s.connKey.trim()}));}catch(e){}this.setState({settings:false});this.initConn();}
   disconnect(){try{localStorage.removeItem(CONN_KEY);}catch(e){}if(this._ch&&this._sb)try{this._sb.removeChannel(this._ch);}catch(e){}this._ch=null;
@@ -2603,9 +2616,9 @@ class Component extends DCLogic {
   async removeDemoFromDb(){const sb=this._sb,t=this.T();if(this._demoBusy||this.state.syncing)return;if(this.state.liveArm!=='remove'){this.setState({liveArm:'remove'});return;}this.setState({liveArm:'',syncing:true});
     try{let r=await sb.from('notifications').delete().like('id','R_seed%');if(r.error)throw r.error;r=await sb.from('projects').delete().eq('is_demo',true);if(r.error)throw r.error;this.toast(t.demoRemoved);}
     catch(e){this.toast(t.syncErr+' '+(e.message||e));}this.setState({syncing:false});await this.reloadLive();}
-  async createUser(){const s=this.state,t=this.T(),f=s.nu,name=(f.name||'').trim();if(!name||(f.pw||'').length<8){this.toast(t.signUpNeed);return;}
+  async createUser(){const s=this.state,t=this.T(),f=s.nu,name=(f.name||'').trim();if(!name||(f.pw||'').length<10){this.toast(t.signUpNeed);return;}
     const email=name.indexOf('@')<0?name.toLowerCase().replace(/\s+/g,'.')+'@dmc.local':name;this.setState({nuBusy:true});
-    try{const c=connCfg(),m=await import('https://esm.sh/@supabase/supabase-js@2.45.4');
+    try{const c=connCfg(),m=await sbLib();
       // separate client without a stored session, so the administrator stays signed in
       const tmp=m.createClient(c.url,c.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'dmc-erp-newuser'}});
       const full=(f.full||'').trim()||name;const al=await this._sb.rpc('admin_allow_signup',{p_email:email});if(al.error)throw al.error;const r=await tmp.auth.signUp({email,password:f.pw,options:{data:{full_name:full}}});if(r.error)throw r.error;
