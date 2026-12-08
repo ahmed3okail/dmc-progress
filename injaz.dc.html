@@ -3796,7 +3796,7 @@ class Component extends DCLogic {
     const pfE=s.pfE||{},pfN=s.pfN||{},pfC=this.pfCur(),pfPl=(s.pfPlans||[]);
     const pfAll=(s.pfRows||[]).filter(c=>c.code!=='injaz'),pfToday=new Date().toISOString().slice(0,10),pfIn14=new Date(Date.now()+14*864e5).toISOString().slice(0,10);
     const PFF={all:c=>true,paid:c=>c.writable&&c.sub_status==='active',trial:c=>c.writable&&c.sub_status==='trial',ending:c=>c.writable&&!!c.ends_at&&c.ends_at<=pfIn14,ro:c=>!c.writable||c.status==='suspended'};
-    const pfF=PFF[s.pfF]?s.pfF:'all',pfList=pfAll.filter(PFF[pfF]);
+    const pfF=PFF[s.pfF]?s.pfF:'all',pfList=(s.pfRows||[]).filter(c=>pfF==='all'||(c.code!=='injaz'&&PFF[pfF](c)));
     const pfTiles=[['all','#1b1a17'],['paid','#1e6b34'],['trial','#145457'],['ending','#b4500a'],['ro','#a32020']].map(([k,fg])=>({n:pfAll.filter(PFF[k]).length,label:t.pfTile[k],fg,
       bg:pfF===k?'#eef6f6':'#fff',bd:pfF===k?'#0f3d3e':'#e2ded6',onClick:()=>this.setState({pfF:k})}));
     const pfV={show:live&&!!(s.co&&s.co.platform_admin),tiles:pfTiles,empty:!s.pfBusy&&!!s.pfOpen&&!pfList.length,open:!!s.pfOpen,busy:!!s.pfBusy,err:s.pfErr||'',hasErr:!!s.pfErr,load:()=>this.pfLoad(),btn:s.pfOpen?t.al_refresh:t.al_show,
