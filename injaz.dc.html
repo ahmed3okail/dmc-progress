@@ -44,7 +44,7 @@ button{transition:transform .08s ease,background-color .15s ease}button:active{t
     <div style="display:flex;flex-direction:column;gap:4px">
       <div style="font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#8f887c;font-weight:700;padding:0 8px 4px">{{ t.modules }}</div>
       <sc-for list="{{ sideTabs }}" as="b" hint-placeholder-count="3"><button onClick="{{ b.onClick }}" style="min-height:44px;display:flex;align-items:center;gap:8px;padding:0 12px;border:none;border-radius:9px;background:{{ b.sbg }};color:{{ b.sfg }};font-size:14.5px;font-weight:{{ b.fw }};text-align:start"><img data-ico="1" src="{{ b.sic }}" alt="" style="width:20px;height:20px;display:block;flex:0 0 auto"><span style="flex:1">{{ b.label }}</span><sc-if value="{{ b.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="min-width:22px;padding:1px 6px;border-radius:999px;background:oklch(0.55 0.17 28);color:#fff;font-size:12px;font-weight:700;text-align:center">{{ b.badge }}</span></sc-if></button></sc-for>
-      <button onClick="{{ openChat }}" style="min-height:44px;margin-top:6px;display:flex;align-items:center;gap:8px;padding:0 12px;border:1px solid #3f7468;border-radius:9px;background:transparent;color:#e9e4da;font-size:14.5px;font-weight:600;text-align:start"><span style="flex:1">{{ t.chatBtn }}</span><sc-if value="{{ chatHasUnread }}" hint-placeholder-val="{{ false }}"><span style="min-width:22px;padding:1px 6px;border-radius:999px;background:oklch(0.55 0.15 150);color:#fff;font-size:12px;font-weight:700;text-align:center">{{ chatUnread }}</span></sc-if></button>
+      <sc-if value="{{ chatBtnOn }}" hint-placeholder-val="{{ true }}"><button onClick="{{ openChat }}" style="min-height:44px;margin-top:6px;display:flex;align-items:center;gap:8px;padding:0 12px;border:1px solid #3f7468;border-radius:9px;background:transparent;color:#e9e4da;font-size:14.5px;font-weight:600;text-align:start"><span style="flex:1">{{ t.chatBtn }}</span><sc-if value="{{ chatHasUnread }}" hint-placeholder-val="{{ false }}"><span style="min-width:22px;padding:1px 6px;border-radius:999px;background:oklch(0.55 0.15 150);color:#fff;font-size:12px;font-weight:700;text-align:center">{{ chatUnread }}</span></sc-if></button></sc-if>
     </div>
     <sc-if value="{{ showSideRoles }}" hint-placeholder-val="{{ true }}">
       <div style="display:flex;flex-direction:column;gap:4px">
@@ -71,7 +71,7 @@ button{transition:transform .08s ease,background-color .15s ease}button:active{t
       <div style="font-size:12px;color:#c9c3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.dataDate }} <span style="font-family:'IBM Plex Mono',monospace">{{ today }}</span></div>
     </sc-if></div>
     <sc-if value="{{ hasBell }}" hint-placeholder-val="{{ true }}"><button onClick="{{ toggleNotif }}" title="{{ t.notifTitle }}" aria-label="{{ t.notifTitle }}" style="position:relative;min-height:40px;min-width:40px;padding:0;border:1px solid {{ bellBd }};background:{{ bellBg }};border-radius:10px;display:grid;place-items:center"><img src="{{ hic.bell }}" alt="" style="width:20px;height:20px;display:block"><sc-if value="{{ hasRem }}" hint-placeholder-val="{{ true }}"><span style="position:absolute;top:-7px;inset-inline-end:-7px;min-width:21px;height:21px;padding:0 6px;border-radius:999px;background:oklch(0.55 0.19 28);color:#fff;font-size:11.5px;font-weight:700;display:grid;place-items:center;border:2px solid #145457">{{ remN }}</span></sc-if></button></sc-if>
-    <button onClick="{{ openChat }}" title="{{ t.chatBtn }}" aria-label="{{ t.chatBtn }}" style="position:relative;min-height:40px;min-width:40px;padding:0 9px;border:1px solid #ff7a59;background:rgba(255,122,89,.12);color:#f7f5f1;border-radius:10px;font-weight:600;font-size:14px;display:flex;align-items:center;gap:6px"><img src="{{ hic.chat }}" alt="" style="width:20px;height:20px;display:block"><sc-if value="{{ wide }}" hint-placeholder-val="{{ false }}"><span>{{ t.chatBtn }}</span></sc-if><sc-if value="{{ chatHasUnread }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:-7px;inset-inline-end:-7px;min-width:21px;height:21px;padding:0 6px;border-radius:999px;background:oklch(0.55 0.15 150);color:#fff;font-size:11.5px;font-weight:700;display:grid;place-items:center;border:2px solid #145457">{{ chatUnread }}</span></sc-if></button>
+    <sc-if value="{{ chatBtnOn }}" hint-placeholder-val="{{ true }}"><button onClick="{{ openChat }}" title="{{ t.chatBtn }}" aria-label="{{ t.chatBtn }}" style="position:relative;min-height:40px;min-width:40px;padding:0 9px;border:1px solid #ff7a59;background:rgba(255,122,89,.12);color:#f7f5f1;border-radius:10px;font-weight:600;font-size:14px;display:flex;align-items:center;gap:6px"><img src="{{ hic.chat }}" alt="" style="width:20px;height:20px;display:block"><sc-if value="{{ wide }}" hint-placeholder-val="{{ false }}"><span>{{ t.chatBtn }}</span></sc-if><sc-if value="{{ chatHasUnread }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:-7px;inset-inline-end:-7px;min-width:21px;height:21px;padding:0 6px;border-radius:999px;background:oklch(0.55 0.15 150);color:#fff;font-size:11.5px;font-weight:700;display:grid;place-items:center;border:2px solid #145457">{{ chatUnread }}</span></sc-if></button></sc-if>
     <button onClick="{{ refresh }}" title="{{ t.refreshBtn }}" aria-label="{{ t.refreshBtn }}" style="min-height:40px;min-width:40px;padding:0;border:1px solid #4f8a8b;background:transparent;border-radius:10px;display:grid;place-items:center"><img src="{{ hic.refresh }}" alt="" style="width:19px;height:19px;display:block"></button>
     <button onClick="{{ toggleDark }}" title="{{ darkLbl }}" aria-label="{{ darkLbl }}" style="min-height:40px;min-width:40px;padding:0;border:1px solid #4f8a8b;background:transparent;border-radius:10px;display:grid;place-items:center"><img src="{{ hic.dark }}" alt="" style="width:19px;height:19px;display:block"></button>
     <button onClick="{{ toggleLang }}" style="min-height:40px;min-width:40px;padding:0 8px;border:1px solid #4f8a8b;background:transparent;color:#f7f5f1;border-radius:10px;font-weight:700;font-size:13.5px">{{ t.otherLang }}</button>
@@ -1310,6 +1310,62 @@ button{transition:transform .08s ease,background-color .15s ease}button:active{t
   </div>
 </sc-if>
 
+<sc-if value="{{ show.pf }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;flex-direction:column;gap:12px;padding:16px;max-width:980px;margin:0 auto;width:100%">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div style="font-size:22px;font-weight:700;flex:1">🏢 {{ t.pfTitle }}</div><button onClick="{{ pfm.load }}" style="min-height:44px;padding:0 14px;border-radius:10px;font-weight:700;font-size:13.5px;border:1px solid #0f3d3e;color:#0f3d3e;background:#fff">{{ pfm.btn }}</button></div>
+    <div style="font-size:13.5px;color:#5f5a52;line-height:1.5">{{ t.pfHelp }}</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px">
+      <sc-for list="{{ pfm.tiles }}" as="k" hint-placeholder-count="6"><button onClick="{{ k.onClick }}" style="text-align:start;background:{{ k.bg }};border:1.5px solid {{ k.bd }};border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;font:inherit;color:#1b1a17;min-height:70px"><span style="font-size:24px;font-weight:800;color:{{ k.fg }}">{{ k.n }}</span><span style="font-size:12.5px;color:#5f5a52">{{ k.label }}</span></button></sc-for>
+    </div>
+    <sc-if value="{{ pfm.busy }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:#5f5a52">{{ t.al_loading }}</div></sc-if>
+    <sc-if value="{{ pfm.empty }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:#5f5a52">{{ t.noItems }}</div></sc-if>
+    <div style="background:#fff;border:1px solid #e2ded6;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px">
+            <sc-if value="{{ pfm.hasErr }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:oklch(0.45 0.16 28)">{{ pfm.err }}</div></sc-if>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <sc-for list="{{ pfm.rows }}" as="r" hint-placeholder-count="2"><button onClick="{{ r.onClick }}" style="text-align:start;background:#fff;border:1.5px solid {{ r.bd }};border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:3px;font:inherit;color:#1b1a17">
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span style="font-weight:700;font-size:14px">{{ r.name }}</span><span style="font-size:12px;color:#5f5a52;direction:ltr">{{ r.code }}</span><span style="margin-inline-start:auto;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:{{ r.stBg }};color:{{ r.stFg }}">{{ r.st }}</span></div>
+                <div style="font-size:12.5px;color:#4a463f">{{ r.plan }} · {{ t.pfEndsL }} {{ r.ends }}</div>
+                <div style="font-size:12px;color:#5f5a52">{{ r.use }} · {{ t.pfAdminL }} {{ r.owner }}</div>
+              </button></sc-for>
+            </div>
+            <sc-if value="{{ pfm.ed }}" hint-placeholder-val="{{ false }}">
+              <div style="background:#f6f4ef;border:1px solid #e2ded6;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px">
+                <div style="font-weight:700">{{ pfm.edName }}</div>
+                <div style="font-size:12.5px;color:#5f5a52">{{ pfm.edLogin }}</div>
+                <div style="font-weight:700;font-size:13px">{{ t.pfPlan }}</div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ pfm.plans }}" as="c" hint-placeholder-count="4"><button onClick="{{ c.onClick }}" style="min-height:44px;padding:4px 12px;border-radius:10px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:13px;display:flex;flex-direction:column;align-items:flex-start"><span style="font-weight:700">{{ c.label }}</span><span style="font-size:11px;opacity:.85">{{ c.sub }}</span></button></sc-for></div>
+                <div style="font-weight:700;font-size:13px">{{ t.pfStatus }}</div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ pfm.sts }}" as="c" hint-placeholder-count="4"><button onClick="{{ c.onClick }}" style="flex:0 0 auto;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:13px;white-space:nowrap">{{ c.label }}</button></sc-for></div>
+                <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700">{{ t.pfEnds }}<input type="date" value="{{ pfm.ends }}" onChange="{{ pfm.onEnds }}" style="min-height:44px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:14px;min-width:0"></label>
+                <input type="text" value="{{ pfm.note }}" onChange="{{ pfm.onNote }}" placeholder="{{ t.pfNote }}" style="min-height:44px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:14px;min-width:0">
+                <button onClick="{{ pfm.saveSub }}" style="min-height:44px;padding:0 14px;border-radius:10px;font-weight:700;font-size:13.5px;border:none;background:#145457;color:#fff;align-self:flex-start">{{ t.pfSaveSub }}</button>
+                <div style="border-top:1px dashed #d8d2c6;padding-top:10px;font-weight:700;font-size:13px">{{ t.pfPayT }}</div>
+                <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+                  <input type="text" inputmode="decimal" value="{{ pfm.amt }}" onChange="{{ pfm.onAmt }}" placeholder="{{ t.pfAmt }}" style="min-height:44px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:14px;min-width:0">
+                  <label style="display:flex;flex-direction:column;gap:2px;font-size:12px;color:#5f5a52">{{ t.pfTo }}<input type="date" value="{{ pfm.to }}" onChange="{{ pfm.onTo }}" style="min-height:44px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:14px;min-width:0"></label>
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ pfm.meths }}" as="c" hint-placeholder-count="3"><button onClick="{{ c.onClick }}" style="flex:0 0 auto;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:13px;white-space:nowrap">{{ c.label }}</button></sc-for></div>
+                <input type="text" value="{{ pfm.ref }}" onChange="{{ pfm.onRef }}" placeholder="{{ t.pfRef }}" style="min-height:44px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:14px;min-width:0">
+                <button onClick="{{ pfm.pay }}" style="min-height:44px;padding:0 14px;border-radius:10px;font-weight:700;font-size:13.5px;border:none;background:#145457;color:#fff;align-self:flex-start">{{ t.pfPayBtn }}</button>
+                <div style="border-top:1px dashed #d8d2c6;padding-top:10px;font-weight:700;font-size:13px">{{ t.pfCoSt }}</div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ pfm.coSts }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="flex:0 0 auto;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:13px;white-space:nowrap">{{ c.label }}</button></sc-for></div>
+                <div style="border-top:1px dashed #d8d2c6;padding-top:10px;font-weight:700;font-size:13px">{{ t.pfAdmT }}</div>
+                <div style="font-size:12.5px;color:#5f5a52">{{ t.pfAdmHelp }}</div>
+                <input type="text" autocapitalize="none" spellcheck="false" value="{{ pfm.aUser }}" onChange="{{ pfm.onAUser }}" placeholder="{{ t.pfAdmUser }}" style="min-height:44px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:14px;min-width:0">
+                <input type="text" value="{{ pfm.aName }}" onChange="{{ pfm.onAName }}" placeholder="{{ t.pfAdmName }}" style="min-height:44px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:14px;min-width:0">
+                <input type="password" autocomplete="new-password" value="{{ pfm.aPw }}" onChange="{{ pfm.onAPw }}" placeholder="{{ t.pfAdmPw }}" style="min-height:44px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:14px;min-width:0">
+                <button onClick="{{ pfm.mkAdmin }}" style="min-height:44px;padding:0 14px;border-radius:10px;font-weight:700;font-size:13.5px;border:none;background:#145457;color:#fff;align-self:flex-start">{{ t.pfAdmBtn }}</button>
+              </div>
+            </sc-if>
+            <div style="border-top:1px dashed #e2ded6;padding-top:10px;font-weight:700;font-size:13px">{{ t.pfNew }}</div>
+            <input type="text" autocapitalize="none" spellcheck="false" value="{{ pfm.nCode }}" onChange="{{ pfm.onNCode }}" placeholder="{{ t.pfCode }}" style="min-height:44px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:14px;min-width:0;direction:ltr">
+            <input type="text" value="{{ pfm.nName }}" onChange="{{ pfm.onNName }}" placeholder="{{ t.pfName }}" style="min-height:44px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:14px;min-width:0">
+            <input type="text" value="{{ pfm.nNameAr }}" onChange="{{ pfm.onNNameAr }}" placeholder="{{ t.pfNameAr }}" style="min-height:44px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:14px;min-width:0">
+            <button onClick="{{ pfm.create }}" style="min-height:44px;padding:0 14px;border-radius:10px;font-weight:700;font-size:13.5px;border:none;background:#145457;color:#fff;align-self:flex-start">{{ pfm.createLbl }}</button>
+    </div>
+  </div>
+</sc-if>
+
 <sc-if value="{{ show.users }}" hint-placeholder-val="{{ false }}">
   <div style="display:flex;flex-direction:column;gap:12px;padding:16px;max-width:980px;margin:0 auto;width:100%">
     <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div style="font-size:22px;font-weight:700;flex:1">{{ t.usersTitle }}</div><button onClick="{{ toggleNu }}" style="min-height:46px;padding:0 16px;border:none;background:#145457;color:#fff;border-radius:10px;font-weight:700;font-size:14px">{{ nuBtn }}</button></div>
@@ -1648,56 +1704,6 @@ button{transition:transform .08s ease,background-color .15s ease}button:active{t
             </div>
           </sc-if>
         </div>
-        <sc-if value="{{ pfm.show }}" hint-placeholder-val="{{ false }}">
-        <div style="border-top:1px dashed #e2ded6;padding-top:10px;display:flex;flex-direction:column;gap:8px">
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><div style="font-weight:700;flex:1">🏢 {{ t.pfTitle }}</div><button onClick="{{ pfm.load }}" style="min-height:40px;padding:0 14px;border-radius:10px;font-weight:700;font-size:13.5px;border:1px solid #0f3d3e;color:#0f3d3e;background:#fff">{{ pfm.btn }}</button></div>
-          <div style="font-size:12.5px;color:#5f5a52;line-height:1.5">{{ t.pfHelp }}</div>
-          <sc-if value="{{ pfm.open }}" hint-placeholder-val="{{ false }}">
-            <sc-if value="{{ pfm.hasErr }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:oklch(0.45 0.16 28)">{{ pfm.err }}</div></sc-if>
-            <div style="display:flex;flex-direction:column;gap:6px">
-              <sc-for list="{{ pfm.rows }}" as="r" hint-placeholder-count="2"><button onClick="{{ r.onClick }}" style="text-align:start;background:#fff;border:1.5px solid {{ r.bd }};border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:3px;font:inherit;color:#1b1a17">
-                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span style="font-weight:700;font-size:14px">{{ r.name }}</span><span style="font-size:12px;color:#5f5a52;direction:ltr">{{ r.code }}</span><span style="margin-inline-start:auto;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:{{ r.stBg }};color:{{ r.stFg }}">{{ r.st }}</span></div>
-                <div style="font-size:12.5px;color:#4a463f">{{ r.plan }} · {{ t.pfEndsL }} {{ r.ends }}</div>
-                <div style="font-size:12px;color:#5f5a52">{{ r.use }} · {{ t.pfAdminL }} {{ r.owner }}</div>
-              </button></sc-for>
-            </div>
-            <sc-if value="{{ pfm.ed }}" hint-placeholder-val="{{ false }}">
-              <div style="background:#f6f4ef;border:1px solid #e2ded6;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px">
-                <div style="font-weight:700">{{ pfm.edName }}</div>
-                <div style="font-size:12.5px;color:#5f5a52">{{ pfm.edLogin }}</div>
-                <div style="font-weight:700;font-size:13px">{{ t.pfPlan }}</div>
-                <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ pfm.plans }}" as="c" hint-placeholder-count="4"><button onClick="{{ c.onClick }}" style="min-height:44px;padding:4px 12px;border-radius:10px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:13px;display:flex;flex-direction:column;align-items:flex-start"><span style="font-weight:700">{{ c.label }}</span><span style="font-size:11px;opacity:.85">{{ c.sub }}</span></button></sc-for></div>
-                <div style="font-weight:700;font-size:13px">{{ t.pfStatus }}</div>
-                <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ pfm.sts }}" as="c" hint-placeholder-count="4"><button onClick="{{ c.onClick }}" style="flex:0 0 auto;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:13px;white-space:nowrap">{{ c.label }}</button></sc-for></div>
-                <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700">{{ t.pfEnds }}<input type="date" value="{{ pfm.ends }}" onChange="{{ pfm.onEnds }}" style="min-height:44px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:14px;min-width:0"></label>
-                <input type="text" value="{{ pfm.note }}" onChange="{{ pfm.onNote }}" placeholder="{{ t.pfNote }}" style="min-height:44px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:14px;min-width:0">
-                <button onClick="{{ pfm.saveSub }}" style="min-height:44px;padding:0 14px;border-radius:10px;font-weight:700;font-size:13.5px;border:none;background:#145457;color:#fff;align-self:flex-start">{{ t.pfSaveSub }}</button>
-                <div style="border-top:1px dashed #d8d2c6;padding-top:10px;font-weight:700;font-size:13px">{{ t.pfPayT }}</div>
-                <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
-                  <input type="text" inputmode="decimal" value="{{ pfm.amt }}" onChange="{{ pfm.onAmt }}" placeholder="{{ t.pfAmt }}" style="min-height:44px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:14px;min-width:0">
-                  <label style="display:flex;flex-direction:column;gap:2px;font-size:12px;color:#5f5a52">{{ t.pfTo }}<input type="date" value="{{ pfm.to }}" onChange="{{ pfm.onTo }}" style="min-height:44px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:14px;min-width:0"></label>
-                </div>
-                <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ pfm.meths }}" as="c" hint-placeholder-count="3"><button onClick="{{ c.onClick }}" style="flex:0 0 auto;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:13px;white-space:nowrap">{{ c.label }}</button></sc-for></div>
-                <input type="text" value="{{ pfm.ref }}" onChange="{{ pfm.onRef }}" placeholder="{{ t.pfRef }}" style="min-height:44px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:14px;min-width:0">
-                <button onClick="{{ pfm.pay }}" style="min-height:44px;padding:0 14px;border-radius:10px;font-weight:700;font-size:13.5px;border:none;background:#145457;color:#fff;align-self:flex-start">{{ t.pfPayBtn }}</button>
-                <div style="border-top:1px dashed #d8d2c6;padding-top:10px;font-weight:700;font-size:13px">{{ t.pfCoSt }}</div>
-                <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ pfm.coSts }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="flex:0 0 auto;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:13px;white-space:nowrap">{{ c.label }}</button></sc-for></div>
-                <div style="border-top:1px dashed #d8d2c6;padding-top:10px;font-weight:700;font-size:13px">{{ t.pfAdmT }}</div>
-                <div style="font-size:12.5px;color:#5f5a52">{{ t.pfAdmHelp }}</div>
-                <input type="text" autocapitalize="none" spellcheck="false" value="{{ pfm.aUser }}" onChange="{{ pfm.onAUser }}" placeholder="{{ t.pfAdmUser }}" style="min-height:44px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:14px;min-width:0">
-                <input type="text" value="{{ pfm.aName }}" onChange="{{ pfm.onAName }}" placeholder="{{ t.pfAdmName }}" style="min-height:44px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:14px;min-width:0">
-                <input type="password" autocomplete="new-password" value="{{ pfm.aPw }}" onChange="{{ pfm.onAPw }}" placeholder="{{ t.pfAdmPw }}" style="min-height:44px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:14px;min-width:0">
-                <button onClick="{{ pfm.mkAdmin }}" style="min-height:44px;padding:0 14px;border-radius:10px;font-weight:700;font-size:13.5px;border:none;background:#145457;color:#fff;align-self:flex-start">{{ t.pfAdmBtn }}</button>
-              </div>
-            </sc-if>
-            <div style="border-top:1px dashed #e2ded6;padding-top:10px;font-weight:700;font-size:13px">{{ t.pfNew }}</div>
-            <input type="text" autocapitalize="none" spellcheck="false" value="{{ pfm.nCode }}" onChange="{{ pfm.onNCode }}" placeholder="{{ t.pfCode }}" style="min-height:44px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:14px;min-width:0;direction:ltr">
-            <input type="text" value="{{ pfm.nName }}" onChange="{{ pfm.onNName }}" placeholder="{{ t.pfName }}" style="min-height:44px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:14px;min-width:0">
-            <input type="text" value="{{ pfm.nNameAr }}" onChange="{{ pfm.onNNameAr }}" placeholder="{{ t.pfNameAr }}" style="min-height:44px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:14px;min-width:0">
-            <button onClick="{{ pfm.create }}" style="min-height:44px;padding:0 14px;border-radius:10px;font-weight:700;font-size:13.5px;border:none;background:#145457;color:#fff;align-self:flex-start">{{ pfm.createLbl }}</button>
-          </sc-if>
-        </div>
-        </sc-if>
         </sc-if>
       </div>
       <sc-if value="{{ isSignedIn }}" hint-placeholder-val="{{ false }}"><div style="background:#fff;border:1px solid #e2ded6;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.5">
@@ -1775,7 +1781,7 @@ const ICO={mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7
  portfolio:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
  trends:'<path d="M22 12h-4l-3 8L9 4l-3 8H2"/>',
  delays:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>',
- users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',
+ pf:'<path d="M3 21h18M5 21V5l7-3v19M12 9h7v12M8 8v.01M8 12v.01M8 16v.01M15 13v.01M15 17v.01"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',
  bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',
  chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/>',
  refresh:'<path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/>',
@@ -1794,7 +1800,7 @@ const ICO={mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7
 };
 const _icoC={};
 function ico(n,c){c=String(c).replace(OKLCH_RE,oklchRgb);const k=n+'|'+c;if(_icoC[k])return _icoC[k];const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="'+c+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(ICO[n]||ICO.acts)+'</svg>';return _icoC[k]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);}
-const TAB_ICON={week:'🎯',qc:'🛡️',acts:'📋',hist:'📤',lookahead:'📅',review:'✅',progress:'📈',import:'📥',dash:'📊',bldg:'🏢',report:'📄',portfolio:'💼',trends:'📉',delays:'⏱️',users:'👥'};
+const TAB_ICON={week:'🎯',qc:'🛡️',acts:'📋',hist:'📤',lookahead:'📅',review:'✅',progress:'📈',import:'📥',dash:'📊',bldg:'🏢',report:'📄',portfolio:'💼',trends:'📉',delays:'⏱️',users:'👥',pf:'🏢'};
 const PARTIES=['contractor','subcon','supplier','owner','consultant','other'];
 const DPARTY={material:'contractor',manpower:'contractor',equipment:'contractor',weather:'other',design:'consultant',client:'owner',subcon:'subcon',permit:'owner',other:'other'};
 const ENG=['CIV','ARC','LND','MEC','ELE'];
@@ -1967,7 +1973,7 @@ adjPreview:(p0,p1,q0,q1,u)=>`سيُعتمد بنسبة ${p1}% (المرسل ${p0
 err_adjComment:'التعليق مطلوب عند التعديل',err_adjFinish:'لا يمكن التعديل إلى 100% — لم يُدخل المهندس تاريخ النهاية الفعلية. أعد التحديث بدلاً من ذلك.',t_adjusted:'تم التعديل والموافقة — تم إشعار المهندس',repProjSummary:'ملخص المشروع',repPhotos:'صور الموقع هذا الأسبوع',repNoPhotos:'لا توجد صور مرفقة هذا الأسبوع.',actPhotos:'صور النشاط',ev_adjusted:'عُدّل'});
 Object.assign(I18N.en,{title:'Injaz',modules:'Modules',roleView:'Role view',demoUser:'Demo mode · no sign-in',
 connTitle:'Database connection',connDemo:'Not connected — DEMO mode (this browser only)',connLive:h=>'Connected to shared database · '+h,connHelp:'Paste your Supabase Project URL and anon public key (Project Settings → API). Saved in this browser.',connFile:'Connection is set by the site administrator (config.js).',connect:'Connect',disconnect:'Disconnect (back to demo)',connBad:'Enter a valid https URL and anon key',
-signIn:'Sign in',signUp:'Create account',signOut:'Sign out',wait:'Please wait…',email:'Username or email',tab_users:'Users',usersTitle:'Users & permissions',usersHelp:'Add colleagues with “+ Add user” using their work e-mail (or a username). Set role, discipline, projects and who they report to. Changes apply immediately.',you:'You',uActive:'Active',uDisabled:'Disabled',uRole:'Role',uDisc:'Discipline',uProj:'Projects (site engineers & CM see only these)',cantDemoteSelf:'You cannot remove your own admin role',savedOk:'Saved',password:'Password',loginTag:'Site progress · Planning · Reporting',loginSub:'Sign in with your company account. Your role and discipline are assigned by the administrator.',
+signIn:'Sign in',signUp:'Create account',signOut:'Sign out',wait:'Please wait…',email:'Username or email',tab_users:'Users',tab_pf:'Platform',pfTile:{all:'Companies',paid:'Paid',trial:'On trial',ending:'Ending in 14 days',ro:'Read-only / stopped'},usersTitle:'Users & permissions',usersHelp:'Add colleagues with “+ Add user” using their work e-mail (or a username). Set role, discipline, projects and who they report to. Changes apply immediately.',you:'You',uActive:'Active',uDisabled:'Disabled',uRole:'Role',uDisc:'Discipline',uProj:'Projects (site engineers & CM see only these)',cantDemoteSelf:'You cannot remove your own admin role',savedOk:'Saved',password:'Password',loginTag:'Site progress · Planning · Reporting',loginSub:'Sign in with your company account. Your role and discipline are assigned by the administrator.',
 signUpNote:'No account? The administrator creates accounts — ask them for your username and password. Company users: type username@company code.',loginNeed:'Enter username and password',signUpNeed:'Enter a username and a password of at least 10 characters',signUpOk:'Account created — confirm your email, then sign in.',
 noProfile:'No profile found for this account. Ask the administrator.',inactive:'Your account is disabled.',openDemo:'Open demo mode instead',connecting:'Connecting…',
 liveBar:(h,s)=>'LIVE · Shared database'+(s?' · '+s:''),syncing:'Saving…',syncedAt:x=>'synced '+x,syncErr:'Not saved:',planLimit:(k,n)=>'Your subscription plan allows '+n+' '+({projects:'projects',activities:'activities',users:'users with access'}[k]||k)+'. Ask Injaz to upgrade the plan.',coRO:'Your company subscription has ended — the app is read-only until it is renewed.',coROBar:'⛔ Subscription ended — read-only. You can view and download reports; contact Injaz to renew.',coTrial:n=>n>0?'Trial: '+n+' day(s) left':'Trial ends today',coEnds:n=>'Subscription ends in '+n+' day(s) — contact Injaz to renew',coGrace:n=>'Subscription ended — '+Math.max(0,n)+' day(s) of grace left before read-only',
@@ -1980,7 +1986,7 @@ storageLive3:'Free plan limits apply (database size, file storage, inactive proj
 prole_site:'Site engineer',prole_cm:'Construction Manager',prole_planner:'Planning Engineer',prole_pm:'Project Manager / Planning Manager',prole_admin:'Administrator'});
 Object.assign(I18N.ar,{title:'إنجاز',modules:'الوحدات',roleView:'عرض حسب الدور',demoUser:'وضع تجريبي · بدون تسجيل دخول',
 connTitle:'الاتصال بقاعدة البيانات',connDemo:'غير متصل — وضع تجريبي (هذا المتصفح فقط)',connLive:h=>'متصل بقاعدة بيانات مشتركة · '+h,connHelp:'الصق رابط مشروع Supabase والمفتاح العام anon، وتلاقيهم في إعدادات المشروع في صفحة الـ API. بيتحفظوا في المتصفح ده بس.',connFile:'الاتصال مضبوط من مسؤول الموقع (config.js).',connect:'اتصال',disconnect:'قطع الاتصال (العودة للتجريبي)',connBad:'أدخل رابط https صحيح والمفتاح العام',
-signIn:'تسجيل الدخول',signUp:'إنشاء حساب',signOut:'تسجيل الخروج',wait:'انتظر…',email:'اسم المستخدم أو البريد',tab_users:'المستخدمون',usersTitle:'المستخدمون والصلاحيات',usersHelp:'ضيف الزملاء من «+ إضافة مستخدم» بإيميل الشغل (أو اسم مستخدم). حدد الدور والتخصص والمشاريع وهو تابع لمين. التغيير يطبق فوراً.',you:'أنت',uActive:'نشط',uDisabled:'موقوف',uRole:'الدور',uDisc:'التخصص',uProj:'المشاريع (مهندس الموقع ومدير الإنشاءات يرون هذه فقط)',cantDemoteSelf:'لا يمكنك إزالة صلاحية المسؤول عن نفسك',savedOk:'تم الحفظ',password:'كلمة المرور',loginTag:'متابعة تقدم الموقع · التخطيط · التقارير',loginSub:'سجّل الدخول بحساب الشركة. الدور والتخصص يحددهما مسؤول النظام.',
+signIn:'تسجيل الدخول',signUp:'إنشاء حساب',signOut:'تسجيل الخروج',wait:'انتظر…',email:'اسم المستخدم أو البريد',tab_users:'المستخدمون',tab_pf:'المنصة',pfTile:{all:'الشركات',paid:'مشتركة',trial:'في التجربة',ending:'بتخلص خلال 14 يوم',ro:'قراءة بس / موقوفة'},usersTitle:'المستخدمون والصلاحيات',usersHelp:'ضيف الزملاء من «+ إضافة مستخدم» بإيميل الشغل (أو اسم مستخدم). حدد الدور والتخصص والمشاريع وهو تابع لمين. التغيير يطبق فوراً.',you:'أنت',uActive:'نشط',uDisabled:'موقوف',uRole:'الدور',uDisc:'التخصص',uProj:'المشاريع (مهندس الموقع ومدير الإنشاءات يرون هذه فقط)',cantDemoteSelf:'لا يمكنك إزالة صلاحية المسؤول عن نفسك',savedOk:'تم الحفظ',password:'كلمة المرور',loginTag:'متابعة تقدم الموقع · التخطيط · التقارير',loginSub:'سجّل الدخول بحساب الشركة. الدور والتخصص يحددهما مسؤول النظام.',
 signUpNote:'معندكش حساب؟ الحسابات بيعملها الأدمن بس — اطلب منه اسم المستخدم وكلمة المرور. لو شركتك غير DME اكتب: اسم المستخدم@كود الشركة.',loginNeed:'أدخل البريد وكلمة المرور',signUpNeed:'أدخل البريد وكلمة مرور 10 أحرف على الأقل',signUpOk:'تم إنشاء الحساب — أكّد بريدك ثم سجّل الدخول.',
 noProfile:'لا يوجد ملف لهذا الحساب. تواصل مع المسؤول.',inactive:'حسابك موقوف.',openDemo:'فتح الوضع التجريبي بدلاً من ذلك',connecting:'جارٍ الاتصال…',
 liveBar:(h,s)=>'مباشر · قاعدة بيانات مشتركة'+(s?' · '+s:''),syncing:'جارٍ الحفظ…',syncedAt:x=>'آخر مزامنة '+x,syncErr:'لم يُحفظ:',planLimit:(k,n)=>'باقة الاشتراك بتسمح بـ '+n+' '+({projects:'مشروع',activities:'نشاط',users:'مستخدم شغال'}[k]||k)+' بس. كلّم إنجاز علشان تكبّر الباقة.',coRO:'اشتراك شركتك انتهى — التطبيق للقراءة بس لحد ما يتجدد.',coROBar:'⛔ الاشتراك انتهى — قراءة بس. تقدر تشوف وتنزّل التقارير؛ كلّم إنجاز للتجديد.',coTrial:n=>n>0?'فترة تجربة: باقي '+n+' يوم':'فترة التجربة بتخلص النهارده',coEnds:n=>'الاشتراك بيخلص بعد '+n+' يوم — كلّم إنجاز للتجديد',coGrace:n=>'الاشتراك خلص — باقي '+Math.max(0,n)+' يوم سماح قبل ما يبقى قراءة بس',
@@ -2516,7 +2522,8 @@ class Component extends DCLogic {
       if(!was)this.setState({report:false,repGhost:false});if(html)await this.pdfSave(html,info.no,this.state.lang);},600));}
   canCut(){return !this.live()||(this.state.profile&&this.state.profile.role==='admin');}
   async setCut(n){if(!this.canCut())return;if(this.live()){const sb=this._sb;const {error}=await sb.from('app_settings').upsert({key:'cutoff_dow',value:n});if(error){this.toast(error.message);return;}this.setState({settingsDb:Object.assign({},this.state.settingsDb,{cutoff_dow:n})});}else{try{localStorage.setItem('dmc-erp:cutDow',String(n));}catch(e){}this.setState({cutDow:n});}}
-  canSwitch(){return !this.live()||(this.state.profile&&this.state.profile.role==='admin');}
+  pfOnly(){const c=this.state.co;return this.live()&&!!(c&&c.platform_admin&&c.code==='injaz');}
+  canSwitch(){if(this.pfOnly())return false;return !this.live()||(this.state.profile&&this.state.profile.role==='admin');}
   savePrefs(){try{localStorage.setItem(PREF_KEY,JSON.stringify({lang:this.state.lang}));}catch(e){}}
   componentDidMount(){applyDark(this.state.dark);this._onVis=()=>{if(document.hidden){if(this._wake)try{this._wake.abort();}catch(e){}}else setTimeout(()=>this.wakeStart(),500);};document.addEventListener('visibilitychange',this._onVis);if(this.state.wakeOn)setTimeout(()=>this.wakeStart(),2500);
     try{this._bidiObs=new MutationObserver(()=>{if(this._bidiQ||this.state.lang!=='ar')return;this._bidiQ=requestAnimationFrame(()=>{this._bidiQ=0;try{bidiFix(document.body);}catch(e){}});});
@@ -2630,7 +2637,7 @@ class Component extends DCLogic {
   coDom(){const c=this.state.co;return (c&&c.code)||'dmc';}
   // ids are built from codes; another company's project with the same code must not clash with DME's
   idPre(){const c=this.state.co;return this.live()&&c&&c.code&&c.code!=='dmc'?c.code+'_':'';}
-  async loadCo(){const sb=this._sb;if(!sb)return;try{const r=await sb.rpc('my_company');if(!r.error)this.setState({co:r.data||null});}catch(e){}}
+  async loadCo(){const sb=this._sb;if(!sb)return;try{const r=await sb.rpc('my_company');if(!r.error){this.setState({co:r.data||null});if(r.data&&r.data.platform_admin)this.pfLoad();}}catch(e){}}
   errTx(m){if(typeof m!=='string')return m;const t=this.T(),x=m.match(/PLAN_LIMIT:(\w+):(\d+)/);if(x)return t.planLimit(x[1],x[2]);
     if(/co_sub_|Subscription is not active/.test(m))return t.coRO;return m;}
   async pfLoad(){const sb=this._sb;if(!sb)return;this.setState({pfBusy:true,pfOpen:true});
@@ -3108,18 +3115,19 @@ class Component extends DCLogic {
       if(bulk&&!a.pending&&a.actual<100&&(a.ps<=TODAY||a.actual>0)){const b=this.bulkBase(a),v=s.bulkVals[a.id]!=null?s.bulkVals[a.id]:b;
         Object.assign(o,{bulkOn:true,bulkTxt:v+'%',bulkFrom:v!==b?b+'% →':'',bulkColor:v!==b?C.blue:'#1b1a17',dec:()=>this.bulkStep(a,-5),inc:()=>this.bulkStep(a,5),inc10:()=>this.bulkStep(a,10),full:()=>this.bulkStep(a,null),hasBulkErr:!!s.bulkErr[a.id],bulkErr:s.bulkErr[a.id]||''});}
       return o;};
-    const role=s.role,tab=s.tab[role]||'acts';
-    const setTab=k=>()=>{this.setState({tab:Object.assign({},s.tab,{[role]:k}),detail:null,review:null,errors:[],bulk:false,bulkVals:{},bulkErr:{}});this.top();};
+    const role=s.role,isPf=this.live()&&!!(s.co&&s.co.platform_admin),pfOnly=isPf&&s.co.code==='injaz',tab=pfOnly?'pf':(s.tab[role]||'acts');
+    const setTab=k=>()=>{if(k==='pf')this.pfLoad();this.setState({tab:Object.assign({},s.tab,{[role]:k}),detail:null,review:null,errors:[],bulk:false,bulkVals:{},bulkErr:{}});this.top();};
     const qS=this.qStatuses(isRev?s.role:'planner');const pendingAll=s.data.updates.filter(u=>qS.indexOf(u.status)>=0&&D.actMap[u.actId]).sort((a,b)=>a.submitted<b.submitted?-1:1);
     const mine=D.acts.filter(a=>a.eng===s.eng);
     const FIL={all:()=>true,needs:a=>a.missing||(!!a.returned&&!a.draft),returned:a=>!!a.returned,drafts:a=>!!a.draft,pending:a=>!!a.pending};
     const needsN=mine.filter(FIL.needs).length;
     const TABS={site:['week','acts','hist','qc','lookahead'],cm:['review','progress','dash','bldg','qc','report','lookahead'],planner:['review','progress','import','dash','bldg','report','lookahead'],pm:['dash','bldg','portfolio','trends','report','lookahead','delays'],qc:['qc','bldg','lookahead']};
-    const isAdm=this.live()&&s.profile&&s.profile.role==='admin';const tabs=(TABS[role]||TABS.site).concat(isAdm?['users']:[]).map(k=>{const bd=k==='review'?pendingAll.length:k==='qc'?(role==='qc'?D.acts.filter(a=>a.qc==='ready'||a.qc==='open').length:D.acts.filter(a=>a.qc==='rejected'&&(role!=='site'||a.eng===s.eng)).length):0;const on=k===tab;return{label:t['tab_'+k],icon:TAB_ICON[k]||'•',ic:ico(k,on?'#0f3d3e':'#6b655b'),sic:ico(k,on?'#1b1a17':'#cde3e3'),pill:on?'#d9ecec':'transparent',onClick:setTab(k),fg:on?'#0f3d3e':'#605a51',fw:on?'700':'500',bg:'transparent',hasBadge:bd>0,badge:bd};});
+    const isAdm=this.live()&&s.profile&&s.profile.role==='admin';const tabs=(pfOnly?['pf']:(TABS[role]||TABS.site).concat(isAdm?['users']:[]).concat(isPf?['pf']:[])).map(k=>{const bd=k==='review'?pendingAll.length:k==='qc'?(role==='qc'?D.acts.filter(a=>a.qc==='ready'||a.qc==='open').length:D.acts.filter(a=>a.qc==='rejected'&&(role!=='site'||a.eng===s.eng)).length):0;const on=k===tab;return{label:t['tab_'+k],icon:TAB_ICON[k]||'•',ic:ico(k,on?'#0f3d3e':'#6b655b'),sic:ico(k,on?'#1b1a17':'#cde3e3'),pill:on?'#d9ecec':'transparent',onClick:setTab(k),fg:on?'#0f3d3e':'#605a51',fw:on?'700':'500',bg:'transparent',hasBadge:bd>0,badge:bd};});
     const roles=['site','cm','planner','pm','qc'].map(r=>({label:t['role_'+r],onClick:()=>{this.set({role:r,detail:null,review:null,errors:[],bulk:false,bulkVals:{},bulkErr:{},sel:{}});this.top();},bg:r===role?'#ff7a59':'transparent',fg:r===role?'#1b1a17':'#e9e4da'}));
     const inDetail=!!(s.detail&&D.actMap[s.detail]),inReview=isRev&&!!(s.review&&pendingAll.find(u=>u.id===s.review));
-    const show={week:role==='site'&&tab==='week'&&!inDetail,dash:role!=='site'&&tab==='dash'&&!inDetail,users:!!isAdm&&tab==='users'&&!inDetail,siteList:role==='site'&&tab==='acts'&&!inDetail,siteHist:role==='site'&&tab==='hist'&&!inDetail,detail:inDetail,review:isRev&&tab==='review'&&!inReview&&!inDetail,reviewDetail:inReview&&!inDetail,progress:isRev&&tab==='progress'&&!inDetail,import:role==='planner'&&tab==='import'&&!inDetail,portfolio:role==='pm'&&tab==='portfolio'&&!inDetail,trends:role==='pm'&&tab==='trends'&&!inDetail,lookahead:tab==='lookahead'&&!inDetail,report:role!=='site'&&tab==='report'&&!inDetail,bldg:role!=='site'&&tab==='bldg'&&!inDetail,delays:role==='pm'&&tab==='delays'&&!inDetail,qc:(role==='qc'||role==='site'||role==='cm')&&tab==='qc'&&!inDetail};
-    const skel=this.live()&&s.auth==='ready'&&!s.lastSync&&!s.loadErr&&!s.data.activities.length;if(skel)Object.keys(show).forEach(k=>{show[k]=false;});
+    const show={week:role==='site'&&tab==='week'&&!inDetail,dash:role!=='site'&&tab==='dash'&&!inDetail,users:!!isAdm&&tab==='users'&&!inDetail,siteList:role==='site'&&tab==='acts'&&!inDetail,siteHist:role==='site'&&tab==='hist'&&!inDetail,detail:inDetail,review:isRev&&tab==='review'&&!inReview&&!inDetail,reviewDetail:inReview&&!inDetail,progress:isRev&&tab==='progress'&&!inDetail,import:role==='planner'&&tab==='import'&&!inDetail,portfolio:role==='pm'&&tab==='portfolio'&&!inDetail,trends:role==='pm'&&tab==='trends'&&!inDetail,lookahead:tab==='lookahead'&&!inDetail,report:role!=='site'&&tab==='report'&&!inDetail,bldg:role!=='site'&&tab==='bldg'&&!inDetail,delays:role==='pm'&&tab==='delays'&&!inDetail,qc:(role==='qc'||role==='site'||role==='cm')&&tab==='qc'&&!inDetail,pf:isPf&&tab==='pf'};
+    if(pfOnly)Object.keys(show).forEach(k=>{show[k]=k==='pf';});
+    const skel=this.live()&&s.auth==='ready'&&!s.lastSync&&!s.loadErr&&!s.data.activities.length;if(skel&&!pfOnly)Object.keys(show).forEach(k=>{show[k]=false;});
 
     const memOf=id=>new Set((s.members||[]).filter(m=>m.user_id===id).map(m=>m.project_id));
     const allUsers=s.users||[],isPendU=u=>u.active!==false&&u.role==='site'&&(!u.discipline||!memOf(u.id).size),uQ=(s.uq||'').trim().toLowerCase();
@@ -3786,11 +3794,16 @@ class Component extends DCLogic {
       if(adm&&left!=null&&left<=14)return{show:true,bg:'#ffe1d6',fg:'#b23c1d',txt:t.coEnds(left)};return{show:false};})();
     // platform admin: companies + subscriptions (manual billing)
     const pfE=s.pfE||{},pfN=s.pfN||{},pfC=this.pfCur(),pfPl=(s.pfPlans||[]);
-    const pfV={show:live&&!!(s.co&&s.co.platform_admin),open:!!s.pfOpen,busy:!!s.pfBusy,err:s.pfErr||'',hasErr:!!s.pfErr,load:()=>this.pfLoad(),btn:s.pfOpen?t.al_refresh:t.al_show,
+    const pfAll=(s.pfRows||[]).filter(c=>c.code!=='injaz'),pfToday=new Date().toISOString().slice(0,10),pfIn14=new Date(Date.now()+14*864e5).toISOString().slice(0,10);
+    const PFF={all:c=>true,paid:c=>c.writable&&c.sub_status==='active',trial:c=>c.writable&&c.sub_status==='trial',ending:c=>c.writable&&!!c.ends_at&&c.ends_at<=pfIn14,ro:c=>!c.writable||c.status==='suspended'};
+    const pfF=PFF[s.pfF]?s.pfF:'all',pfList=pfAll.filter(PFF[pfF]);
+    const pfTiles=[['all','#1b1a17'],['paid','#1e6b34'],['trial','#145457'],['ending','#b4500a'],['ro','#a32020']].map(([k,fg])=>({n:pfAll.filter(PFF[k]).length,label:t.pfTile[k],fg,
+      bg:pfF===k?'#eef6f6':'#fff',bd:pfF===k?'#0f3d3e':'#e2ded6',onClick:()=>this.setState({pfF:k})}));
+    const pfV={show:live&&!!(s.co&&s.co.platform_admin),tiles:pfTiles,empty:!s.pfBusy&&!!s.pfOpen&&!pfList.length,open:!!s.pfOpen,busy:!!s.pfBusy,err:s.pfErr||'',hasErr:!!s.pfErr,load:()=>this.pfLoad(),btn:s.pfOpen?t.al_refresh:t.al_show,
       nCode:pfN.code||'',nName:pfN.name||'',nNameAr:pfN.nameAr||'',onNCode:e=>this.setState({pfN:Object.assign({},pfN,{code:e.target.value})}),
       onNName:e=>this.setState({pfN:Object.assign({},pfN,{name:e.target.value})}),onNNameAr:e=>this.setState({pfN:Object.assign({},pfN,{nameAr:e.target.value})}),
       create:()=>this.pfCreate(),createLbl:s.pfBusy?t.wait:t.pfCreate,
-      rows:(s.pfRows||[]).map(c=>{const pl=pfPl.find(x=>x.code===c.plan)||{},lim=(n,m)=>n+(m!=null?' / '+m:'');
+      rows:pfList.map(c=>{const pl=pfPl.find(x=>x.code===c.plan)||{},lim=(n,m)=>n+(m!=null?' / '+m:'');
         return{key:c.id,name:c.name+(c.name_ar&&c.name_ar!==c.name?' · '+c.name_ar:''),code:c.code,plan:(s.lang==='ar'?pl.name_ar:pl.name)||c.plan||'—',
           st:(c.status==='suspended'?t.pfCoSusp:(t.pfSt[c.sub_status]||c.sub_status||'—')),ends:c.ends_at||t.pfOpenEnd,
           use:t.pfUse(lim(c.users,pl.max_users),lim(c.projects,pl.max_projects),lim(c.activities,pl.max_activities)),
@@ -3983,10 +3996,10 @@ class Component extends DCLogic {
         canMic:!!(typeof window!=='undefined'&&(window.SpeechRecognition||window.webkitSpeechRecognition)),micOn:!!s.botMic,micBg:s.botMic?'#e85d3c':'#3a4260',micFg:s.botMic?'#fff':'#e8e9f1',micIcon:ico('mic',s.botMic?'#ffffff':'#e8e9f1'),mic:()=>this.botListen(ask),ph:s.botMic?t.botListening:t.botPh,
         onTxt:e=>this.setState({botTxt:e.target.value}),send:()=>ask(s.botTxt),onKey:e=>{if(e.key==='Enter'){e.preventDefault();ask(e.target.value);}},
         open:()=>{this.aiWarm();this.setState({botOpen:true,chatOpen:false,notifOpen:false,settings:false},()=>setTimeout(scr,30));},close:()=>{try{window.speechSynthesis&&window.speechSynthesis.cancel();}catch(e){}this.ttsStop();if(this._rec)try{this._rec.abort();}catch(e){}this.setState({botOpen:false});},clear:()=>this.setState({botMsgs:[]}),
-        fab:!s.botOpen&&!s.chatOpen&&!s.report&&!s.notifOpen,fabB:s.wide?'22px':'84px',icon:ico('bot','#ffffff')};
+        fab:!s.botOpen&&!s.chatOpen&&!s.report&&!s.notifOpen&&!this.pfOnly(),fabB:s.wide?'22px':'84px',icon:ico('bot','#ffffff')};
     }
     return{bot,...liveVals,qcV,qcIcon:ico('qc','#0f3d3e'),canPw,usersList,uTree,uViews,uTreeOn:show.users&&s.uView==='tree',uListOn:s.uView!=='tree'&&s.uView!=='proj',uProjOn:show.users&&s.uView==='proj',uProj,uNoTeam,uNoTeamOn:show.users&&uNoTeam.length>0,uNoTeamTxt:t.uNoTeam(uNoTeam.length),uNoTeamCodes:uNoTeam.join(', '),uNoTeamGo:()=>this.setState({uView:'proj'}),edV,usersEmpty:show.users&&!usersList.length,uStats,uq:s.uq,onUq:e=>this.setState({uq:e.target.value}),nuOpen:s.nuOpen,nuBtn:s.nuOpen?t.nuClose:t.nuOpen,toggleNu:()=>this.setState({nuOpen:!s.nuOpen}),nuV,permHead,permCells,
-      db,ch,chatOpen:s.chatOpen,chatUnread,chatHasUnread:chatUnread>0,openChat:()=>{this.setState({chatOpen:true,settings:false});if(this.live())this.reloadChat();},
+      db,ch,chatBtnOn:!this.pfOnly(),chatOpen:s.chatOpen,chatUnread,chatHasUnread:chatUnread>0,openChat:()=>{this.setState({chatOpen:true,settings:false});if(this.live())this.reloadChat();},
       photoNote:live?t.photoNoteLive:t.photoNote,retTitle:d.retBy?t.returnedBy(d.retBy):t.returnedNote,importJson:e=>this.importJson(e),t,dir:L==='ar'?'rtl':'ltr',lang:L,today:TODAY,roles,tabs,show,toast:s.toast,hasToast:!!s.toast,
       showPushAsk:live&&s.auth==='ready'&&s.push==='off'&&!s.pushAskHidden&&!s.settings,pushIsOn:s.push==='on',pushIsIOS:s.push==='ios',pushCanOn:s.push==='off'||s.push==='',
       pushStatus:({on:t.pushStOn,off:t.pushStOff,busy:t.pushStBusy,denied:t.pushStDenied,unsupported:t.pushStUnsup,ios:t.pushStIOS})[s.push]||t.pushStOff,
@@ -3994,7 +4007,7 @@ class Component extends DCLogic {
       pushEnable:()=>this.pushEnable(),pushDisable:()=>this.pushDisable(),pushTest:()=>this.pushTest(),pushDismiss:()=>this.pushDismiss(),
       settingsOpen:s.settings,openSettings:()=>{this.setState({settings:true,resetArm:false});this.pushCheck();},closeSettings:()=>this.setState({settings:false}),
       toggleLang:()=>this.set({lang:L==='en'?'ar':'en'}),refresh:()=>window.location.reload(),langChips:[chip('English',L==='en',()=>this.set({lang:'en'})),chip('العربية',L==='ar',()=>this.set({lang:'ar'}))],
-      engChips,q:s.q,onSearch:e=>this.setState({q:e.target.value}),sProjChips,tiles,myRem,hasRem:myRem.length>0,noRem:!myRem.length,remN:myRem.length>9?'9+':String(myRem.length),hasBell:role==='site',notifOpen:!!s.notifOpen&&role==='site',bellBg:s.notifOpen?'rgba(255,122,89,.25)':'transparent',bellBd:myRem.length?'#ff7a59':'#4f8a8b',toggleNotif:()=>this.setState({notifOpen:!s.notifOpen,chatOpen:false,settings:false}),closeNotif:()=>this.setState({notifOpen:false}),dismissAll:()=>this.dismissReminders(remIds),filterOn:s.sFilter!=='all',clearFilter:()=>this.setState({sFilter:'all'}),
+      engChips,q:s.q,onSearch:e=>this.setState({q:e.target.value}),sProjChips,tiles,myRem,hasRem:myRem.length>0,noRem:!myRem.length,remN:myRem.length>9?'9+':String(myRem.length),hasBell:role==='site'&&!pfOnly,notifOpen:!!s.notifOpen&&role==='site',bellBg:s.notifOpen?'rgba(255,122,89,.25)':'transparent',bellBd:myRem.length?'#ff7a59':'#4f8a8b',toggleNotif:()=>this.setState({notifOpen:!s.notifOpen,chatOpen:false,settings:false}),closeNotif:()=>this.setState({notifOpen:false}),dismissAll:()=>this.dismissReminders(remIds),filterOn:s.sFilter!=='all',clearFilter:()=>this.setState({sFilter:'all'}),
       siteCountTxt:t.siteCount(siteList.length,mine.length),siteSecs:(()=>{// no separate "this week" section (Ahmed 2026-10-31: execution priority can change) — everything goes under WBS
         const wkL=[],rest=siteList,cw=a=>Object.assign(card(a,s.bulk),{hasWk:true,wkTxt:a.updW?t.wkDone:'⏳ '+t.wkTodo,wkC:a.updW?C.green:C.red});
         const H={ind:'16px',gap:'8px',mg:'4px 16px 0',pd:'10px 12px',fs:'15px',caret:'',cur:'default',toggle:()=>{}};
