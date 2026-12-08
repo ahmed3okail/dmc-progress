@@ -5,6 +5,11 @@
 // Keys come from private.push_config through rpc push_config_get() (service role) — nothing secret in this file.
 import webpush from "npm:web-push@3.6.7";
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
+import { AsyncLocalStorage } from "node:async_hooks";
+
+// db/38 multi-company: every lookup for one event stays inside the company of the row that fired it
+const CO = new AsyncLocalStorage<string | null>();
+const inCo = (q: any) => { const c = CO.getStore(); return c ? q.eq("company_id", c) : q; };
 
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
   auth: { persistSession: false },
@@ -35,10 +40,10 @@ const DISC: Record<string, [string, string]> = {
   MEC: ["مهندس الميكانيكا", "Mechanical Engineer"], ELE: ["مهندس الكهرباء", "Electrical Engineer"],
   LND: ["مهندس اللاندسكيب", "Landscape Engineer"],
 };
-const nameOf = (p?: Prof | null) => (p?.full_name || "").replace("@dmc.local", "") || "—";
+const nameOf = (p?: Prof | null) => (p?.full_name || "").replace(/@[a-z0-9-]+\.local$/i, "") || "—";
 
 async function profiles(filter: (q: any) => any = (q) => q): Promise<Prof[]> {
-  const { data } = await filter(sb.from("profiles").select("id,full_name,role,discipline,active,lang"));
+  const { data } = await filter(inCo(sb.from("profiles").select("id,full_name,role,discipline,active,lang")));
   // only people who have access (a bare sign-up = site role with no discipline gets nothing)
   return ((data || []) as Prof[]).filter((p) => p.active !== false && (p.role !== "site" || !!p.discipline));
 }
@@ -56,7 +61,7 @@ async function projectCode(id: string) {
   return (data as any)?.code || id;
 }
 async function requireCm() {
-  const { data } = await sb.from("app_settings").select("value").eq("key", "require_cm").maybeSingle();
+  const { data } = await inCo(sb.from("app_settings").select("value").eq("key", "require_cm")).maybeSingle();
   return (data as any)?.value !== false;
 }
 // Site engineers of a discipline on the given projects (falls back to the whole discipline if nobody is a member)
@@ -235,11 +240,13 @@ Deno.serve(async (req) => {
     }
     if (req.headers.get("x-hook-secret") !== c.hook_secret) return json({ error: "unauthorized" }, 401);
     const { table, type, record, old_record } = body;
-    let r: [Prof[], Msg] | null = null;
-    if (table === "progress_updates") r = await forUpdate(type, record, old_record);
-    else if (table === "notifications") r = await forNotification(record);
-    else if (table === "chat_messages") r = await forChat(record);
-    else if (table === "weekly_reports") r = await forReport(record);
+    const r: [Prof[], Msg] | null = await CO.run(record?.company_id || null, async () => {
+      if (table === "progress_updates") return await forUpdate(type, record, old_record);
+      if (table === "notifications") return await forNotification(record);
+      if (table === "chat_messages") return await forChat(record);
+      if (table === "weekly_reports") return await forReport(record);
+      return null;
+    });
     if (!r) return json({ skipped: true });
     return json(await send(r[0], r[1]));
   } catch (e: any) {

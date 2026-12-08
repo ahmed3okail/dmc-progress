@@ -1,0 +1,96 @@
+create table r(n serial, k text, v text);
+grant all on r to authenticated; grant all on r_n_seq to authenticated;
+create function as_user(u text) returns void language sql as $$ select set_config('request.jwt.claims', json_build_object('sub',u,'role','authenticated')::text, false) $$;
+grant execute on function as_user(text) to authenticated;
+-- DME admin = platform admin
+select as_user('00000000-0000-0000-0000-0000000000a1'); set role authenticated;
+insert into r(k,v) values ('DME admin my_company', (select my_company()->>'code')||' plan='||(select my_company()->>'plan')||' writable='||(select my_company()->>'writable')||' platform='||(select my_company()->>'platform_admin'));
+insert into r(k,v) values ('create company B', (select (platform_save_company(null,'acme','ACME Co','أكمي') is not null)::text));
+select platform_allow_admin((select id from companies where code='acme'),'boss@acme.local');
+insert into r(k,v) values ('platform list', (select string_agg(code||':'||plan||':'||sub_status||':users'||users||':proj'||projects||':acts'||activities,'  ') from platform_companies()));
+reset role;
+-- B admin signs up (auth inserts the user)
+insert into auth.users(id,email,raw_user_meta_data,raw_app_meta_data) values ('00000000-0000-0000-0000-0000000000b1','boss@acme.local','{"full_name":"Boss"}','{}');
+insert into r(k,v) values ('B admin profile', (select role||' @ '||(select code from companies where id=company_id) from profiles where id='00000000-0000-0000-0000-0000000000b1'));
+insert into r(k,v) values ('B admin is owner', (select (owner_id='00000000-0000-0000-0000-0000000000b1')::text from companies where code='acme'));
+do $$ begin insert into auth.users(id,email) values ('00000000-0000-0000-0000-0000000000b9','random@x.com'); insert into r(k,v) values('uninvited sign-up','ALLOWED-BAD'); exception when others then insert into r(k,v) values('uninvited sign-up','blocked'); end $$;
+select as_user('00000000-0000-0000-0000-0000000000b1'); set role authenticated;
+insert into r(k,v) values ('B sees projects/acts/updates', (select count(*) from projects)||'/'||(select count(*) from activities)||'/'||(select count(*) from progress_updates));
+insert into r(k,v) values ('B sees profiles', (select string_agg(full_name,',') from profiles));
+insert into r(k,v) values ('B sees chat/notif/members/audit', (select count(*) from chat_messages)||'/'||(select count(*) from notifications)||'/'||(select count(*) from project_members)||'/'||(select count(*) from audit_log));
+insert into r(k,v) values ('B audit rows all own company', (select bool_and(company_id=app_company())::text||' '||string_agg(distinct table_name,',') from audit_log));
+insert into r(k,v) values ('B sees settings', (select string_agg(key,',' order by key) from app_settings));
+insert into r(k,v) values ('B chat directory', (select string_agg(full_name,',') from chat_directory()));
+insert into r(k,v) values ('B companies / subscription visible', (select string_agg(code,',') from companies)||' / '||(select string_agg(plan||':'||status,',') from subscriptions));
+insert into projects(id,code,name,region) values ('P_acme_PX-1','PX-1','B project','nc');
+insert into r(k,v) values ('B project same code PX-1 as DME', (select (select code from companies where id=company_id) from projects where id='P_acme_PX-1'));
+do $$ begin insert into projects(id,code,name,region) values ('P_acme_PX-2','PX-2','B2','nc'); insert into r(k,v) values('B 2nd project (trial limit 1)','ALLOWED-BAD'); exception when others then insert into r(k,v) values('B 2nd project (trial limit 1)','blocked: '||sqlerrm); end $$;
+insert into activities(id,project_id,code,name,discipline,planned_start,planned_finish,weight,budget_qty,unit) values ('A_acme_1','P_acme_PX-1','X1','act','CIV',current_date,current_date+10,1,1,'LS');
+do $$ begin insert into activities(id,project_id,code,name,discipline,planned_start,planned_finish,weight,budget_qty,unit) select 'A_acme_'||g,'P_acme_PX-1','X'||g,'a','CIV',current_date,current_date+1,1,1,'LS' from generate_series(2,2001) g; insert into r(k,v) values('B 2001 activities (limit 2000)','ALLOWED-BAD'); exception when others then insert into r(k,v) values('B 2001 activities (limit 2000)','blocked: '||sqlerrm); end $$;
+insert into activities(id,project_id,code,name,discipline,planned_start,planned_finish,weight,budget_qty,unit) select 'A_acme_'||g,'P_acme_PX-1','X'||g,'a','CIV',current_date,current_date+1,1,1,'LS' from generate_series(2,1999) g;
+insert into r(k,v) values ('B 1999 activities import ok', (select count(*)::text from activities));
+do $$ declare n int; begin update activities set name='hacked' where id='A_1'; get diagnostics n = row_count; insert into r(k,v) values('B update DME activity (rows)', n::text); end $$;
+do $$ declare n int; begin delete from progress_updates where activity_id='A_1'; get diagnostics n = row_count; insert into r(k,v) values('B delete DME updates (rows)', n::text); end $$;
+do $$ begin insert into activities(id,project_id,code,name,discipline,planned_start,planned_finish,weight,budget_qty,unit) values ('A_evil','P_PX-1','EVIL','e','CIV',current_date,current_date,1,1,'LS'); insert into r(k,v) values('B insert into DME project','ALLOWED-BAD'); exception when others then insert into r(k,v) values('B insert into DME project','blocked: '||sqlerrm); end $$;
+do $$ begin insert into project_members values ('P_PX-1','00000000-0000-0000-0000-0000000000b1'); insert into r(k,v) values('B join DME project','ALLOWED-BAD'); exception when others then insert into r(k,v) values('B join DME project','blocked: '||sqlerrm); end $$;
+do $$ begin insert into progress_updates(id,activity_id,discipline,pct,status) values ('U_evil','A_1','CIV',50,'draft'); insert into r(k,v) values('B update on DME activity','ALLOWED-BAD'); exception when others then insert into r(k,v) values('B update on DME activity','blocked: '||sqlerrm); end $$;
+do $$ declare x int; begin x := admin_delete_project('P_PX-1','PX-1'); insert into r(k,v) values('B delete DME project','returned '||x||' (0 = not found)'); exception when others then insert into r(k,v) values('B delete DME project','blocked: '||sqlerrm); end $$;
+do $$ begin perform admin_set_password('00000000-0000-0000-0000-0000000000a2','aaaaaaaaaaaa'); insert into r(k,v) values('B set DME user password','ALLOWED-BAD'); exception when others then insert into r(k,v) values('B set DME user password','blocked: '||sqlerrm); end $$;
+do $$ begin perform admin_confirm_user('00000000-0000-0000-0000-0000000000a2'); insert into r(k,v) values('B confirm DME user','ALLOWED-BAD'); exception when others then insert into r(k,v) values('B confirm DME user','blocked: '||sqlerrm); end $$;
+do $$ declare n int; begin update profiles set role='site' where id='00000000-0000-0000-0000-0000000000a2'; get diagnostics n = row_count; insert into r(k,v) values('B edit DME profile (rows)', n::text); end $$;
+do $$ begin perform platform_companies(); insert into r(k,v) values('B platform list','ALLOWED-BAD'); exception when others then insert into r(k,v) values('B platform list','blocked: '||sqlerrm); end $$;
+do $$ begin perform platform_set_subscription((select app_company()),'enterprise','active',null); insert into r(k,v) values('B upgrade itself','ALLOWED-BAD'); exception when others then insert into r(k,v) values('B upgrade itself','blocked: '||sqlerrm); end $$;
+do $$ begin update subscriptions set ends_at='2099-01-01'; insert into r(k,v) values('B edit subscription table','ALLOWED-BAD'); exception when others then insert into r(k,v) values('B edit subscription table','blocked: '||sqlerrm); end $$;
+do $$ declare n int; begin update profiles set company_id=(select id from companies limit 0) where id='00000000-0000-0000-0000-0000000000b1'; insert into r(k,v) values('B change own company', (select (company_id is not null)::text from profiles where id='00000000-0000-0000-0000-0000000000b1')); exception when others then insert into r(k,v) values('B change own company','blocked: '||sqlerrm); end $$;
+insert into r(k,v) values ('B can_see DME project / photo', can_see_project('P_PX-1')::text||' / '||photo_project_ok('A_1/x.jpg')::text);
+insert into app_settings(key,value) values ('cutoff_dow','2') on conflict (company_id,key) do update set value=excluded.value;
+select admin_allow_signup('eng@acme.local');
+reset role;
+insert into auth.users(id,email,raw_user_meta_data,raw_app_meta_data) values ('00000000-0000-0000-0000-0000000000b2','eng@acme.local','{"full_name":"B Eng"}','{}');
+insert into r(k,v) values ('B engineer joins B', (select role||' @ '||(select code from companies where id=company_id) from profiles where id='00000000-0000-0000-0000-0000000000b2'));
+insert into r(k,v) values ('settings: DME cutoff / B cutoff', coalesce((select value::text from app_settings a join companies c on c.id=a.company_id where c.code='dmc' and key='cutoff_dow'),'(none=default 4)')||' / '||(select value::text from app_settings a join companies c on c.id=a.company_id where c.code='acme' and key='cutoff_dow'));
+insert into r(k,v) values ('DME rows hacked', (select count(*)::text from activities where name='hacked'));
+-- user limit: trial = 10 users with access
+insert into private.signup_allow(email, company_id) select 'u'||g||'@acme.local', (select id from companies where code='acme') from generate_series(1,12) g;
+insert into auth.users(id,email) select gen_random_uuid(), 'u'||g||'@acme.local' from generate_series(1,12) g;
+select as_user('00000000-0000-0000-0000-0000000000b1'); set role authenticated;
+do $$ declare u record; n int := 0; begin
+  for u in select id from profiles where email like 'u%@acme.local' order by email loop
+    begin update profiles set discipline='CIV' where id=u.id; n := n + 1; exception when others then insert into r(k,v) values('B give access #'||(n+1)||' (admin+eng+n)','blocked: '||sqlerrm); exit; end;
+  end loop; insert into r(k,v) values('B users given access before limit', n::text); end $$;
+reset role;
+-- B expires -> read only
+update subscriptions set ends_at = current_date - 30 where company_id=(select id from companies where code='acme');
+select as_user('00000000-0000-0000-0000-0000000000b1'); set role authenticated;
+do $$ declare n int; begin update activities set name='after expiry' where id='A_acme_1'; get diagnostics n = row_count; insert into r(k,v) values('B edit after expiry (rows)', n::text); end $$;
+do $$ begin insert into projects(id,code,name,region) values ('P_acme_Z','Z','z','nc'); insert into r(k,v) values('B insert after expiry','ALLOWED-BAD'); exception when others then insert into r(k,v) values('B insert after expiry','blocked: '||sqlerrm); end $$;
+insert into r(k,v) values ('B reads after expiry', (select count(*)::text from activities));
+insert into r(k,v) values ('B my_company after expiry', (select my_company()->>'sub_status')||' writable='||(select my_company()->>'writable'));
+reset role;
+-- platform admin renews with a payment
+select as_user('00000000-0000-0000-0000-0000000000a1'); set role authenticated;
+select platform_add_payment((select id from companies where code='acme'), 5000, current_date + 30, 'bank', 'TRX-1');
+insert into r(k,v) values ('after payment', (select string_agg(code||':'||sub_status||':'||coalesce(ends_at::text,'-')||':writable='||writable,'  ') from platform_companies()));
+insert into r(k,v) values ('DME admin sees projects (own only)', (select string_agg(code||'='||name,',') from projects));
+insert into r(k,v) values ('DME admin set own user password', (select (admin_set_password('00000000-0000-0000-0000-0000000000a2','bbbbbbbbbbbb') is null)::text));
+reset role;
+-- DME users unaffected
+select as_user('00000000-0000-0000-0000-0000000000a2'); set role authenticated;
+insert into r(k,v) values ('DME civil sees acts / B project', (select count(*) from activities)||' / '||(select count(*) from projects where id='P_acme_PX-1'));
+insert into progress_updates(id,activity_id,discipline,pct,status,remaining_days) values ('U_ok','A_1','CIV',20,'submitted',5);
+insert into r(k,v) values ('DME civil submit update', (select status||' @ '||(select code from companies where id=company_id) from progress_updates where id='U_ok'));
+reset role;
+select as_user('00000000-0000-0000-0000-0000000000a4'); set role authenticated;
+do $$ begin update progress_updates set status='endorsed' where id='U_ok'; insert into r(k,v) values('DME CM endorse', (select status::text from progress_updates where id='U_ok')); exception when others then insert into r(k,v) values('DME CM endorse','ERR '||sqlerrm); end $$;
+reset role;
+select as_user('00000000-0000-0000-0000-0000000000a3'); set role authenticated;
+do $$ begin update progress_updates set status='approved' where id='U_ok'; insert into r(k,v) values('DME planner verify', (select status::text from progress_updates where id='U_ok')); exception when others then insert into r(k,v) values('DME planner verify','ERR '||sqlerrm); end $$;
+insert into r(k,v) values ('DME planner sees projects', (select string_agg(id,',') from projects));
+insert into r(k,v) values ('DME planner audit rows visible (company only)', (select count(*)::text from audit_log where company_id <> app_company()));
+reset role;
+select as_user('00000000-0000-0000-0000-0000000000a1'); set role authenticated;
+insert into r(k,v) values ('DME admin activity log rows / other-company rows', (select count(*) from admin_activity(2000,true))||' / '||(select count(*) from admin_activity(2000,true) x where x.row_id like 'A_acme%' or x.row_id like 'P_acme%'));
+reset role;
+select set_config('request.jwt.claims','{}',false);
+insert into r(k,v) values ('cutoff reminders (cron) ran', (select send_cutoff_reminders()::text));
+select k, v from r order by n;
