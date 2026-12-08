@@ -1312,6 +1312,22 @@ button{transition:transform .08s ease,background-color .15s ease}button:active{t
 
 <sc-if value="{{ show.pf }}" hint-placeholder-val="{{ false }}">
   <div style="display:flex;flex-direction:column;gap:12px;padding:16px;max-width:980px;margin:0 auto;width:100%">
+    <sc-if value="{{ mfa.gate }}" hint-placeholder-val="{{ false }}">
+    <div style="background:#fff;border:1px solid #e2ded6;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px;max-width:460px;margin:20px auto;width:100%">
+      <div style="font-size:20px;font-weight:700">🔐 {{ mfa.title }}</div>
+      <div style="font-size:14px;color:#5f5a52;line-height:1.6">{{ mfa.help }}</div>
+      <sc-if value="{{ mfa.hasQr }}" hint-placeholder-val="{{ false }}">
+        <img src="{{ mfa.qr }}" alt="QR" style="width:200px;height:200px;align-self:center;background:#fff;border:1px solid #e2ded6;border-radius:10px;padding:6px">
+        <div style="font-size:12.5px;color:#5f5a52">{{ t.mfaKey }}</div>
+        <div data-nobidi="1" style="font-family:monospace;font-size:14px;background:#f4f1ea;border-radius:8px;padding:8px 10px;direction:ltr;overflow-wrap:anywhere;user-select:all">{{ mfa.secret }}</div>
+      </sc-if>
+      <input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" value="{{ mfa.code }}" onChange="{{ mfa.onCode }}" placeholder="{{ t.mfaCodePh }}" style="min-height:46px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:22px;letter-spacing:.3em;text-align:center;direction:ltr;min-width:0">
+      <sc-if value="{{ mfa.hasErr }}" hint-placeholder-val="{{ false }}"><div style="font-size:13.5px;color:#a32020">{{ mfa.err }}</div></sc-if>
+      <button onClick="{{ mfa.verify }}" style="min-height:46px;padding:0 16px;border-radius:10px;font-weight:700;font-size:14px;border:none;background:#145457;color:#fff;align-self:stretch">{{ mfa.btn }}</button>
+      <button onClick="{{ signOut }}" style="min-height:40px;border:none;background:transparent;color:#5f5a52;font-size:13.5px;text-decoration:underline">{{ t.signOut }}</button>
+    </div>
+    </sc-if>
+    <sc-if value="{{ mfa.ok }}" hint-placeholder-val="{{ true }}">
     <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div style="font-size:22px;font-weight:700;flex:1">🏢 {{ t.pfTitle }}</div><button onClick="{{ pfm.load }}" style="min-height:44px;padding:0 14px;border-radius:10px;font-weight:700;font-size:13.5px;border:1px solid #0f3d3e;color:#0f3d3e;background:#fff">{{ pfm.btn }}</button></div>
     <div style="font-size:13.5px;color:#5f5a52;line-height:1.5">{{ t.pfHelp }}</div>
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px">
@@ -1363,6 +1379,7 @@ button{transition:transform .08s ease,background-color .15s ease}button:active{t
             <input type="text" value="{{ pfm.nNameAr }}" onChange="{{ pfm.onNNameAr }}" placeholder="{{ t.pfNameAr }}" style="min-height:44px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:14px;min-width:0">
             <button onClick="{{ pfm.create }}" style="min-height:44px;padding:0 14px;border-radius:10px;font-weight:700;font-size:13.5px;border:none;background:#145457;color:#fff;align-self:flex-start">{{ pfm.createLbl }}</button>
     </div>
+    </sc-if>
   </div>
 </sc-if>
 
@@ -1707,6 +1724,16 @@ button{transition:transform .08s ease,background-color .15s ease}button:active{t
         </sc-if>
       </div>
       <sc-if value="{{ isSignedIn }}" hint-placeholder-val="{{ false }}"><div style="background:#fff;border:1px solid #e2ded6;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.5">
+        <button onClick="{{ cpw.toggle }}" style="display:flex;align-items:center;gap:8px;border:none;background:transparent;padding:0;font:inherit;color:inherit;text-align:start"><span style="font-size:18px">🔑</span><span style="font-weight:700;font-size:16px;flex:1">{{ t.cpwTitle }}</span><span style="color:#5f5a52">{{ cpw.caret }}</span></button>
+        <sc-if value="{{ cpw.open }}" hint-placeholder-val="{{ false }}">
+          <input type="password" autocomplete="current-password" value="{{ cpw.cur }}" onChange="{{ cpw.onCur }}" placeholder="{{ t.cpwCur }}" style="min-height:46px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:16px;min-width:0">
+          <input type="password" autocomplete="new-password" value="{{ cpw.nw }}" onChange="{{ cpw.onNw }}" placeholder="{{ t.cpwNew }}" style="min-height:46px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:16px;min-width:0">
+          <input type="password" autocomplete="new-password" value="{{ cpw.nw2 }}" onChange="{{ cpw.onNw2 }}" placeholder="{{ t.cpwNew2 }}" style="min-height:46px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:16px;min-width:0">
+          <sc-if value="{{ cpw.hasErr }}" hint-placeholder-val="{{ false }}"><div style="font-size:13.5px;color:#a32020">{{ cpw.err }}</div></sc-if>
+          <button onClick="{{ cpw.save }}" style="min-height:46px;padding:0 16px;border-radius:10px;font-weight:700;font-size:14px;border:none;background:#145457;color:#fff;align-self:flex-start">{{ cpw.btn }}</button>
+        </sc-if>
+      </div></sc-if>
+      <sc-if value="{{ isSignedIn }}" hint-placeholder-val="{{ false }}"><div style="background:#fff;border:1px solid #e2ded6;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.5">
         <div style="display:flex;align-items:center;gap:8px"><span style="font-size:18px">🔔</span><div style="font-weight:700;font-size:16px;flex:1">{{ t.pushTitle }}</div></div>
         <div style="display:inline-flex;align-self:flex-start;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:{{ pushBg }};color:{{ pushFg }}">{{ pushStatus }}</div>
         <div style="font-size:13px;color:#5f5a52">{{ t.pushWhat }}</div>
@@ -1973,7 +2000,7 @@ adjPreview:(p0,p1,q0,q1,u)=>`سيُعتمد بنسبة ${p1}% (المرسل ${p0
 err_adjComment:'التعليق مطلوب عند التعديل',err_adjFinish:'لا يمكن التعديل إلى 100% — لم يُدخل المهندس تاريخ النهاية الفعلية. أعد التحديث بدلاً من ذلك.',t_adjusted:'تم التعديل والموافقة — تم إشعار المهندس',repProjSummary:'ملخص المشروع',repPhotos:'صور الموقع هذا الأسبوع',repNoPhotos:'لا توجد صور مرفقة هذا الأسبوع.',actPhotos:'صور النشاط',ev_adjusted:'عُدّل'});
 Object.assign(I18N.en,{title:'Injaz',modules:'Modules',roleView:'Role view',demoUser:'Demo mode · no sign-in',
 connTitle:'Database connection',connDemo:'Not connected — DEMO mode (this browser only)',connLive:h=>'Connected to shared database · '+h,connHelp:'Paste your Supabase Project URL and anon public key (Project Settings → API). Saved in this browser.',connFile:'Connection is set by the site administrator (config.js).',connect:'Connect',disconnect:'Disconnect (back to demo)',connBad:'Enter a valid https URL and anon key',
-signIn:'Sign in',signUp:'Create account',signOut:'Sign out',wait:'Please wait…',email:'Username or email',tab_users:'Users',tab_pf:'Platform',pfTile:{all:'Companies',paid:'Paid',trial:'On trial',ending:'Ending in 14 days',ro:'Read-only / stopped'},usersTitle:'Users & permissions',usersHelp:'Add colleagues with “+ Add user” using their work e-mail (or a username). Set role, discipline, projects and who they report to. Changes apply immediately.',you:'You',uActive:'Active',uDisabled:'Disabled',uRole:'Role',uDisc:'Discipline',uProj:'Projects (site engineers & CM see only these)',cantDemoteSelf:'You cannot remove your own admin role',savedOk:'Saved',password:'Password',loginTag:'Site progress · Planning · Reporting',loginSub:'Sign in with your company account. Your role and discipline are assigned by the administrator.',
+signIn:'Sign in',signUp:'Create account',signOut:'Sign out',wait:'Please wait…',email:'Username or email',tab_users:'Users',mfaTitleNew:'Protect the platform account',mfaTitle:'Enter your code',mfaHelpNew:'1) Open an authenticator app on your phone (Google Authenticator or Microsoft Authenticator). 2) Add an account and scan this QR code, or type the key under it. 3) Type the 6-digit code it shows. From now on the platform asks for a new code at every sign-in.',mfaHelp:'Open your authenticator app and type the 6-digit code for Injaz.',mfaKey:'Or type this key in the app:',mfaCodePh:'6-digit code',mfaBtnNew:'Turn on and continue',mfaBtn:'Continue',mfaBad:'Wrong or expired code, try the new one',cpwTitle:'Change my password',cpwCur:'Current password',cpwNew:'New password (10 characters or more)',cpwNew2:'New password again',cpwSave:'Save new password',cpwNeed:'Fill in the current and the new password',cpwShort:'The new password must be 10 characters or more',cpwMismatch:'The two new passwords are not the same',cpwSame:'The new password is the same as the current one',cpwWrong:'The current password is wrong',cpwOk:'Password changed',idleOut:'Signed out after 30 minutes without use',tab_pf:'Platform',pfTile:{all:'Companies',paid:'Paid',trial:'On trial',ending:'Ending in 14 days',ro:'Read-only / stopped'},usersTitle:'Users & permissions',usersHelp:'Add colleagues with “+ Add user” using their work e-mail (or a username). Set role, discipline, projects and who they report to. Changes apply immediately.',you:'You',uActive:'Active',uDisabled:'Disabled',uRole:'Role',uDisc:'Discipline',uProj:'Projects (site engineers & CM see only these)',cantDemoteSelf:'You cannot remove your own admin role',savedOk:'Saved',password:'Password',loginTag:'Site progress · Planning · Reporting',loginSub:'Sign in with your company account. Your role and discipline are assigned by the administrator.',
 signUpNote:'No account? The administrator creates accounts — ask them for your username and password. Company users: type username@company code.',loginNeed:'Enter username and password',signUpNeed:'Enter a username and a password of at least 10 characters',signUpOk:'Account created — confirm your email, then sign in.',
 noProfile:'No profile found for this account. Ask the administrator.',inactive:'Your account is disabled.',openDemo:'Open demo mode instead',connecting:'Connecting…',
 liveBar:(h,s)=>'LIVE · Shared database'+(s?' · '+s:''),syncing:'Saving…',syncedAt:x=>'synced '+x,syncErr:'Not saved:',planLimit:(k,n)=>'Your subscription plan allows '+n+' '+({projects:'projects',activities:'activities',users:'users with access'}[k]||k)+'. Ask Injaz to upgrade the plan.',coRO:'Your company subscription has ended — the app is read-only until it is renewed.',coROBar:'⛔ Subscription ended — read-only. You can view and download reports; contact Injaz to renew.',coTrial:n=>n>0?'Trial: '+n+' day(s) left':'Trial ends today',coEnds:n=>'Subscription ends in '+n+' day(s) — contact Injaz to renew',coGrace:n=>'Subscription ended — '+Math.max(0,n)+' day(s) of grace left before read-only',
@@ -1986,7 +2013,7 @@ storageLive3:'Free plan limits apply (database size, file storage, inactive proj
 prole_site:'Site engineer',prole_cm:'Construction Manager',prole_planner:'Planning Engineer',prole_pm:'Project Manager / Planning Manager',prole_admin:'Administrator'});
 Object.assign(I18N.ar,{title:'إنجاز',modules:'الوحدات',roleView:'عرض حسب الدور',demoUser:'وضع تجريبي · بدون تسجيل دخول',
 connTitle:'الاتصال بقاعدة البيانات',connDemo:'غير متصل — وضع تجريبي (هذا المتصفح فقط)',connLive:h=>'متصل بقاعدة بيانات مشتركة · '+h,connHelp:'الصق رابط مشروع Supabase والمفتاح العام anon، وتلاقيهم في إعدادات المشروع في صفحة الـ API. بيتحفظوا في المتصفح ده بس.',connFile:'الاتصال مضبوط من مسؤول الموقع (config.js).',connect:'اتصال',disconnect:'قطع الاتصال (العودة للتجريبي)',connBad:'أدخل رابط https صحيح والمفتاح العام',
-signIn:'تسجيل الدخول',signUp:'إنشاء حساب',signOut:'تسجيل الخروج',wait:'انتظر…',email:'اسم المستخدم أو البريد',tab_users:'المستخدمون',tab_pf:'المنصة',pfTile:{all:'الشركات',paid:'مشتركة',trial:'في التجربة',ending:'بتخلص خلال 14 يوم',ro:'قراءة بس / موقوفة'},usersTitle:'المستخدمون والصلاحيات',usersHelp:'ضيف الزملاء من «+ إضافة مستخدم» بإيميل الشغل (أو اسم مستخدم). حدد الدور والتخصص والمشاريع وهو تابع لمين. التغيير يطبق فوراً.',you:'أنت',uActive:'نشط',uDisabled:'موقوف',uRole:'الدور',uDisc:'التخصص',uProj:'المشاريع (مهندس الموقع ومدير الإنشاءات يرون هذه فقط)',cantDemoteSelf:'لا يمكنك إزالة صلاحية المسؤول عن نفسك',savedOk:'تم الحفظ',password:'كلمة المرور',loginTag:'متابعة تقدم الموقع · التخطيط · التقارير',loginSub:'سجّل الدخول بحساب الشركة. الدور والتخصص يحددهما مسؤول النظام.',
+signIn:'تسجيل الدخول',signUp:'إنشاء حساب',signOut:'تسجيل الخروج',wait:'انتظر…',email:'اسم المستخدم أو البريد',tab_users:'المستخدمون',mfaTitleNew:'حماية حساب المنصة',mfaTitle:'اكتب الكود',mfaHelpNew:'١) افتح على موبايلك تطبيق Google Authenticator أو Microsoft Authenticator. ٢) أضف حساب وامسح الكود ده، أو اكتب المفتاح اللي تحته. ٣) اكتب هنا الكود اللي من ٦ أرقام. من النهارده المنصة هتطلب كود جديد مع كل دخول.',mfaHelp:'افتح تطبيق الأكواد على موبايلك واكتب الكود بتاع إنجاز (٦ أرقام).',mfaKey:'أو اكتب المفتاح ده في التطبيق:',mfaCodePh:'الكود (٦ أرقام)',mfaBtnNew:'فعّل وكمّل',mfaBtn:'كمّل',mfaBad:'الكود غلط أو خلص وقته، جرب الكود الجديد',cpwTitle:'تغيير كلمة السر',cpwCur:'كلمة السر الحالية',cpwNew:'كلمة السر الجديدة (١٠ حروف أو أكتر)',cpwNew2:'كلمة السر الجديدة تاني',cpwSave:'احفظ كلمة السر الجديدة',cpwNeed:'اكتب كلمة السر الحالية والجديدة',cpwShort:'كلمة السر الجديدة لازم تبقى ١٠ حروف أو أكتر',cpwMismatch:'كلمتين السر الجداد مش زي بعض',cpwSame:'كلمة السر الجديدة زي القديمة',cpwWrong:'كلمة السر الحالية غلط',cpwOk:'اتغيرت كلمة السر',idleOut:'اتعمل خروج لوحده بعد ٣٠ دقيقة من غير استخدام',tab_pf:'المنصة',pfTile:{all:'الشركات',paid:'مشتركة',trial:'في التجربة',ending:'بتخلص خلال 14 يوم',ro:'قراءة بس / موقوفة'},usersTitle:'المستخدمون والصلاحيات',usersHelp:'ضيف الزملاء من «+ إضافة مستخدم» بإيميل الشغل (أو اسم مستخدم). حدد الدور والتخصص والمشاريع وهو تابع لمين. التغيير يطبق فوراً.',you:'أنت',uActive:'نشط',uDisabled:'موقوف',uRole:'الدور',uDisc:'التخصص',uProj:'المشاريع (مهندس الموقع ومدير الإنشاءات يرون هذه فقط)',cantDemoteSelf:'لا يمكنك إزالة صلاحية المسؤول عن نفسك',savedOk:'تم الحفظ',password:'كلمة المرور',loginTag:'متابعة تقدم الموقع · التخطيط · التقارير',loginSub:'سجّل الدخول بحساب الشركة. الدور والتخصص يحددهما مسؤول النظام.',
 signUpNote:'معندكش حساب؟ الحسابات بيعملها الأدمن بس — اطلب منه اسم المستخدم وكلمة المرور. لو شركتك غير DME اكتب: اسم المستخدم@كود الشركة.',loginNeed:'أدخل البريد وكلمة المرور',signUpNeed:'أدخل البريد وكلمة مرور 10 أحرف على الأقل',signUpOk:'تم إنشاء الحساب — أكّد بريدك ثم سجّل الدخول.',
 noProfile:'لا يوجد ملف لهذا الحساب. تواصل مع المسؤول.',inactive:'حسابك موقوف.',openDemo:'فتح الوضع التجريبي بدلاً من ذلك',connecting:'جارٍ الاتصال…',
 liveBar:(h,s)=>'مباشر · قاعدة بيانات مشتركة'+(s?' · '+s:''),syncing:'جارٍ الحفظ…',syncedAt:x=>'آخر مزامنة '+x,syncErr:'لم يُحفظ:',planLimit:(k,n)=>'باقة الاشتراك بتسمح بـ '+n+' '+({projects:'مشروع',activities:'نشاط',users:'مستخدم شغال'}[k]||k)+' بس. كلّم إنجاز علشان تكبّر الباقة.',coRO:'اشتراك شركتك انتهى — التطبيق للقراءة بس لحد ما يتجدد.',coROBar:'⛔ الاشتراك انتهى — قراءة بس. تقدر تشوف وتنزّل التقارير؛ كلّم إنجاز للتجديد.',coTrial:n=>n>0?'فترة تجربة: باقي '+n+' يوم':'فترة التجربة بتخلص النهارده',coEnds:n=>'الاشتراك بيخلص بعد '+n+' يوم — كلّم إنجاز للتجديد',coGrace:n=>'الاشتراك خلص — باقي '+Math.max(0,n)+' يوم سماح قبل ما يبقى قراءة بس',
@@ -2522,10 +2549,37 @@ class Component extends DCLogic {
       if(!was)this.setState({report:false,repGhost:false});if(html)await this.pdfSave(html,info.no,this.state.lang);},600));}
   canCut(){return !this.live()||(this.state.profile&&this.state.profile.role==='admin');}
   async setCut(n){if(!this.canCut())return;if(this.live()){const sb=this._sb;const {error}=await sb.from('app_settings').upsert({key:'cutoff_dow',value:n});if(error){this.toast(error.message);return;}this.setState({settingsDb:Object.assign({},this.state.settingsDb,{cutoff_dow:n})});}else{try{localStorage.setItem('dmc-erp:cutDow',String(n));}catch(e){}this.setState({cutDow:n});}}
-  pfOnly(){const c=this.state.co;return this.live()&&!!(c&&c.platform_admin&&c.code==='injaz');}
+  pfOnly(){const c=this.state.co;return this.live()&&!!(c&&c.platform_member&&c.code==='injaz');}
+  // platform account: second factor (authenticator app code). db/39 refuses platform powers without it.
+  async mfaInit(){const sb=this._sb;if(!sb)return;this.setState({mfa:{step:'wait'}});
+    try{const r=await sb.auth.mfa.listFactors();if(r.error)throw r.error;const all=(r.data&&r.data.all)||[];
+      const ok=all.find(f=>f.factor_type==='totp'&&f.status==='verified');
+      if(ok){this.setState({mfa:{step:'verify',factorId:ok.id,code:''}});return;}
+      for(const f of all.filter(f=>f.status!=='verified'))try{await sb.auth.mfa.unenroll({factorId:f.id});}catch(e){}
+      const e=await sb.auth.mfa.enroll({factorType:'totp',friendlyName:'Injaz '+new Date().toISOString().slice(0,16)});if(e.error)throw e.error;
+      let qr=(e.data.totp&&e.data.totp.qr_code)||'';if(qr&&qr.indexOf('data:')!==0)qr='data:image/svg+xml;utf8,'+encodeURIComponent(qr);
+      this.setState({mfa:{step:'enroll',factorId:e.data.id,qr,secret:(e.data.totp&&e.data.totp.secret)||'',code:''}});}
+    catch(err){this.setState({mfa:{step:'verify',err:(err&&err.message)||String(err),code:''}});}}
+  async mfaVerify(){const sb=this._sb,m=this.state.mfa||{},t=this.T(),code=String(m.code||'').replace(/\D/g,'');
+    if(!m.factorId){this.mfaInit();return;}if(code.length!==6){this.setState({mfa:Object.assign({},m,{err:t.mfaBad})});return;}
+    this.setState({mfa:Object.assign({},m,{busy:true,err:''})});
+    const r=await sb.auth.mfa.challengeAndVerify({factorId:m.factorId,code});
+    if(r.error){this.setState({mfa:Object.assign({},m,{busy:false,code:'',err:t.mfaBad})});return;}
+    this.setState({mfa:{step:'done'}});this._act=Date.now();await this.loadCo();}
+  async chgPw(){const s=this.state,c=s.cpw||{},t=this.T(),sb=this._sb,set=o=>this.setState({cpw:Object.assign({},this.state.cpw||{},o)});
+    if(!c.cur||!c.nw){set({err:t.cpwNeed});return;}if(c.nw.length<10){set({err:t.cpwShort});return;}
+    if(c.nw!==c.nw2){set({err:t.cpwMismatch});return;}if(c.nw===c.cur){set({err:t.cpwSame});return;}
+    const email=s.user&&s.user.email;if(!sb||!email)return;set({busy:true,err:''});
+    try{const cf=connCfg(),m=await sbLib(),tmp=m.createClient(cf.url,cf.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'dmc-erp-pwcheck'}});
+      const chk=await tmp.auth.signInWithPassword({email,password:c.cur});
+      if(chk.error){set({busy:false,err:t.cpwWrong});return;}try{await tmp.auth.signOut({scope:'local'});}catch(e){}
+      const r=await sb.auth.updateUser({password:c.nw});if(r.error){set({busy:false,err:r.error.message});return;}
+      this.setState({cpw:{open:false}});this.toast(t.cpwOk);}
+    catch(e){set({busy:false,err:(e&&e.message)||String(e)});}}
+  idleCheck(){if(!this.pfOnly()||this.state.auth!=='ready')return;if(Date.now()-(this._act||Date.now())>30*60e3){this._act=Date.now();const t=this.T();this.signOut().then(()=>this.toast(t.idleOut));}}
   canSwitch(){if(this.pfOnly())return false;return !this.live()||(this.state.profile&&this.state.profile.role==='admin');}
   savePrefs(){try{localStorage.setItem(PREF_KEY,JSON.stringify({lang:this.state.lang}));}catch(e){}}
-  componentDidMount(){applyDark(this.state.dark);this._onVis=()=>{if(document.hidden){if(this._wake)try{this._wake.abort();}catch(e){}}else setTimeout(()=>this.wakeStart(),500);};document.addEventListener('visibilitychange',this._onVis);if(this.state.wakeOn)setTimeout(()=>this.wakeStart(),2500);
+  componentDidMount(){this._act=Date.now();const act=()=>{this._act=Date.now();};['pointerdown','keydown','scroll','touchstart'].forEach(e=>window.addEventListener(e,act,{passive:true}));this._idleT=setInterval(()=>this.idleCheck(),60e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)this.idleCheck();});applyDark(this.state.dark);this._onVis=()=>{if(document.hidden){if(this._wake)try{this._wake.abort();}catch(e){}}else setTimeout(()=>this.wakeStart(),500);};document.addEventListener('visibilitychange',this._onVis);if(this.state.wakeOn)setTimeout(()=>this.wakeStart(),2500);
     try{this._bidiObs=new MutationObserver(()=>{if(this._bidiQ||this.state.lang!=='ar')return;this._bidiQ=requestAnimationFrame(()=>{this._bidiQ=0;try{bidiFix(document.body);}catch(e){}});});
       this._bidiObs.observe(document.body,{subtree:true,childList:true,characterData:true});}catch(e){}this._onOnline=()=>{if(this._offAuth){this.reconnect();return;}this.setState({offline:false});this.flushOutbox();this.reloadLive();};this._onOffline=()=>this.setState({offline:true});window.addEventListener('online',this._onOnline);window.addEventListener('offline',this._onOffline);this._onResize=()=>{const w=window.innerWidth>=1024;if(w!==this.state.wide)this.setState({wide:w});};window.addEventListener('resize',this._onResize);this._onResize();
     try{const p=JSON.parse(localStorage.getItem(PREF_KEY)||'{}');if(p.lang&&p.lang!==this.state.lang)this.setState({lang:p.lang});}catch(e){}
@@ -2637,7 +2691,7 @@ class Component extends DCLogic {
   coDom(){const c=this.state.co;return (c&&c.code)||'dmc';}
   // ids are built from codes; another company's project with the same code must not clash with DME's
   idPre(){const c=this.state.co;return this.live()&&c&&c.code&&c.code!=='dmc'?c.code+'_':'';}
-  async loadCo(){const sb=this._sb;if(!sb)return;try{const r=await sb.rpc('my_company');if(!r.error){this.setState({co:r.data||null});if(r.data&&r.data.platform_admin)this.pfLoad();}}catch(e){}}
+  async loadCo(){const sb=this._sb;if(!sb)return;try{const r=await sb.rpc('my_company');if(!r.error){const c=r.data||null;this.setState({co:c});if(c&&c.platform_admin)this.pfLoad();else if(c&&c.platform_member&&c.code==='injaz')this.mfaInit();}}catch(e){}}
   errTx(m){if(typeof m!=='string')return m;const t=this.T(),x=m.match(/PLAN_LIMIT:(\w+):(\d+)/);if(x)return t.planLimit(x[1],x[2]);
     if(/co_sub_|Subscription is not active/.test(m))return t.coRO;return m;}
   async pfLoad(){const sb=this._sb;if(!sb)return;this.setState({pfBusy:true,pfOpen:true});
@@ -3115,7 +3169,7 @@ class Component extends DCLogic {
       if(bulk&&!a.pending&&a.actual<100&&(a.ps<=TODAY||a.actual>0)){const b=this.bulkBase(a),v=s.bulkVals[a.id]!=null?s.bulkVals[a.id]:b;
         Object.assign(o,{bulkOn:true,bulkTxt:v+'%',bulkFrom:v!==b?b+'% →':'',bulkColor:v!==b?C.blue:'#1b1a17',dec:()=>this.bulkStep(a,-5),inc:()=>this.bulkStep(a,5),inc10:()=>this.bulkStep(a,10),full:()=>this.bulkStep(a,null),hasBulkErr:!!s.bulkErr[a.id],bulkErr:s.bulkErr[a.id]||''});}
       return o;};
-    const role=s.role,isPf=this.live()&&!!(s.co&&s.co.platform_admin),pfOnly=isPf&&s.co.code==='injaz',tab=pfOnly?'pf':(s.tab[role]||'acts');
+    const role=s.role,pfOnly=this.pfOnly(),isPf=pfOnly,tab=pfOnly?'pf':(s.tab[role]||'acts');
     const setTab=k=>()=>{if(k==='pf')this.pfLoad();this.setState({tab:Object.assign({},s.tab,{[role]:k}),detail:null,review:null,errors:[],bulk:false,bulkVals:{},bulkErr:{}});this.top();};
     const qS=this.qStatuses(isRev?s.role:'planner');const pendingAll=s.data.updates.filter(u=>qS.indexOf(u.status)>=0&&D.actMap[u.actId]).sort((a,b)=>a.submitted<b.submitted?-1:1);
     const mine=D.acts.filter(a=>a.eng===s.eng);
@@ -3819,7 +3873,14 @@ class Component extends DCLogic {
       meths:[['bank',t.pfMeth.bank],['cash',t.pfMeth.cash],['cheque',t.pfMeth.cheque]].map(([k,l])=>chip(l,(pfE.method||'bank')===k,()=>this.pfSet('method',k))),pay:()=>this.pfPay(),
       aUser:pfE.aUser||'',onAUser:e=>this.pfSet('aUser',e.target.value),aName:pfE.aName||'',onAName:e=>this.pfSet('aName',e.target.value),
       aPw:pfE.aPw||'',onAPw:e=>this.pfSet('aPw',e.target.value),mkAdmin:()=>this.pfAdmin()};
-    const liveVals={coBar,pfm:pfV,isDemo:!live,isLive:live,wide:s.wide,notWide:!s.wide,showRoleBar:this.canSwitch()&&!s.wide,showSideRoles:this.canSwitch(),
+    const mf=s.mfa||{},mfNew=mf.step==='enroll';
+    const mfaV={gate:pfOnly&&!(s.co&&s.co.platform_admin),ok:!(pfOnly&&!(s.co&&s.co.platform_admin)),title:mfNew?t.mfaTitleNew:t.mfaTitle,help:mf.step==='wait'?t.wait:mfNew?t.mfaHelpNew:t.mfaHelp,
+      hasQr:mfNew&&!!mf.qr,qr:mf.qr||'',secret:mf.secret||'',code:mf.code||'',onCode:e=>this.setState({mfa:Object.assign({},this.state.mfa||{},{code:e.target.value,err:''})}),
+      hasErr:!!mf.err,err:mf.err||'',btn:mf.busy?t.wait:mfNew?t.mfaBtnNew:t.mfaBtn,verify:()=>this.mfaVerify()};
+    const cp=s.cpw||{},cpSet=o=>this.setState({cpw:Object.assign({},this.state.cpw||{},o,{err:''})});
+    const cpwV={open:!!cp.open,caret:cp.open?'▴':'▾',toggle:()=>this.setState({cpw:{open:!cp.open}}),cur:cp.cur||'',nw:cp.nw||'',nw2:cp.nw2||'',
+      onCur:e=>cpSet({cur:e.target.value}),onNw:e=>cpSet({nw:e.target.value}),onNw2:e=>cpSet({nw2:e.target.value}),hasErr:!!cp.err,err:cp.err||'',btn:cp.busy?t.wait:t.cpwSave,save:()=>this.chgPw()};
+    const liveVals={coBar,pfm:pfV,mfa:mfaV,cpw:cpwV,isDemo:!live,isLive:live,wide:s.wide,notWide:!s.wide,showRoleBar:this.canSwitch()&&!s.wide,showSideRoles:this.canSwitch(),
       showLogin:live&&s.auth!=='ready',authChecking:live&&s.auth==='checking',authForm:live&&s.auth==='signedOut',
       loginEmail:s.loginEmail,loginPw:s.loginPw,onLoginEmail:e=>this.setState({loginEmail:e.target.value}),onLoginPw:e=>this.setState({loginPw:e.target.value}),
       signIn:()=>this.signIn(),signUp:()=>this.signUp(),openDemo:()=>this.openDemo(),hasLoginErr:!!s.loginErr,loginErr:s.loginErr,signInLbl:s.loginBusy?t.wait:t.signIn,
