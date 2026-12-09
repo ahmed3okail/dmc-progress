@@ -632,6 +632,7 @@ button{transition:transform .08s ease,background-color .15s ease}button:active{t
         </div></sc-for>
       </div></sc-if>
     </div>
+<sc-if value="{{ p6On }}" hint-placeholder-val="{{ true }}">
     <div style="background:#fff;border:1.5px solid #145457;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px">
       <div style="display:flex;align-items:center;gap:10px"><span data-keepcolor="1" style="width:36px;height:36px;border-radius:10px;background:#145457;color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px">P6</span><div style="flex:1;min-width:0"><div style="font-weight:700;font-size:16px">{{ t.p6Title }}</div><div style="font-size:12.5px;color:#605a51;line-height:1.45">{{ t.p6Help }}</div></div></div>
       <label style="min-height:50px;border:none;background:#145457;color:#fff;border-radius:10px;font-weight:700;font-size:14px;display:grid;place-items:center;cursor:pointer;text-align:center;padding:0 8px">📂 {{ t.xerPick }}<input type="file" accept=".xer,.XER,text/plain" onChange="{{ onXerFile }}" style="display:none"></label>
@@ -687,6 +688,7 @@ button{transition:transform .08s ease,background-color .15s ease}button:active{t
         <button onClick="{{ p6Export }}" style="min-height:48px;border:1px solid #145457;background:#fff;color:#145457;border-radius:10px;font-weight:700;font-size:14px">↓ {{ t.p6ExpBtn }}</button></sc-if>
       </div>
     </div>
+</sc-if><sc-if value="{{ p6Lock }}" hint-placeholder-val="{{ false }}"><div style="background:#faf8f4;border:1.5px dashed #cfc9bf;border-radius:14px;padding:14px;font-size:14px;color:#4a463f;line-height:1.6">{{ p6LockTx }}</div></sc-if>
     <div style="background:#fff;border:1px solid #e2ded6;border-radius:10px;overflow:hidden">
       <button onClick="{{ toggleGuide }}" style="width:100%;text-align:start;border:none;background:transparent;padding:12px;display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px;color:inherit">{{ guideBtn }} {{ t.columns }}<span style="margin-inline-start:auto;font-size:12px;font-weight:600;color:#605a51">{{ t.colGuideHint }}</span></button>
       <sc-if value="{{ guideOpen }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;border-top:1px solid #f0ede7">
@@ -1310,6 +1312,87 @@ button{transition:transform .08s ease,background-color .15s ease}button:active{t
   </div>
 </sc-if>
 
+<sc-if value="{{ lockV.show }}" hint-placeholder-val="{{ false }}">
+  <div style="padding:16px;max-width:560px;margin:24px auto;width:100%">
+    <div style="background:#fff;border:1px solid #e2ded6;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+      <div style="font-size:34px" aria-hidden="true">🔒</div>
+      <div style="font-size:20px;font-weight:800">{{ lockV.title }}</div>
+      <div style="font-size:14.5px;color:#5f5a52;line-height:1.6">{{ lockV.help }}</div>
+      <sc-if value="{{ lockV.canUp }}" hint-placeholder-val="{{ false }}"><button onClick="{{ lockV.go }}" style="min-height:46px;padding:0 18px;border-radius:12px;border:none;background:#145457;color:#fff;font-weight:800;font-size:14px">{{ t.subSeePlans }}</button></sc-if>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ show.sub }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;flex-direction:column;gap:14px;padding:16px;max-width:1100px;margin:0 auto;width:100%">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div style="font-size:22px;font-weight:700;flex:1">💳 {{ t.subTitle }}</div><button onClick="{{ sbV.load }}" style="min-height:44px;padding:0 14px;border-radius:10px;font-weight:700;font-size:13.5px;border:1px solid #0f3d3e;color:#0f3d3e;background:#fff">{{ t.al_refresh }}</button></div>
+    <div style="display:flex;flex-wrap:wrap;gap:14px">
+      <div data-keepcolor="1" style="flex:1 1 380px;background:#0f3d3e;color:#fff;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="font-size:13.5px;color:#cde3e3;flex:1">{{ t.subCur }}</span><span style="background:{{ sbV.stBg }};color:{{ sbV.stFg }};font-weight:700;font-size:12.5px;border-radius:999px;padding:3px 12px">{{ sbV.st }}</span></div>
+        <div style="font-size:28px;font-weight:800">{{ sbV.plan }}</div>
+        <div style="font-size:15px;line-height:1.5">{{ sbV.left }}</div>
+        <sc-if value="{{ sbV.hasPend }}" hint-placeholder-val="{{ false }}"><div style="font-size:13.5px;background:rgba(255,255,255,.12);border-radius:10px;padding:8px 10px">⏳ {{ sbV.pendTxt }}</div></sc-if>
+      </div>
+      <div style="flex:1 1 380px;background:#fff;border:1px solid #e2ded6;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px">
+        <div style="font-size:17px;font-weight:800">{{ t.subUse }}</div>
+        <sc-for list="{{ sbV.use }}" as="u" hint-placeholder-count="3"><div style="display:flex;flex-direction:column;gap:5px"><div style="display:flex;gap:8px;font-size:14px"><span style="font-weight:700;flex:1">{{ u.label }}</span><span style="color:#5f5a52">{{ u.txt }}</span></div><div style="height:9px;background:#ece7dc;border-radius:999px;overflow:hidden"><div style="width:{{ u.w }};height:100%;background:{{ u.c }};border-radius:999px"></div></div></div></sc-for>
+        <sc-if value="{{ sbV.hasWarn }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:#b23c1d;background:#ffe1d6;border-radius:10px;padding:8px 10px">{{ sbV.warn }}</div></sc-if>
+      </div>
+    </div>
+    <sc-if value="{{ sbV.hasLocked }}" hint-placeholder-val="{{ false }}">
+      <div style="background:#fff;border:1px solid #e2ded6;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px">
+        <div style="font-size:17px;font-weight:800">{{ t.subLocked }}</div>
+        <div style="font-size:13.5px;color:#5f5a52">{{ t.subLockedHelp }}</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">
+          <sc-for list="{{ sbV.locked }}" as="x" hint-placeholder-count="3"><div style="border:1px solid #e2ded6;border-radius:12px;padding:12px;background:#faf8f4;display:flex;flex-direction:column;gap:6px"><b>🔒 {{ x.name }}</b><span style="font-size:13px;color:#5f5a52">{{ x.from }}</span><button onClick="{{ x.pick }}" style="min-height:42px;border-radius:10px;border:1.5px solid #145457;background:#fff;color:#145457;font-weight:700;font-size:13.5px">{{ x.btn }}</button></div></sc-for>
+        </div>
+      </div>
+    </sc-if>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div style="font-size:17px;font-weight:800;flex:1">{{ t.subPlans }}</div>
+      <div role="group" style="display:flex;gap:4px;background:#fff;border:1px solid #e2ded6;border-radius:999px;padding:4px"><sc-for list="{{ sbV.pers }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="min-height:40px;padding:0 16px;border-radius:999px;border:none;background:{{ c.bg }};color:{{ c.fg }};font-weight:700;font-size:13.5px">{{ c.label }}</button></sc-for></div></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;align-items:stretch">
+      <sc-for list="{{ sbV.cards }}" as="p" hint-placeholder-count="4"><div style="background:{{ p.bg }};border:1.5px solid {{ p.bd }};border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;align-items:center;gap:6px"><span style="font-size:18px;font-weight:800;flex:1">{{ p.name }}</span><sc-if value="{{ p.isCur }}" hint-placeholder-val="{{ false }}"><span style="font-size:11.5px;font-weight:700;background:#e5f4e4;color:#1e6b34;border-radius:999px;padding:2px 8px">{{ t.subCurTag }}</span></sc-if></div>
+        <div><span style="font-size:12.5px;color:#5f5a52">{{ p.from }}</span> <span style="font-size:26px;font-weight:800;color:#0f3d3e">{{ p.price }}</span> <span style="font-size:13px;color:#5f5a52">{{ p.per }}</span></div>
+        <div style="display:flex;flex-direction:column;gap:5px;font-size:13.5px"><sc-for list="{{ p.feats }}" as="f" hint-placeholder-count="5"><span>✓ {{ f.txt }}</span></sc-for></div>
+        <div style="flex:1"></div>
+        <button onClick="{{ p.pick }}" style="min-height:44px;border-radius:10px;border:{{ p.btnBd }};background:{{ p.btnBg }};color:{{ p.btnFg }};font-weight:700;font-size:13.5px">{{ p.btn }}</button>
+      </div></sc-for>
+    </div>
+    <sc-if value="{{ sbV.payOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="background:#fff;border:1.5px solid #145457;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px">
+        <div style="font-size:17px;font-weight:800">{{ t.subPayT }}</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;font-size:14px">
+          <div style="background:#f4f1ea;border-radius:10px;padding:10px"><div style="font-size:12.5px;color:#5f5a52">{{ t.subPayPlan }}</div><b>{{ sbV.payPlan }}</b></div>
+          <div style="background:#f4f1ea;border-radius:10px;padding:10px"><div style="font-size:12.5px;color:#5f5a52">{{ t.subPayAmt }}</div><b>{{ sbV.payAmt }}</b></div>
+          <sc-for list="{{ sbV.bank }}" as="b" hint-placeholder-count="2"><div style="background:#f4f1ea;border-radius:10px;padding:10px"><div style="font-size:12.5px;color:#5f5a52">{{ b.k }}</div><b data-nobidi="1" style="user-select:all">{{ b.v }}</b></div></sc-for>
+        </div>
+        <sc-if value="{{ sbV.noBank }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:#5f5a52">{{ t.subBankAsk }}</div></sc-if>
+        <input type="text" value="{{ sbV.ref }}" onChange="{{ sbV.onRef }}" placeholder="{{ t.subRef }}" style="min-height:46px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:15px;min-width:0">
+        <input type="text" value="{{ sbV.note }}" onChange="{{ sbV.onNote }}" placeholder="{{ t.subNote }}" style="min-height:46px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:15px;min-width:0">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <label style="min-height:46px;padding:0 16px;border-radius:12px;border:1.5px dashed #145457;background:#eef6f6;color:#145457;font-weight:700;font-size:14px;display:grid;place-items:center;cursor:pointer">📎 {{ sbV.fileLbl }}<input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" onChange="{{ sbV.onFile }}" style="position:absolute;width:1px;height:1px;opacity:0"></label>
+          <button onClick="{{ sbV.send }}" style="min-height:46px;padding:0 20px;border-radius:12px;border:none;background:#145457;color:#fff;font-weight:800;font-size:14px">{{ sbV.sendLbl }}</button>
+          <button onClick="{{ sbV.cancel }}" style="min-height:46px;padding:0 14px;border-radius:12px;border:none;background:transparent;color:#5f5a52;font-size:13.5px;text-decoration:underline">{{ t.subCancel }}</button>
+        </div>
+        <div style="font-size:13px;color:#5f5a52">{{ t.subPayHelp }}</div>
+      </div>
+    </sc-if>
+    <sc-if value="{{ sbV.hasReqs }}" hint-placeholder-val="{{ false }}">
+      <div style="background:#fff;border:1px solid #e2ded6;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px">
+        <div style="font-size:17px;font-weight:800">{{ t.subReqs }}</div>
+        <sc-for list="{{ sbV.reqs }}" as="r" hint-placeholder-count="2"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px solid #ece7dc;padding-top:8px;font-size:14px"><span style="flex:1 1 220px">{{ r.txt }}</span><span style="font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 10px;background:{{ r.bg }};color:{{ r.fg }}">{{ r.st }}</span><sc-if value="{{ r.hasReply }}" hint-placeholder-val="{{ false }}"><span style="flex-basis:100%;font-size:13px;color:#5f5a52">{{ r.reply }}</span></sc-if></div></sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{ sbV.hasPays }}" hint-placeholder-val="{{ false }}">
+      <div style="background:#fff;border:1px solid #e2ded6;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px">
+        <div style="font-size:17px;font-weight:800">{{ t.subPays }}</div>
+        <sc-for list="{{ sbV.pays }}" as="r" hint-placeholder-count="2"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px solid #ece7dc;padding-top:8px;font-size:14px"><span style="flex:1 1 220px">{{ r.txt }}</span><span style="font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 10px;background:#e5f4e4;color:#1e6b34">{{ t.subPaid }}</span></div></sc-for>
+      </div>
+    </sc-if>
+  </div>
+</sc-if>
+
 <sc-if value="{{ show.pf }}" hint-placeholder-val="{{ false }}">
   <div style="display:flex;flex-direction:column;gap:12px;padding:16px;max-width:980px;margin:0 auto;width:100%">
     <sc-if value="{{ mfa.gate }}" hint-placeholder-val="{{ false }}">
@@ -1333,6 +1416,27 @@ button{transition:transform .08s ease,background-color .15s ease}button:active{t
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px">
       <sc-for list="{{ pfm.tiles }}" as="k" hint-placeholder-count="6"><button onClick="{{ k.onClick }}" style="text-align:start;background:{{ k.bg }};border:1.5px solid {{ k.bd }};border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;font:inherit;color:#1b1a17;min-height:70px"><span style="font-size:24px;font-weight:800;color:{{ k.fg }}">{{ k.n }}</span><span style="font-size:12.5px;color:#5f5a52">{{ k.label }}</span></button></sc-for>
     </div>
+    <sc-if value="{{ pfr.hasTr }}" hint-placeholder-val="{{ false }}">
+    <div style="background:#fff;border:1.5px solid #e85d3c;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px">
+      <div style="font-weight:800;font-size:15px">🆕 {{ t.pfTrT }}</div>
+      <sc-for list="{{ pfr.tr }}" as="r" hint-placeholder-count="2"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px solid #ece7dc;padding-top:8px;font-size:13.5px">
+        <div style="flex:1 1 240px;display:flex;flex-direction:column;gap:2px"><b>{{ r.co }}</b><span style="color:#5f5a52">{{ r.who }}</span><span data-nobidi="1" style="user-select:all;direction:ltr;text-align:start">{{ r.contact }}</span></div>
+        <span style="font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;background:{{ r.bg }};color:{{ r.fg }}">{{ r.st }}</span>
+        <sc-if value="{{ r.isNew }}" hint-placeholder-val="{{ true }}"><button onClick="{{ r.make }}" style="min-height:40px;padding:0 12px;border-radius:10px;border:none;background:#145457;color:#fff;font-weight:700;font-size:13px">{{ t.pfTrMake }}</button><button onClick="{{ r.done }}" style="min-height:40px;padding:0 12px;border-radius:10px;border:1px solid #145457;background:#fff;color:#145457;font-weight:700;font-size:13px">{{ t.pfTrDone }}</button><button onClick="{{ r.no }}" style="min-height:40px;padding:0 12px;border-radius:10px;border:1px solid #cfc9bf;background:#fff;color:#a32020;font-weight:700;font-size:13px">{{ t.pfTrNo }}</button></sc-if>
+      </div></sc-for>
+    </div>
+    </sc-if>
+    <sc-if value="{{ pfr.hasPr }}" hint-placeholder-val="{{ false }}">
+    <div style="background:#fff;border:1.5px solid #145457;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px">
+      <div style="font-weight:800;font-size:15px">💳 {{ t.pfPrT }}</div>
+      <sc-for list="{{ pfr.pr }}" as="r" hint-placeholder-count="2"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px solid #ece7dc;padding-top:8px;font-size:13.5px">
+        <div style="flex:1 1 240px;display:flex;flex-direction:column;gap:2px"><b>{{ r.co }}</b><span>{{ r.what }}</span><span style="color:#5f5a52">{{ r.ref }}</span></div>
+        <span style="font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;background:{{ r.bg }};color:{{ r.fg }}">{{ r.st }}</span>
+        <sc-if value="{{ r.hasRc }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.rc }}" style="min-height:40px;padding:0 12px;border-radius:10px;border:1px solid #145457;background:#fff;color:#145457;font-weight:700;font-size:13px">🧾 {{ t.pfPrRc }}</button></sc-if>
+        <sc-if value="{{ r.isNew }}" hint-placeholder-val="{{ true }}"><div style="flex-basis:100%;display:flex;gap:8px;flex-wrap:wrap"><input type="text" value="{{ r.reply }}" onChange="{{ r.onReply }}" placeholder="{{ t.pfPrReply }}" style="flex:1 1 200px;min-height:40px;padding:0 10px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:13.5px;min-width:0"><button onClick="{{ r.ok }}" style="min-height:40px;padding:0 12px;border-radius:10px;border:none;background:#1e6b34;color:#fff;font-weight:700;font-size:13px">{{ t.pfPrOk }}</button><button onClick="{{ r.no }}" style="min-height:40px;padding:0 12px;border-radius:10px;border:1px solid #cfc9bf;background:#fff;color:#a32020;font-weight:700;font-size:13px">{{ t.pfPrNo }}</button></div></sc-if>
+      </div></sc-for>
+    </div>
+    </sc-if>
     <sc-if value="{{ pfm.busy }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:#5f5a52">{{ t.al_loading }}</div></sc-if>
     <sc-if value="{{ pfm.empty }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:#5f5a52">{{ t.noItems }}</div></sc-if>
     <div style="background:#fff;border:1px solid #e2ded6;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px">
@@ -1670,6 +1774,7 @@ button{transition:transform .08s ease,background-color .15s ease}button:active{t
         <sc-if value="{{ hasLoginErr }}" hint-placeholder-val="{{ false }}"><div style="background:oklch(0.95 0.035 28);color:oklch(0.42 0.16 28);border-radius:8px;padding:9px 11px;font-size:13.5px;font-weight:600">{{ loginErr }}</div></sc-if>
         <button onClick="{{ signIn }}" style="min-height:52px;border:none;background:#145457;color:#fff;border-radius:10px;font-weight:700;font-size:15px">{{ signInLbl }}</button>
         <div style="text-align:center;font-size:12.5px;color:#5f5a52;line-height:1.5">{{ t.signUpNote }}</div>
+        <a href="pricing.html" style="text-align:center;font-size:13.5px;font-weight:700;color:#145457">{{ t.seePricing }}</a>
       </sc-if>
       <div style="text-align:center;font-size:11.5px;color:#5f5a52;border-top:1px solid #e4e0d8;padding-top:10px">© 2026 {{ t.copyright }} <span style="direction:ltr;unicode-bidi:isolate;font-weight:700">Ahmed A.Okail</span></div>
     </div>
@@ -1795,7 +1900,7 @@ const COL_GUIDE=[['project_code',1,'PX-106','Project code','رمز المشرو�
   ['actual_start',0,'2026-11-01','Opening balance: actual start','رصيد افتتاحي: البداية الفعلية'],['actual_finish',0,'','Opening balance: actual finish (= 100%)','رصيد افتتاحي: النهاية الفعلية (= 100%)'],['actual_pct',0,'30','Opening balance: % complete 0–100','رصيد افتتاحي: نسبة الإنجاز 0–100'],['predecessors',0,'A1010; A1020','Predecessor activity ids (finish-to-start), separated by ; — used to flag out-of-sequence progress','أكواد الأنشطة السابقة (نهاية ← بداية) مفصولة بـ ; — بتستخدم لاكتشاف التقدّم خارج التسلسل'],['pct_type',0,'Duration','% complete type like P6: Physical (engineer enters %), Duration (% from remaining days) or Units (% from quantity done). Empty = Physical','نوع نسبة الإنجاز زي بريمافيرا: Physical (المهندس يكتب النسبة) أو Duration (النسبة من الأيام الباقية) أو Units (النسبة من الكمية المنفذة). فاضي = Physical'],['work_days',0,'Sat-Thu','Working days of the project (planned % counts working days like P6), e.g. Sat-Thu, Sun-Thu, Mon-Fri','أيام الشغل في المشروع (النسبة المخططة بأيام الشغل زي بريمافيرا)، مثلاً Sat-Thu أو Sun-Thu أو Mon-Fri']];
 const DELAYS=['material','manpower','equipment','weather','design','client','subcon','permit','other'];
 // Line icons (24x24, stroke) — rendered as <img data-ico> data URLs so templates stay plain lookups
-const ICO={mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/>',bot:'<rect x="4" y="7" width="16" height="12" rx="4"/><path d="M12 3v4"/><circle cx="9" cy="13" r="1.2"/><circle cx="15" cy="13" r="1.2"/><path d="M2 12v3M22 12v3"/>',week:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',qc:'<path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+const ICO={sub:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/>',bot:'<rect x="4" y="7" width="16" height="12" rx="4"/><path d="M12 3v4"/><circle cx="9" cy="13" r="1.2"/><circle cx="15" cy="13" r="1.2"/><path d="M2 12v3M22 12v3"/>',week:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',qc:'<path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
  acts:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v3h6V3M9 11h6M9 15h4"/>',
  hist:'<path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/>',
  lookahead:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h2M14 14h2M8 18h2"/>',
@@ -1827,7 +1932,7 @@ const ICO={mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7
 };
 const _icoC={};
 function ico(n,c){c=String(c).replace(OKLCH_RE,oklchRgb);const k=n+'|'+c;if(_icoC[k])return _icoC[k];const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="'+c+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(ICO[n]||ICO.acts)+'</svg>';return _icoC[k]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);}
-const TAB_ICON={week:'🎯',qc:'🛡️',acts:'📋',hist:'📤',lookahead:'📅',review:'✅',progress:'📈',import:'📥',dash:'📊',bldg:'🏢',report:'📄',portfolio:'💼',trends:'📉',delays:'⏱️',users:'👥',pf:'🏢'};
+const TAB_ICON={week:'🎯',qc:'🛡️',acts:'📋',hist:'📤',lookahead:'📅',review:'✅',progress:'📈',import:'📥',dash:'📊',bldg:'🏢',report:'📄',portfolio:'💼',trends:'📉',delays:'⏱️',users:'👥',pf:'🏢',sub:'💳'};
 const PARTIES=['contractor','subcon','supplier','owner','consultant','other'];
 const DPARTY={material:'contractor',manpower:'contractor',equipment:'contractor',weather:'other',design:'consultant',client:'owner',subcon:'subcon',permit:'owner',other:'other'};
 const ENG=['CIV','ARC','LND','MEC','ELE'];
@@ -2004,7 +2109,7 @@ signIn:'Sign in',signUp:'Create account',signOut:'Sign out',wait:'Please wait…
 signUpNote:'No account? The administrator creates accounts — ask them for your username and password. Company users: type username@company code.',loginNeed:'Enter username and password',signUpNeed:'Enter a username and a password of at least 10 characters',signUpOk:'Account created — confirm your email, then sign in.',
 noProfile:'No profile found for this account. Ask the administrator.',inactive:'Your account is disabled.',openDemo:'Open demo mode instead',connecting:'Connecting…',
 liveBar:(h,s)=>'LIVE · Shared database'+(s?' · '+s:''),syncing:'Saving…',syncedAt:x=>'synced '+x,syncErr:'Not saved:',planLimit:(k,n)=>'Your subscription plan allows '+n+' '+({projects:'projects',activities:'activities',users:'users with access'}[k]||k)+'. Ask Injaz to upgrade the plan.',coRO:'Your company subscription has ended — the app is read-only until it is renewed.',coROBar:'⛔ Subscription ended — read-only. You can view and download reports; contact Injaz to renew.',coTrial:n=>n>0?'Trial: '+n+' day(s) left':'Trial ends today',coEnds:n=>'Subscription ends in '+n+' day(s) — contact Injaz to renew',coGrace:n=>'Subscription ended — '+Math.max(0,n)+' day(s) of grace left before read-only',
-pfTitle:'Companies & subscriptions',pfHelp:'Platform admin only. Each company sees only its own data. Users of a company sign in as name@code (DME keeps plain names).',pfNew:'New company (starts a 14-day trial)',pfCode:'Code: lowercase letters / numbers, e.g. acme',pfName:'Company name',pfNameAr:'Arabic name (optional)',pfCreate:'Create company',pfNeed:'Enter a code (2–30 lowercase letters, numbers or -) and a name',pfCreated:c=>'Company '+c+' created — 14-day trial',pfUse:(u,p,a)=>u+' users · '+p+' projects · '+a+' activities',pfLim:(u,p,a)=>(u==null?'∞':u)+' users · '+(p==null?'∞':p)+' proj · '+(a==null?'∞':a)+' act',pfSt:{trial:'Trial',active:'Active',past_due:'Payment due',cancelled:'Cancelled'},pfOpenEnd:'open-ended',pfEndsL:'until',pfAdminL:'admin:',pfNoAdmin:'none yet',pfLogin:c=>c==='dmc'?'Sign-in: plain username':'Sign-in: username@'+c,
+pfTitle:'Companies & subscriptions',pfHelp:'Platform admin only. Each company sees only its own data. Users of a company sign in as name@code (DME keeps plain names).',pfNew:'New company (starts a 14-day trial on Basic)',pfCode:'Code: lowercase letters / numbers, e.g. acme',pfName:'Company name',pfNameAr:'Arabic name (optional)',pfCreate:'Create company',pfNeed:'Enter a code (2–30 lowercase letters, numbers or -) and a name',pfCreated:c=>'Company '+c+' created — 14-day trial',pfUse:(u,p,a)=>u+' users · '+p+' projects · '+a+' activities',pfLim:(u,p,a)=>(u==null?'∞':u)+' users · '+(p==null?'∞':p)+' proj · '+(a==null?'∞':a)+' act',pfSt:{trial:'Trial',active:'Active',past_due:'Payment due',cancelled:'Cancelled'},pfOpenEnd:'open-ended',pfEndsL:'until',pfAdminL:'admin:',pfNoAdmin:'none yet',pfLogin:c=>c==='dmc'?'Sign-in: plain username':'Sign-in: username@'+c,
 pfPlan:'Plan',pfStatus:'Subscription status',pfEnds:'Ends on (empty = open-ended)',pfNote:'Note (optional)',pfSaveSub:'Save subscription',pfPayT:'Record a payment',pfAmt:'Amount (EGP)',pfTo:'Paid until',pfMeth:{bank:'Bank transfer',cash:'Cash',cheque:'Cheque'},pfRef:'Reference / invoice no. (optional)',pfPayBtn:'Record payment',pfPayNeed:'Enter the amount and the date it is paid until',pfPayOk:'Payment recorded — subscription extended',pfCoSt:'Company access',pfCoActive:'Active',pfCoSusp:'Suspended',pfAdmT:'Company administrator',pfAdmHelp:'Creates the company\'s first admin. They then add their own users from the Users tab.',pfAdmUser:'Username (e.g. ahmed)',pfAdmName:'Full name',pfAdmPw:'Password (at least 10 characters)',pfAdmBtn:'Create admin account',pfAdmOk:l=>'Admin created — sign-in: '+l,bvFloors:'Floors — tap a floor to see its activities',loadingData:'Loading data…',al_pw:n=>'Set a new password for '+n,pwNew:'New password',pwPh:'At least 8 characters',pwSave:'Save password',pwShort:'Password must be at least 10 characters',soUnsent:n=>n+' update(s) on this device have not been sent yet. If you sign out now they will be deleted. Sign out anyway?',pwDemo:'Only in the live app',pwDone:n=>'Password changed for '+n+' — send it to them privately',planAt:d=>'as of cut-off '+d,offSaved:'No connection — saved on this device. It will be sent automatically when the internet is back.',offOpened:x=>`No internet — showing the data saved on this phone (${x}). Your updates are kept here and sent when the internet is back.`,offRelogin:'Please sign in again. Your saved updates are still on this phone and will be sent after you sign in.',offSent:n=>n+' saved update(s) sent',offBar:n=>'📶 Offline'+(n?' · '+n+' update(s) saved on this device, waiting to send':' · showing the last loaded data'),offWait:n=>'⏳ '+n+' update(s) waiting to send',offSendNow:'Send now',loadErrTxt:'Could not load data',
 adminTools:'Administrator tools',adminHelp:'Demo rows are marked is_demo and can be removed at any time without touching real data.',demoLoading:'Loading sample data… keep this page open',loadDemoDb:'Load demo data into database',removeDemoDb:'Remove demo data',demoLoaded:'Demo data loaded',demoRemoved:'Demo data removed',
 storageBadgeLive:'Shared · Supabase PostgreSQL · real-time',storageLive1:'Data is stored in a shared PostgreSQL database (Supabase). Every signed-in user sees the same data, and changes appear for others within seconds.',
@@ -2017,7 +2122,7 @@ signIn:'تسجيل الدخول',signUp:'إنشاء حساب',signOut:'تسجي�
 signUpNote:'معندكش حساب؟ الحسابات بيعملها الأدمن بس — اطلب منه اسم المستخدم وكلمة المرور. لو شركتك غير DME اكتب: اسم المستخدم@كود الشركة.',loginNeed:'أدخل البريد وكلمة المرور',signUpNeed:'أدخل البريد وكلمة مرور 10 أحرف على الأقل',signUpOk:'تم إنشاء الحساب — أكّد بريدك ثم سجّل الدخول.',
 noProfile:'لا يوجد ملف لهذا الحساب. تواصل مع المسؤول.',inactive:'حسابك موقوف.',openDemo:'فتح الوضع التجريبي بدلاً من ذلك',connecting:'جارٍ الاتصال…',
 liveBar:(h,s)=>'مباشر · قاعدة بيانات مشتركة'+(s?' · '+s:''),syncing:'جارٍ الحفظ…',syncedAt:x=>'آخر مزامنة '+x,syncErr:'لم يُحفظ:',planLimit:(k,n)=>'باقة الاشتراك بتسمح بـ '+n+' '+({projects:'مشروع',activities:'نشاط',users:'مستخدم شغال'}[k]||k)+' بس. كلّم إنجاز علشان تكبّر الباقة.',coRO:'اشتراك شركتك انتهى — التطبيق للقراءة بس لحد ما يتجدد.',coROBar:'⛔ الاشتراك انتهى — قراءة بس. تقدر تشوف وتنزّل التقارير؛ كلّم إنجاز للتجديد.',coTrial:n=>n>0?'فترة تجربة: باقي '+n+' يوم':'فترة التجربة بتخلص النهارده',coEnds:n=>'الاشتراك بيخلص بعد '+n+' يوم — كلّم إنجاز للتجديد',coGrace:n=>'الاشتراك خلص — باقي '+Math.max(0,n)+' يوم سماح قبل ما يبقى قراءة بس',
-pfTitle:'الشركات والاشتراكات',pfHelp:'لأدمن المنصة بس. كل شركة بتشوف بياناتها بس. مستخدمين أي شركة بيدخلوا بالاسم@كود الشركة، وDME بالاسم بس زي ما هو.',pfNew:'شركة جديدة (تبدأ بتجربة 14 يوم)',pfCode:'كود الشركة: حروف إنجليزي صغيرة أو أرقام',pfName:'اسم الشركة',pfNameAr:'الاسم بالعربي (اختياري)',pfCreate:'إنشاء الشركة',pfNeed:'اكتب كود (من 2 لـ 30 حرف إنجليزي صغير أو رقم) واسم الشركة',pfCreated:c=>'اتعملت الشركة '+c+' — تجربة 14 يوم',pfUse:(u,p,a)=>u+' مستخدم · '+p+' مشروع · '+a+' نشاط',pfLim:(u,p,a)=>(u==null?'∞':u)+' مستخدم · '+(p==null?'∞':p)+' مشروع · '+(a==null?'∞':a)+' نشاط',pfSt:{trial:'تجربة',active:'شغال',past_due:'متأخر في الدفع',cancelled:'ملغي'},pfOpenEnd:'مفتوح',pfEndsL:'لحد',pfAdminL:'الأدمن:',pfNoAdmin:'لسه مفيش',pfLogin:c=>c==='dmc'?'الدخول: باسم المستخدم بس':'الدخول: اسم المستخدم@'+c,
+pfTitle:'الشركات والاشتراكات',pfHelp:'لأدمن المنصة بس. كل شركة بتشوف بياناتها بس. مستخدمين أي شركة بيدخلوا بالاسم@كود الشركة، وDME بالاسم بس زي ما هو.',pfNew:'شركة جديدة (تبدأ بتجربة 14 يوم على الأساسية)',pfCode:'كود الشركة: حروف إنجليزي صغيرة أو أرقام',pfName:'اسم الشركة',pfNameAr:'الاسم بالعربي (اختياري)',pfCreate:'إنشاء الشركة',pfNeed:'اكتب كود (من 2 لـ 30 حرف إنجليزي صغير أو رقم) واسم الشركة',pfCreated:c=>'اتعملت الشركة '+c+' — تجربة 14 يوم',pfUse:(u,p,a)=>u+' مستخدم · '+p+' مشروع · '+a+' نشاط',pfLim:(u,p,a)=>(u==null?'∞':u)+' مستخدم · '+(p==null?'∞':p)+' مشروع · '+(a==null?'∞':a)+' نشاط',pfSt:{trial:'تجربة',active:'شغال',past_due:'متأخر في الدفع',cancelled:'ملغي'},pfOpenEnd:'مفتوح',pfEndsL:'لحد',pfAdminL:'الأدمن:',pfNoAdmin:'لسه مفيش',pfLogin:c=>c==='dmc'?'الدخول: باسم المستخدم بس':'الدخول: اسم المستخدم@'+c,
 pfPlan:'الباقة',pfStatus:'حالة الاشتراك',pfEnds:'تاريخ النهاية (فاضي = مفتوح)',pfNote:'ملاحظة (اختياري)',pfSaveSub:'حفظ الاشتراك',pfPayT:'تسجيل دفعة',pfAmt:'المبلغ (جنيه)',pfTo:'مدفوع لحد',pfMeth:{bank:'تحويل بنكي',cash:'كاش',cheque:'شيك'},pfRef:'رقم المرجع أو الفاتورة (اختياري)',pfPayBtn:'تسجيل الدفعة',pfPayNeed:'اكتب المبلغ والتاريخ اللي الدفعة مغطياه',pfPayOk:'الدفعة اتسجلت والاشتراك اتمد',pfCoSt:'دخول الشركة',pfCoActive:'شغالة',pfCoSusp:'موقوفة',pfAdmT:'أدمن الشركة',pfAdmHelp:'بيعمل أول أدمن للشركة، وبعدين هو يضيف مستخدمينه من تبويب المستخدمين.',pfAdmUser:'اسم المستخدم (مثلاً ahmed)',pfAdmName:'الاسم بالكامل',pfAdmPw:'كلمة المرور (10 حروف على الأقل)',pfAdmBtn:'إنشاء حساب الأدمن',pfAdmOk:l=>'الأدمن اتعمل — الدخول: '+l,bvFloors:'الأدوار — اضغط على أي دور لعرض أنشطته',loadingData:'جارٍ تحميل البيانات…',al_pw:n=>'عمل كلمة مرور جديدة لـ '+n,pwNew:'كلمة مرور جديدة',pwPh:'8 حروف على الأقل',pwSave:'حفظ كلمة المرور',pwShort:'كلمة المرور لازم 10 حروف على الأقل',soUnsent:n=>'فيه '+n+' تحديث على الجهاز ده لسه ما اتبعتش. لو خرجت دلوقتي هيتمسحوا. تخرج برضه؟',pwDemo:'متاح في النسخة المباشرة فقط',pwDone:n=>'تم تغيير كلمة مرور '+n+' — ابعتها له في رسالة خاصة',planAt:d=>'حتى يوم القطع '+d,offSaved:'لا يوجد اتصال — تم الحفظ على هذا الجهاز وسيُرسل تلقائياً عند عودة الإنترنت.',offOpened:x=>`مفيش نت — بنعرض البيانات المحفوظة على الموبايل (${x}). تحديثاتك بتتحفظ هنا وتتبعت لما النت يرجع.`,offRelogin:'سجّل الدخول تاني. تحديثاتك المحفوظة لسه على الموبايل وهتتبعت بعد ما تدخل.',offSent:n=>'تم إرسال '+n+' تحديث محفوظ',offBar:n=>'📶 بدون إنترنت'+(n?' · '+n+' تحديث محفوظ على الجهاز في انتظار الإرسال':' · يتم عرض آخر بيانات محمّلة'),offWait:n=>'⏳ '+n+' تحديث في انتظار الإرسال',offSendNow:'إرسال الآن',loadErrTxt:'تعذر تحميل البيانات',
 adminTools:'أدوات المسؤول',adminHelp:'الصفوف التجريبية معلّمة is_demo ويمكن حذفها في أي وقت دون المساس بالبيانات الحقيقية.',demoLoading:'جارٍ تحميل البيانات التجريبية… لا تغلق الصفحة',loadDemoDb:'تحميل بيانات تجريبية في القاعدة',removeDemoDb:'حذف البيانات التجريبية',demoLoaded:'تم تحميل البيانات التجريبية',demoRemoved:'تم حذف البيانات التجريبية',
 storageBadgeLive:'مشترك · Supabase PostgreSQL · لحظي',storageLive1:'البيانات محفوظة في قاعدة بيانات PostgreSQL مشتركة (Supabase). كل المستخدمين المسجلين يرون نفس البيانات، والتغييرات تظهر للآخرين خلال ثوانٍ.',
@@ -2499,6 +2604,41 @@ const MAP={
 const codeEq=(a,b)=>String(a||'').replace(/\s+/g,'').toLowerCase()===String(b||'').replace(/\s+/g,'').toLowerCase()&&String(b||'').trim()!=='';
 const TABLE_ORDER=['projects','activities','updates','irs','reminders'];
 
+Object.assign(I18N.en,{seePricing:'Plans & prices · free trial',tab_sub:'Subscription',subTitle:'My subscription',subCur:'Your plan',subUse:'Your usage',subLocked:'Locked in your plan',subLockedHelp:'You can see these in the app with a lock. They open when you subscribe to a plan that has them.',
+subPlans:'Plans',subMonth:'Monthly',subYear:'Yearly · 2 months free',subPerM:'/ month',subPerY:'/ year',subFrom:'from',subCurTag:'Your plan',subPick:'Subscribe',subRenew:'Renew',subUpTo:p=>'Upgrade to '+p,subFromPlan:p=>'Available from the '+p+' plan',
+subPayT:'Pay by bank transfer',subPayPlan:'Plan',subPayAmt:'Amount (before 14% VAT)',subRef:'Transfer reference number',subNote:'Note (optional)',subFile:'Attach the receipt',subFileOk:n=>'✓ '+n,subSend:'Send for review',subCancel:'Cancel',
+subPayHelp:'After we review the transfer, your subscription is extended automatically.',subBankAsk:'The Injaz team will send you the transfer details.',subReqs:'My payment requests',subPays:'My invoices',subPaid:'Paid',
+subNeed:'Add the transfer reference or attach the receipt.',subSent:'Sent ✓ — we will review it soon.',subBig:'The receipt must be under 5 MB.',subPend:n=>n+' payment request(s) waiting for review',subSeePlans:'See the plans',
+subLeftTrial:(n,d)=>'Free trial: '+n+' day(s) left · until '+d,subLeft:(n,d)=>n+' day(s) left · until '+d,subOpen:'Open-ended',subExpired:d=>'Ended on '+d,
+subWarn:k=>'You reached the '+({users:'users',projects:'projects',activities:'activities'})[k]+' limit of your plan. Upgrade to add more.',subUsers:'Users',subProjects:'Projects',subActs:'Activities',subNoLim:'no limit',
+subReqSt:{pending:'Waiting for review',approved:'Approved',rejected:'Rejected'},subPerName:{month:'monthly',year:'yearly'},
+fx:{users:n=>n==null?'Unlimited users':'Up to '+n+' users',projects:n=>n==null?'Unlimited projects':n===1?'1 project':'Up to '+n+' projects',acts:n=>n==null?'Unlimited activities':'Up to '+n.toLocaleString('en-US')+' activities',
+ flow:'Full update and approval workflow',dash:'Dashboard and S-curve',report:'Weekly PDF report',p6:'Import and export P6 files',qc:'Quality inspections (QC)',train:'Team training',support:'Direct support'},
+featName:{report:'Weekly report',p6:'Primavera P6 files',qc:'Quality inspections (QC)'},
+lockHelpAdm:p=>'This is not in your plan. It opens on the '+p+' plan.',lockHelp:p=>'This is not in your company\'s plan (needs '+p+'). Ask your company administrator.',
+p6Lock:p=>'🔒 Reading P6 files is on the '+p+' plan. You can still import CSV / Excel.',
+pfTrT:'New trial requests',pfTrMake:'Create the company',pfTrDone:'Done',pfTrNo:'Reject',pfTrSt:{new:'New',done:'Done',rejected:'Rejected'},
+pfPrT:'Payment requests',pfPrRc:'Receipt',pfPrReply:'Reply to the company (optional)',pfPrOk:'Approve & extend',pfPrNo:'Reject',pfPrOkT:'Approved — subscription extended',
+eTrial:'Fill in the company, your name and a phone or e-mail.',eTrialBusy:'Too many requests today. Please try again tomorrow.',ePayPend:'You already have requests waiting for review.'});
+Object.assign(I18N.ar,{seePricing:'الباقات والأسعار · تجربة مجانية',tab_sub:'اشتراكي',subTitle:'اشتراكي',subCur:'باقتك الحالية',subUse:'استخدامك من الباقة',subLocked:'مميزات مقفولة في باقتك',subLockedHelp:'بتشوفها في الأبلكيشن عليها قفل، وبتتفتح لما تشترك في باقة فيها.',
+subPlans:'الباقات',subMonth:'شهري',subYear:'سنوي · شهرين مجاناً',subPerM:'/ شهر',subPerY:'/ سنة',subFrom:'تبدأ من',subCurTag:'باقتك',subPick:'اشترك',subRenew:'جدّد',subUpTo:p=>'رقّي لباقة '+p,subFromPlan:p=>'متاحة من باقة '+p,
+subPayT:'ادفع بالتحويل البنكي',subPayPlan:'الباقة',subPayAmt:'المبلغ (قبل ضريبة ١٤٪)',subRef:'رقم التحويل',subNote:'ملاحظة (اختياري)',subFile:'ارفع صورة الإيصال',subFileOk:n=>'✓ '+n,subSend:'ابعت للمراجعة',subCancel:'إلغاء',
+subPayHelp:'بعد ما نراجع التحويل، الاشتراك بيتمد لوحده.',subBankAsk:'فريق إنجاز هيبعتلك بيانات التحويل.',subReqs:'طلبات الدفع بتاعتي',subPays:'فواتيري',subPaid:'مدفوعة',
+subNeed:'اكتب رقم التحويل أو ارفع صورة الإيصال.',subSent:'اتبعت ✓ وهنراجعه قريب.',subBig:'الإيصال لازم يكون أقل من ٥ ميجا.',subPend:n=>n+' طلب دفع مستني المراجعة',subSeePlans:'شوف الباقات',
+subLeftTrial:(n,d)=>'تجربة مجانية: فاضل '+n+' يوم · لحد '+d,subLeft:(n,d)=>'فاضل '+n+' يوم · لحد '+d,subOpen:'من غير تاريخ نهاية',subExpired:d=>'انتهى في '+d,
+subWarn:k=>'وصلت لحد '+({users:'المستخدمين',projects:'المشاريع',activities:'الأنشطة'})[k]+' في باقتك. رقّي علشان تضيف أكتر.',subUsers:'المستخدمين',subProjects:'المشاريع',subActs:'الأنشطة',subNoLim:'من غير حد',
+subReqSt:{pending:'مستني المراجعة',approved:'اتقبل',rejected:'اترفض'},subPerName:{month:'شهري',year:'سنوي'},
+fx:{users:n=>n==null?'مستخدمين من غير حد':'حتى '+n.toLocaleString('ar-EG')+' مستخدم',projects:n=>n==null?'مشاريع من غير حد':n===1?'مشروع واحد':'حتى '+n.toLocaleString('ar-EG')+' مشاريع',acts:n=>n==null?'أنشطة من غير حد':'حتى '+n.toLocaleString('ar-EG')+' نشاط',
+ flow:'دورة التحديث والاعتماد كاملة',dash:'لوحة المتابعة ومنحنى S',report:'التقرير الأسبوعي PDF',p6:'استيراد وتصدير ملفات P6',qc:'الجودة والاستلامات QC',train:'تدريب للفريق',support:'دعم مباشر'},
+featName:{report:'التقرير الأسبوعي',p6:'ملفات بريمافيرا P6',qc:'الجودة والاستلامات'},
+lockHelpAdm:p=>'الميزة دي مش في باقتك. بتتفتح في باقة '+p+'.',lockHelp:p=>'الميزة دي مش في باقة شركتك (محتاجة '+p+'). كلّم أدمن الشركة.',
+p6Lock:p=>'🔒 قراءة ملفات P6 في باقة '+p+'. تقدر تستورد CSV أو Excel عادي.',
+pfTrT:'طلبات تجربة جديدة',pfTrMake:'اعمل الشركة',pfTrDone:'تم',pfTrNo:'رفض',pfTrSt:{new:'جديد',done:'تم',rejected:'اترفض'},
+pfPrT:'طلبات الدفع',pfPrRc:'الإيصال',pfPrReply:'رد للشركة (اختياري)',pfPrOk:'وافق ومدّ الاشتراك',pfPrNo:'رفض',pfPrOkT:'اتقبل والاشتراك اتمد',
+eTrial:'اكتب اسم الشركة واسمك ورقم موبايل أو إيميل.',eTrialBusy:'طلبات كتير النهارده. جرّب بكرة.',ePayPend:'عندك طلبات لسه مستنية المراجعة.'});
+// bank transfer details shown on "My subscription" (empty = "the Injaz team will send them")
+const PAY_INFO={en:[],ar:[]};
+const FEAT_PLAN={report:'advanced',p6:'pro',qc:'pro'};
 class Component extends DCLogic {
   state=(()=>{const s=load();return{data:s?s.data:seed(),lang:(s&&s.prefs&&s.prefs.lang)||'en',role:(s&&s.prefs&&s.prefs.role)||'site',eng:(s&&s.prefs&&ENG.indexOf(s.prefs.eng)>=0&&s.prefs.eng)||'CIV',
     tab:{site:'week',cm:'review',planner:'review',pm:'dash',qc:'qc'},offline:false,obN:0,pwFor:null,pwVal:'',pwBusy:false,bvFl:'',repMode:'ext',repNotes:null,repGhost:false,pdfBusy:false,wrList:[],wrOpen:false,wrTo:{cm:true,pm:true,consultant:false},wrNote:'',wrBusy:false,cutDow:(()=>{try{const v=localStorage.getItem('dmc-erp:cutDow');return v==null?4:Number(v);}catch(e){return 4;}})(),push:'',pushAskHidden:(()=>{try{return localStorage.getItem('dmc-erp:pushAsk')==='no';}catch(e){return false;}})(),detail:null,review:null,form:null,errors:[],q:'',sProj:'all',sFilter:'all',plProj:'P1',plFilter:'all',mode:'demo',auth:'none',user:null,profile:null,syncing:false,lastSync:'',loadErr:'',settingsDb:{},loginEmail:'',loginPw:'',loginErr:'',loginBusy:false,connUrl:connCfg().url,connKey:connCfg().key,wide:false,liveArm:'',pmProj:'all',dlProj:'all',
@@ -2691,13 +2831,43 @@ class Component extends DCLogic {
   coDom(){const c=this.state.co;return (c&&c.code)||'dmc';}
   // ids are built from codes; another company's project with the same code must not clash with DME's
   idPre(){const c=this.state.co;return this.live()&&c&&c.code&&c.code!=='dmc'?c.code+'_':'';}
+  // plan features (db/40): DEMO = everything; LIVE without company info (old DB) = everything
+  feat(k){if(!this.live())return true;const c=this.state.co;if(!c||!c.features)return true;return c.features[k]===true;}
+  planNm(code){const s=this.state,p=((s.sub&&s.sub.plans)||s.pfPlans||[]).find(x=>x.code===code);const t=this.T();
+    return p?((s.lang==='ar'?p.name_ar:p.name)||code):({basic:s.lang==='ar'?'أساسية':'Basic',advanced:s.lang==='ar'?'متقدمة':'Advanced',pro:s.lang==='ar'?'احترافية':'Pro',enterprise:s.lang==='ar'?'مؤسسات':'Enterprise'})[code]||code;}
+  async subLoad(){const sb=this._sb;if(!sb)return;this.setState({sub:Object.assign({},this.state.sub||{},{busy:true})});
+    try{const r=await Promise.all([sb.from('plans').select('*').eq('active',true).order('sort'),sb.from('payment_requests').select('*').order('created_at',{ascending:false}).limit(20),
+      sb.from('subscription_payments').select('*').order('paid_at',{ascending:false}).limit(20)]);
+      this.setState({sub:{plans:r[0].data||[],reqs:r[1].error?[]:(r[1].data||[]),pays:r[2].error?[]:(r[2].data||[]),busy:false}});}
+    catch(e){this.setState({sub:Object.assign({},this.state.sub||{},{busy:false})});}this.loadCo();}
+  sbSet(k,v){this.setState({sbE:Object.assign({},this.state.sbE||{},{[k]:v})});}
+  async subPay(){const s=this.state,t=this.T(),e=s.sbE||{},f=this._sbFile,c=s.co,sb=this._sb;if(!sb||!c||s.sbBusy||!e.plan)return;
+    const ref=(e.ref||'').trim();if(!ref&&!f){this.toast(t.subNeed);return;}if(f&&f.size>5*1048576){this.toast(t.subBig);return;}
+    this.setState({sbBusy:true});let path=null;
+    try{if(f){const ext=((f.name||'').split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,5)||'jpg';
+        path=c.id+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.'+ext;
+        const up=await sb.storage.from('receipts').upload(path,f,{contentType:f.type||'image/jpeg',upsert:false});if(up.error)throw up.error;}
+      const r=await sb.rpc('company_payment_request',{p_plan:e.plan,p_period:e.period||'month',p_reference:ref||null,p_receipt:path,p_note:(e.note||'').trim()||null});if(r.error)throw r.error;
+      this._sbFile=null;this.setState({sbE:{period:e.period||'month'}});this.toast(t.subSent);await this.subLoad();}
+    catch(err){this.toast(t.syncErr+' '+this.errTx(err.message||String(err)));}this.setState({sbBusy:false});}
+  async pfReqLoad(){const sb=this._sb;if(!sb)return;const r=await Promise.all([sb.rpc('platform_trial_requests'),sb.rpc('platform_payment_requests')]);
+    this.setState({pfTr:r[0].error?[]:(r[0].data||[]),pfPr:r[1].error?[]:(r[1].data||[])});}
+  async pfTrial(x,st){const t=this.T();const r=await this._sb.rpc('platform_trial_decide',{p_id:x.id,p_status:st,p_company:null});if(r.error){this.toast(t.syncErr+' '+r.error.message);return;}this.toast(t.savedOk);this.pfReqLoad();}
+  pfTrMake(x){const code=String(x.company_name||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,20);
+    this.setState({pfN:{code:/^[a-z0-9][a-z0-9-]{1,29}$/.test(code)?code:'',name:x.company_name,nameAr:''},pfTrFor:x.id});this.toast(this.T().pfNew);}
+  async pfPayDecide(x,ok){const s=this.state,t=this.T();if(s.pfBusy)return;this.setState({pfBusy:true});
+    const r=await this._sb.rpc('platform_payment_decide',{p_id:x.id,p_ok:ok,p_reply:((s.pfRep||{})[x.id]||'').trim()||null});this.setState({pfBusy:false});
+    if(r.error){this.toast(t.syncErr+' '+r.error.message);return;}this.toast(ok?t.pfPrOkT:t.savedOk);await this.pfLoad();}
+  async pfReceipt(x){const w=window.open('','_blank');const r=await this._sb.storage.from('receipts').createSignedUrl(x.receipt_path,300);
+    if(r.error||!r.data){if(w)w.close();this.toast(this.T().syncErr+' '+(r.error?r.error.message:''));return;}if(w)w.location=r.data.signedUrl;else window.location.href=r.data.signedUrl;}
   async loadCo(){const sb=this._sb;if(!sb)return;try{const r=await sb.rpc('my_company');if(!r.error){const c=r.data||null;this.setState({co:c});if(c&&c.platform_admin)this.pfLoad();else if(c&&c.platform_member&&c.code==='injaz')this.mfaInit();}}catch(e){}}
   errTx(m){if(typeof m!=='string')return m;const t=this.T(),x=m.match(/PLAN_LIMIT:(\w+):(\d+)/);if(x)return t.planLimit(x[1],x[2]);
-    if(/co_sub_|Subscription is not active/.test(m))return t.coRO;return m;}
+    if(/co_sub_|Subscription is not active/.test(m))return t.coRO;if(/TRIAL_FIELDS/.test(m))return t.eTrial;if(/TRIAL_BUSY/.test(m))return t.eTrialBusy;if(/PAY_PENDING/.test(m))return t.ePayPend;
+    if(/plan_feat_report/.test(m))return t.lockHelp(this.planNm('advanced'));if(/plan_feat_qc/.test(m))return t.lockHelp(this.planNm('pro'));return m;}
   async pfLoad(){const sb=this._sb;if(!sb)return;this.setState({pfBusy:true,pfOpen:true});
     const r=await Promise.all([sb.rpc('platform_companies'),sb.from('plans').select('*').order('sort')]);
-    this.setState({pfBusy:false,pfRows:r[0].error?[]:(r[0].data||[]),pfPlans:r[1].data||[],pfErr:r[0].error?r[0].error.message:''});}
-  pfPick(c){if(!c||!c.id)return;this.setState({pfSel:this.state.pfSel===c.id?null:c.id,pfE:{plan:c.plan||'trial',status:c.sub_status||'trial',ends:c.ends_at||'',note:c.note||'',amt:'',to:'',method:'bank',ref:'',aUser:'',aName:'',aPw:''}});}
+    this.setState({pfBusy:false,pfRows:r[0].error?[]:(r[0].data||[]),pfPlans:r[1].data||[],pfErr:r[0].error?r[0].error.message:''});this.pfReqLoad();}
+  pfPick(c){if(!c||!c.id)return;this.setState({pfSel:this.state.pfSel===c.id?null:c.id,pfE:{plan:c.plan||'basic',status:c.sub_status||'trial',ends:c.ends_at||'',note:c.note||'',amt:'',to:'',method:'bank',ref:'',aUser:'',aName:'',aPw:''}});}
   pfCur(){const s=this.state;return (s.pfRows||[]).find(x=>x.id===s.pfSel)||null;}
   pfSet(k,v){this.setState({pfE:Object.assign({},this.state.pfE||{},{[k]:v})});}
   async pfRun(fn,args,ok){const t=this.T();if(this.state.pfBusy)return false;this.setState({pfBusy:true});const r=await this._sb.rpc(fn,args);this.setState({pfBusy:false});
@@ -2705,7 +2875,8 @@ class Component extends DCLogic {
   async pfCreate(){const s=this.state,t=this.T(),n=s.pfN||{},code=(n.code||'').trim().toLowerCase();
     if(!/^[a-z0-9][a-z0-9-]{1,29}$/.test(code)||!(n.name||'').trim()){this.toast(t.pfNeed);return;}
     if(await this.pfRun('platform_save_company',{p_id:null,p_code:code,p_name:n.name.trim(),p_name_ar:(n.nameAr||'').trim()||null,p_status:'active'},t.pfCreated(code))){
-      this.setState({pfN:{code:'',name:'',nameAr:''},pfSel:null});this.pfPick((this.state.pfRows||[]).find(x=>x.code===code));}}
+      this.setState({pfN:{code:'',name:'',nameAr:''},pfSel:null});const nc=(this.state.pfRows||[]).find(x=>x.code===code);this.pfPick(nc);
+      if(this.state.pfTrFor){await this._sb.rpc('platform_trial_decide',{p_id:this.state.pfTrFor,p_status:'done',p_company:nc?nc.id:null});this.setState({pfTrFor:null});this.pfReqLoad();}}}
   async pfSaveSub(){const c=this.pfCur(),e=this.state.pfE||{};if(!c)return;
     await this.pfRun('platform_set_subscription',{p_company:c.id,p_plan:e.plan,p_status:e.status,p_ends_at:e.ends||null,p_note:(e.note||'').trim()||null,p_grace:null},this.T().savedOk);}
   async pfSaveCo(st){const c=this.pfCur();if(!c)return;await this.pfRun('platform_save_company',{p_id:c.id,p_code:c.code,p_name:c.name,p_name_ar:c.name_ar||null,p_status:st},this.T().savedOk);}
@@ -2895,7 +3066,7 @@ class Component extends DCLogic {
       const L=this.state.lang==='ar'?'ar':'en',u=new SpeechSynthesisUtterance(String(text).replace(/[⁦-⁩⁠]/g,'').replace(/[•·]/g,'،').slice(0,700));u.lang=L==='ar'?'ar-EG':'en-US';const vs=(ss.getVoices()||[]).filter(v=>v.lang&&v.lang.toLowerCase().indexOf(L)===0),want=L==='ar'?'ar-eg':'en-us',v=vs.find(v=>v.lang.toLowerCase().replace('_','-')===want&&/google|natural|online/i.test(v.name))||vs.find(v=>v.lang.toLowerCase().replace('_','-')===want)||vs.find(v=>/google|natural|online/i.test(v.name))||vs[0];if(v)u.voice=v;
       let fin=false;const f=()=>{if(fin)return;fin=true;done();};u.onend=f;u.onerror=f;setTimeout(f,Math.min(40000,1500+String(text).length*90));ss.speak(u);}catch(e){done();}}
   wakeSet(on){try{localStorage.setItem('dmc-erp:wake',on?'1':'0');}catch(e){}this.setState({wakeOn:on},()=>{if(on){this.toast(this.T().wakeOnToast);this.wakeStart();}else if(this._wake)try{this._wake.abort();}catch(e){}});}
-  wakeStart(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR||!this.state.wakeOn||document.hidden||this._wake||this._rec||this._speaking)return;
+  wakeStart(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR||!this.feat('assistant')||!this.state.wakeOn||document.hidden||this._wake||this._rec||this._speaking)return;
     const r=new SR();r.lang=this.state.micLang==='en'?'en-US':'ar-EG';r.continuous=true;r.interimResults=true;r.maxAlternatives=1;let hit=null,denied=false;
     // Strong spellings work alone; look-alike transcriptions (فاتن، قطين، fatten…) only after a greeting.
     const RX=/(?:^|\s)(?:(?:hi|hey|hello|ok|okay|يا|هاي|هاى|اهلا|ياه|هلا|مرحبا)\s*)?(fateen|fatin|fateem|fatheen|fatine|فطين|فطينه|فطينة|فاطين|فطيم)(?=\s|$|[،,.!?؟])|(?:^|\s)(?:hi|hey|hello|ok|okay|يا|هاي|هاى|اهلا|هلا|مرحبا)\s*(faten|fatten|fatima|feteen|fetin|fatine|فاتن|فتين|فطن|قطين|بطين|فاتين|فتحين|فطيمه)(?=\s|$|[،,.!?؟])/i;
@@ -3170,17 +3341,18 @@ class Component extends DCLogic {
         Object.assign(o,{bulkOn:true,bulkTxt:v+'%',bulkFrom:v!==b?b+'% →':'',bulkColor:v!==b?C.blue:'#1b1a17',dec:()=>this.bulkStep(a,-5),inc:()=>this.bulkStep(a,5),inc10:()=>this.bulkStep(a,10),full:()=>this.bulkStep(a,null),hasBulkErr:!!s.bulkErr[a.id],bulkErr:s.bulkErr[a.id]||''});}
       return o;};
     const role=s.role,pfOnly=this.pfOnly(),isPf=pfOnly,tab=pfOnly?'pf':(s.tab[role]||'acts');
-    const setTab=k=>()=>{if(k==='pf')this.pfLoad();this.setState({tab:Object.assign({},s.tab,{[role]:k}),detail:null,review:null,errors:[],bulk:false,bulkVals:{},bulkErr:{}});this.top();};
+    const setTab=k=>()=>{if(k==='pf')this.pfLoad();if(k==='sub')this.subLoad();this.setState({tab:Object.assign({},s.tab,{[role]:k}),detail:null,review:null,errors:[],bulk:false,bulkVals:{},bulkErr:{}});this.top();};
     const qS=this.qStatuses(isRev?s.role:'planner');const pendingAll=s.data.updates.filter(u=>qS.indexOf(u.status)>=0&&D.actMap[u.actId]).sort((a,b)=>a.submitted<b.submitted?-1:1);
     const mine=D.acts.filter(a=>a.eng===s.eng);
     const FIL={all:()=>true,needs:a=>a.missing||(!!a.returned&&!a.draft),returned:a=>!!a.returned,drafts:a=>!!a.draft,pending:a=>!!a.pending};
     const needsN=mine.filter(FIL.needs).length;
     const TABS={site:['week','acts','hist','qc','lookahead'],cm:['review','progress','dash','bldg','qc','report','lookahead'],planner:['review','progress','import','dash','bldg','report','lookahead'],pm:['dash','bldg','portfolio','trends','report','lookahead','delays'],qc:['qc','bldg','lookahead']};
-    const isAdm=this.live()&&s.profile&&s.profile.role==='admin';const tabs=(pfOnly?['pf']:(TABS[role]||TABS.site).concat(isAdm?['users']:[]).concat(isPf?['pf']:[])).map(k=>{const bd=k==='review'?pendingAll.length:k==='qc'?(role==='qc'?D.acts.filter(a=>a.qc==='ready'||a.qc==='open').length:D.acts.filter(a=>a.qc==='rejected'&&(role!=='site'||a.eng===s.eng)).length):0;const on=k===tab;return{label:t['tab_'+k],icon:TAB_ICON[k]||'•',ic:ico(k,on?'#0f3d3e':'#6b655b'),sic:ico(k,on?'#1b1a17':'#cde3e3'),pill:on?'#d9ecec':'transparent',onClick:setTab(k),fg:on?'#0f3d3e':'#605a51',fw:on?'700':'500',bg:'transparent',hasBadge:bd>0,badge:bd};});
+    const lockedTab=k=>this.live()&&!pfOnly&&(k==='report'||k==='qc')&&!this.feat(k);const isAdm=this.live()&&s.profile&&s.profile.role==='admin';const tabs=(pfOnly?['pf']:(TABS[role]||TABS.site).concat(isAdm?['users']:[]).concat(isAdm&&s.co&&s.co.code&&s.co.code!=='injaz'?['sub']:[]).concat(isPf?['pf']:[])).map(k=>{const bd=k==='review'?pendingAll.length:k==='qc'?(role==='qc'?D.acts.filter(a=>a.qc==='ready'||a.qc==='open').length:D.acts.filter(a=>a.qc==='rejected'&&(role!=='site'||a.eng===s.eng)).length):0;const on=k===tab;return{label:t['tab_'+k]+(lockedTab(k)?' 🔒':''),icon:TAB_ICON[k]||'•',ic:ico(k,on?'#0f3d3e':'#6b655b'),sic:ico(k,on?'#1b1a17':'#cde3e3'),pill:on?'#d9ecec':'transparent',onClick:setTab(k),fg:on?'#0f3d3e':'#605a51',fw:on?'700':'500',bg:'transparent',hasBadge:bd>0,badge:bd};});
     const roles=['site','cm','planner','pm','qc'].map(r=>({label:t['role_'+r],onClick:()=>{this.set({role:r,detail:null,review:null,errors:[],bulk:false,bulkVals:{},bulkErr:{},sel:{}});this.top();},bg:r===role?'#ff7a59':'transparent',fg:r===role?'#1b1a17':'#e9e4da'}));
     const inDetail=!!(s.detail&&D.actMap[s.detail]),inReview=isRev&&!!(s.review&&pendingAll.find(u=>u.id===s.review));
-    const show={week:role==='site'&&tab==='week'&&!inDetail,dash:role!=='site'&&tab==='dash'&&!inDetail,users:!!isAdm&&tab==='users'&&!inDetail,siteList:role==='site'&&tab==='acts'&&!inDetail,siteHist:role==='site'&&tab==='hist'&&!inDetail,detail:inDetail,review:isRev&&tab==='review'&&!inReview&&!inDetail,reviewDetail:inReview&&!inDetail,progress:isRev&&tab==='progress'&&!inDetail,import:role==='planner'&&tab==='import'&&!inDetail,portfolio:role==='pm'&&tab==='portfolio'&&!inDetail,trends:role==='pm'&&tab==='trends'&&!inDetail,lookahead:tab==='lookahead'&&!inDetail,report:role!=='site'&&tab==='report'&&!inDetail,bldg:role!=='site'&&tab==='bldg'&&!inDetail,delays:role==='pm'&&tab==='delays'&&!inDetail,qc:(role==='qc'||role==='site'||role==='cm')&&tab==='qc'&&!inDetail,pf:isPf&&tab==='pf'};
+    const show={week:role==='site'&&tab==='week'&&!inDetail,dash:role!=='site'&&tab==='dash'&&!inDetail,users:!!isAdm&&tab==='users'&&!inDetail,siteList:role==='site'&&tab==='acts'&&!inDetail,siteHist:role==='site'&&tab==='hist'&&!inDetail,detail:inDetail,review:isRev&&tab==='review'&&!inReview&&!inDetail,reviewDetail:inReview&&!inDetail,progress:isRev&&tab==='progress'&&!inDetail,import:role==='planner'&&tab==='import'&&!inDetail,portfolio:role==='pm'&&tab==='portfolio'&&!inDetail,trends:role==='pm'&&tab==='trends'&&!inDetail,lookahead:tab==='lookahead'&&!inDetail,report:role!=='site'&&tab==='report'&&!inDetail,bldg:role!=='site'&&tab==='bldg'&&!inDetail,delays:role==='pm'&&tab==='delays'&&!inDetail,qc:(role==='qc'||role==='site'||role==='cm')&&tab==='qc'&&!inDetail,pf:isPf&&tab==='pf',sub:!!isAdm&&tab==='sub'&&!inDetail};
     if(pfOnly)Object.keys(show).forEach(k=>{show[k]=k==='pf';});
+    const lockK=['report','qc'].find(k=>show[k]&&lockedTab(k))||null;if(lockK)show[lockK]=false;
     const skel=this.live()&&s.auth==='ready'&&!s.lastSync&&!s.loadErr&&!s.data.activities.length;if(skel&&!pfOnly)Object.keys(show).forEach(k=>{show[k]=false;});
 
     const memOf=id=>new Set((s.members||[]).filter(m=>m.user_id===id).map(m=>m.project_id));
@@ -3288,7 +3460,7 @@ class Component extends DCLogic {
           return{rem:q(x.rem),remD:x.done?'—':t.daysN(x.remD),rate:x.rate==null?t.notStartedRate:q(x.rate)+t.perDay,req:x.done?'—':x.req==null?t.overduePf:q(x.req)+t.perDay,reqC:x.rate!=null&&x.req!=null&&x.req>x.rate*1.1?C.red:'#1b1a17',
             fc:x.fc,fcC:x.late?C.red:C.green,fcNote:x.done?t.k_done:x.late?t.fcLate(x.late):t.fcOk,src:x.done?'':x.site?t.remSrcSite(a.remRep.days,a.remRep.at)+(a.remRep.pending?' · '+t.remSrcPend:''):t.remSrcCalc};})(),showProd:role!=='site',remHint:t.remHint(a.pf),
         ...(()=>{const QC={ready:['#ffe1d6','#b23c1d'],open:[C.blueBg,C.blue],rejected:[C.redBg,C.red],passed:[C.greenBg,C.green],comments:[C.greenBg,C.green]},isQ=role==='qc',q=QC[a.qc]||[C.greyBg,C.grey];
-          return{qcShow:a.actual>=100||a.irs.length>0,qcStL:a.qc?t.qcSt[a.qc]:'',qcBg:q[0],qcFg:q[1],qcNoIr:!a.irs.length,qcHasHist:a.irs.length>0,
+          return{qcShow:(a.actual>=100||a.irs.length>0)&&this.feat('qc'),qcStL:a.qc?t.qcSt[a.qc]:'',qcBg:q[0],qcFg:q[1],qcNoIr:!a.irs.length,qcHasHist:a.irs.length>0,
             qcHist:a.irs.slice().reverse().map(x=>{const c=QC[x.status]||q;return{no:x.no,st:t.qcSt[x.status]||x.status,bg:c[0],fg:c[1],line:t.qcDate+': '+(x.date||'—')+' · '+t.qcRaised+' '+(x.at||'').replace('T',' ')+(x.resAt?' · '+t.qcResAt+' '+x.resAt.replace('T',' '):''),notes:x.notes||'',hasNotes:!!x.notes,res:x.res||'',hasRes:!!x.res};}),
             qcCanNew:isQ&&(a.qc==='ready'||a.qc==='rejected'),qcNewLbl:a.qc==='rejected'?t.qcReNew:t.qcNew,qcDate:s.qcDate||addD(TODAY,1),onQcDate:e=>this.setState({qcDate:e.target.value}),qcNotes:s.qcNotes||'',onQcNotes:e=>this.setState({qcNotes:e.target.value}),qcCreate:()=>this.qcCreate(a.id),
             qcCanRes:isQ&&a.qc==='open',qcOpenNo:a.ir?a.ir.no:'',qcRes:s.qcRes||'',onQcRes:e=>this.setState({qcRes:e.target.value}),qcPass:()=>this.qcResult(a.id,'passed'),qcCom:()=>this.qcResult(a.id,'comments'),qcRej:()=>this.qcResult(a.id,'rejected')};})(),
@@ -3873,6 +4045,37 @@ class Component extends DCLogic {
       meths:[['bank',t.pfMeth.bank],['cash',t.pfMeth.cash],['cheque',t.pfMeth.cheque]].map(([k,l])=>chip(l,(pfE.method||'bank')===k,()=>this.pfSet('method',k))),pay:()=>this.pfPay(),
       aUser:pfE.aUser||'',onAUser:e=>this.pfSet('aUser',e.target.value),aName:pfE.aName||'',onAName:e=>this.pfSet('aName',e.target.value),
       aPw:pfE.aPw||'',onAPw:e=>this.pfSet('aPw',e.target.value),mkAdmin:()=>this.pfAdmin()};
+    // subscription (db/40): my plan, usage, locked features, plans, pay by transfer; platform: trial + payment requests
+    const isArS=s.lang==='ar',fmtN=n=>Number(n||0).toLocaleString(isArS?'ar-EG':'en-US'),money=n=>n==null?'—':fmtN(n)+(isArS?' ج':' EGP');
+    const sbS=s.sub||{},sbE=s.sbE||{},sbPer=sbE.period||'month',coS=s.co||{},sbPlans=sbS.plans||[];
+    const featsOf=p=>{const f=p.features||{},x=t.fx;return [x.users(p.max_users),x.projects(p.max_projects),x.acts(p.max_activities),x.flow,x.dash].concat(f.report?[x.report]:[]).concat(f.p6?[x.p6]:[]).concat(f.qc?[x.qc]:[]).concat(p.code==='enterprise'?[x.train,x.support]:[]).map(txt=>({txt}));};
+    const priceOf=p=>sbPer==='year'?(p.price_year!=null?p.price_year:(p.price_month!=null?p.price_month*10:null)):p.price_month;
+    const sbLeft=coS.ends_at?Math.round((new Date(coS.ends_at+'T00:00')-new Date(TODAY+'T00:00'))/864e5):null,sbRO=coS.writable===false,sbTrial=coS.sub_status==='trial';
+    const useRow=(label,n,m,k)=>({label,txt:m==null?fmtN(n)+' · '+t.subNoLim:fmtN(n)+' / '+fmtN(m),w:(m==null?0:Math.min(100,Math.round((n||0)/m*100)))+'%',c:m!=null&&(n||0)>=m?'#e85d3c':'#145457',full:m!=null&&(n||0)>=m,k});
+    const sbUse=[useRow(t.subUsers,coS.users,coS.max_users,'users'),useRow(t.subProjects,coS.projects,coS.max_projects,'projects'),useRow(t.subActs,coS.activities,coS.max_activities,'activities')],sbFull=sbUse.find(u=>u.full);
+    const sbPick=code=>()=>this.setState({sbE:Object.assign({},sbE,{plan:code,period:sbPer})}),sbCurRank=(sbPlans.find(p=>p.code===coS.plan)||{}).sort||0,sbPay=sbPlans.find(p=>p.code===sbE.plan);
+    const sbPend=(sbS.reqs||[]).filter(r=>r.status==='pending'),reqC=st=>st==='approved'?['#e5f4e4','#1e6b34']:st==='rejected'?['#fbebeb','#a32020']:['#fff4d6','#7a5200'];
+    const sbV={load:()=>this.subLoad(),plan:this.planNm(coS.plan),st:sbRO?t.pfTile.ro:(t.pfSt[coS.sub_status]||''),stBg:sbRO?'#fbebeb':sbTrial?'#ffe1d6':'#e5f4e4',stFg:sbRO?'#a32020':sbTrial?'#b23c1d':'#1e6b34',
+      left:!coS.ends_at?t.subOpen:sbLeft<0?t.subExpired(coS.ends_at):sbTrial?t.subLeftTrial(sbLeft,coS.ends_at):t.subLeft(sbLeft,coS.ends_at),
+      hasPend:sbPend.length>0,pendTxt:t.subPend(sbPend.length),use:sbUse,hasWarn:!!sbFull,warn:sbFull?t.subWarn(sbFull.k):'',
+      hasLocked:['report','p6','qc'].some(k=>!(coS.features||{})[k]),locked:['report','p6','qc'].filter(k=>!(coS.features||{})[k]).map(k=>({name:t.featName[k],from:t.subFromPlan(this.planNm(FEAT_PLAN[k])),btn:t.subUpTo(this.planNm(FEAT_PLAN[k])),pick:sbPick(FEAT_PLAN[k])})),
+      pers:[['month',t.subMonth],['year',t.subYear]].map(([k,l])=>({label:l,onClick:()=>this.sbSet('period',k),bg:sbPer===k?'#145457':'transparent',fg:sbPer===k?'#fff':'#1b1a17'})),
+      cards:sbPlans.map(p=>{const isCur=p.code===coS.plan,nm=(isArS?p.name_ar:p.name)||p.code,sel=sbE.plan===p.code;
+        return{name:nm,isCur,from:p.price_from?t.subFrom:'',price:money(priceOf(p)),per:sbPer==='year'?t.subPerY:t.subPerM,feats:featsOf(p),bg:isCur?'#eef6f6':'#fff',bd:sel?'#e85d3c':isCur?'#145457':'#e2ded6',
+          btn:isCur&&!sbTrial?t.subRenew:(p.sort>sbCurRank?t.subUpTo(nm):t.subPick),btnBg:sel?'#e85d3c':'#145457',btnFg:'#fff',btnBd:'none',pick:sbPick(p.code)};}),
+      payOpen:!!sbPay,payPlan:sbPay?this.planNm(sbPay.code)+' · '+t.subPerName[sbPer]:'',payAmt:sbPay?money(priceOf(sbPay))+' '+(sbPer==='year'?t.subPerY:t.subPerM):'',
+      bank:(PAY_INFO[s.lang]||[]).map(([k,v])=>({k,v})),noBank:!(PAY_INFO[s.lang]||[]).length,ref:sbE.ref||'',onRef:e=>this.sbSet('ref',e.target.value),note:sbE.note||'',onNote:e=>this.sbSet('note',e.target.value),
+      fileLbl:sbE.file?t.subFileOk(sbE.file):t.subFile,onFile:e=>{const f=e.target.files&&e.target.files[0];this._sbFile=f||null;this.sbSet('file',f?f.name:'');},
+      send:()=>this.subPay(),sendLbl:s.sbBusy?t.wait:t.subSend,cancel:()=>{this._sbFile=null;this.setState({sbE:{period:sbPer}});},
+      hasReqs:(sbS.reqs||[]).length>0,reqs:(sbS.reqs||[]).map(r=>{const c=reqC(r.status);return{txt:this.planNm(r.plan)+' · '+(t.subPerName[r.period]||r.period)+' · '+money(r.amount)+' · '+String(r.created_at||'').slice(0,10),st:t.subReqSt[r.status]||r.status,bg:c[0],fg:c[1],hasReply:!!r.reply,reply:r.reply||''};}),
+      hasPays:(sbS.pays||[]).length>0,pays:(sbS.pays||[]).map(p=>({txt:money(p.amount)+' · '+p.paid_at+(p.period_to?' → '+p.period_to:'')+(p.reference?' · '+p.reference:'')}))};
+    const pfr={hasTr:(s.pfTr||[]).length>0,tr:(s.pfTr||[]).map(x=>({co:x.company_name,who:x.contact_name+' · '+String(x.created_at||'').slice(0,16).replace('T',' '),contact:x.contact,st:t.pfTrSt[x.status]||x.status,isNew:x.status==='new',
+        bg:x.status==='new'?'#ffe1d6':'#f4f1ea',fg:x.status==='new'?'#b23c1d':'#5f5a52',make:()=>this.pfTrMake(x),done:()=>this.pfTrial(x,'done'),no:()=>this.pfTrial(x,'rejected')})),
+      hasPr:(s.pfPr||[]).length>0,pr:(s.pfPr||[]).map(x=>{const c=reqC(x.status);return{co:x.company_name+' ('+x.company_code+')',what:this.planNm(x.plan)+' · '+(t.subPerName[x.period]||x.period)+' · '+money(x.amount),
+        ref:[x.reference,x.note,String(x.created_at||'').slice(0,10)].filter(Boolean).join(' · '),st:t.subReqSt[x.status]||x.status,bg:c[0],fg:c[1],isNew:x.status==='pending',hasRc:!!x.receipt_path,rc:()=>this.pfReceipt(x),
+        reply:(s.pfRep||{})[x.id]||'',onReply:e=>this.setState({pfRep:Object.assign({},s.pfRep||{},{[x.id]:e.target.value})}),ok:()=>this.pfPayDecide(x,true),no:()=>this.pfPayDecide(x,false)};})};
+    const lockV={show:!!lockK&&!skel,title:lockK?t.featName[lockK]:'',help:lockK?(isAdm?t.lockHelpAdm:t.lockHelp)(this.planNm(FEAT_PLAN[lockK])):'',canUp:!!isAdm&&!!(s.co&&s.co.code),
+      go:()=>{this.setState({sbE:{plan:FEAT_PLAN[lockK],period:'month'}});setTab('sub')();}};
     const mf=s.mfa||{},mfNew=mf.step==='enroll';
     const mfaV={gate:pfOnly&&!(s.co&&s.co.platform_admin),ok:!(pfOnly&&!(s.co&&s.co.platform_admin)),title:mfNew?t.mfaTitleNew:t.mfaTitle,help:mf.step==='wait'?t.wait:mfNew?t.mfaHelpNew:t.mfaHelp,
       hasQr:mfNew&&!!mf.qr,qr:mf.qr||'',secret:mf.secret||'',code:mf.code||'',onCode:e=>this.setState({mfa:Object.assign({},this.state.mfa||{},{code:e.target.value,err:''})}),
@@ -3880,7 +4083,7 @@ class Component extends DCLogic {
     const cp=s.cpw||{},cpSet=o=>this.setState({cpw:Object.assign({},this.state.cpw||{},o,{err:''})});
     const cpwV={open:!!cp.open,caret:cp.open?'▴':'▾',toggle:()=>this.setState({cpw:{open:!cp.open}}),cur:cp.cur||'',nw:cp.nw||'',nw2:cp.nw2||'',
       onCur:e=>cpSet({cur:e.target.value}),onNw:e=>cpSet({nw:e.target.value}),onNw2:e=>cpSet({nw2:e.target.value}),hasErr:!!cp.err,err:cp.err||'',btn:cp.busy?t.wait:t.cpwSave,save:()=>this.chgPw()};
-    const liveVals={coBar,pfm:pfV,mfa:mfaV,cpw:cpwV,isDemo:!live,isLive:live,wide:s.wide,notWide:!s.wide,showRoleBar:this.canSwitch()&&!s.wide,showSideRoles:this.canSwitch(),
+    const liveVals={coBar,sbV,pfr,lockV,p6On:this.feat('p6'),p6Lock:!this.feat('p6'),p6LockTx:t.p6Lock(this.planNm('pro')),pfm:pfV,mfa:mfaV,cpw:cpwV,isDemo:!live,isLive:live,wide:s.wide,notWide:!s.wide,showRoleBar:this.canSwitch()&&!s.wide,showSideRoles:this.canSwitch(),
       showLogin:live&&s.auth!=='ready',authChecking:live&&s.auth==='checking',authForm:live&&s.auth==='signedOut',
       loginEmail:s.loginEmail,loginPw:s.loginPw,onLoginEmail:e=>this.setState({loginEmail:e.target.value}),onLoginPw:e=>this.setState({loginPw:e.target.value}),
       signIn:()=>this.signIn(),signUp:()=>this.signUp(),openDemo:()=>this.openDemo(),hasLoginErr:!!s.loginErr,loginErr:s.loginErr,signInLbl:s.loginBusy?t.wait:t.signIn,
@@ -4057,7 +4260,7 @@ class Component extends DCLogic {
         canMic:!!(typeof window!=='undefined'&&(window.SpeechRecognition||window.webkitSpeechRecognition)),micOn:!!s.botMic,micBg:s.botMic?'#e85d3c':'#3a4260',micFg:s.botMic?'#fff':'#e8e9f1',micIcon:ico('mic',s.botMic?'#ffffff':'#e8e9f1'),mic:()=>this.botListen(ask),ph:s.botMic?t.botListening:t.botPh,
         onTxt:e=>this.setState({botTxt:e.target.value}),send:()=>ask(s.botTxt),onKey:e=>{if(e.key==='Enter'){e.preventDefault();ask(e.target.value);}},
         open:()=>{this.aiWarm();this.setState({botOpen:true,chatOpen:false,notifOpen:false,settings:false},()=>setTimeout(scr,30));},close:()=>{try{window.speechSynthesis&&window.speechSynthesis.cancel();}catch(e){}this.ttsStop();if(this._rec)try{this._rec.abort();}catch(e){}this.setState({botOpen:false});},clear:()=>this.setState({botMsgs:[]}),
-        fab:!s.botOpen&&!s.chatOpen&&!s.report&&!s.notifOpen&&!this.pfOnly(),fabB:s.wide?'22px':'84px',icon:ico('bot','#ffffff')};
+        fab:!s.botOpen&&!s.chatOpen&&!s.report&&!s.notifOpen&&!this.pfOnly()&&this.feat('assistant'),fabB:s.wide?'22px':'84px',icon:ico('bot','#ffffff')};
     }
     return{bot,...liveVals,qcV,qcIcon:ico('qc','#0f3d3e'),canPw,usersList,uTree,uViews,uTreeOn:show.users&&s.uView==='tree',uListOn:s.uView!=='tree'&&s.uView!=='proj',uProjOn:show.users&&s.uView==='proj',uProj,uNoTeam,uNoTeamOn:show.users&&uNoTeam.length>0,uNoTeamTxt:t.uNoTeam(uNoTeam.length),uNoTeamCodes:uNoTeam.join(', '),uNoTeamGo:()=>this.setState({uView:'proj'}),edV,usersEmpty:show.users&&!usersList.length,uStats,uq:s.uq,onUq:e=>this.setState({uq:e.target.value}),nuOpen:s.nuOpen,nuBtn:s.nuOpen?t.nuClose:t.nuOpen,toggleNu:()=>this.setState({nuOpen:!s.nuOpen}),nuV,permHead,permCells,
       db,ch,chatBtnOn:!this.pfOnly(),chatOpen:s.chatOpen,chatUnread,chatHasUnread:chatUnread>0,openChat:()=>{this.setState({chatOpen:true,settings:false});if(this.live())this.reloadChat();},
