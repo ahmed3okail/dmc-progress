@@ -69,11 +69,12 @@ input{min-height:46px;border:1px solid #cfc9bf;border-radius:10px;padding:0 12px
     <div style="overflow-x:auto"><table id="cmp"></table></div>
   </section>
   <section class="box" id="trial">
-    <div><h2>اطلب تجربة مجانية</h2><p style="margin:4px 0 0;color:#5f5a52;font-size:14.5px">تجربة الباقة الأساسية ١٤ يوم. هنراجع الطلب ونفتحلك الحساب في نفس اليوم.</p></div>
+    <div><h2>اطلب تجربة مجانية</h2><p style="margin:4px 0 0;color:#5f5a52;font-size:14.5px">تجربة الباقة الأساسية ١٤ يوم. هنراجع الطلب ونبعتلك بيانات الدخول على الإيميل في نفس اليوم.</p></div>
     <form id="f" novalidate>
       <label>اسم الشركة<input name="co" required maxlength="120" autocomplete="organization"></label>
       <label>اسم المسؤول<input name="nm" required maxlength="120" autocomplete="name"></label>
-      <label>الموبايل أو الإيميل<input name="ct" required maxlength="120" dir="ltr" autocomplete="email"></label>
+      <label>الإيميل (هيوصلك عليه اسم المستخدم وكلمة السر)<input name="em" type="email" required maxlength="160" dir="ltr" autocomplete="email"></label>
+      <label>الموبايل أو واتساب (اختياري)<input name="ph" type="tel" maxlength="40" dir="ltr" autocomplete="tel"></label>
       <button class="btn trial" type="submit" id="send">ابعت الطلب</button>
       <div id="msg" role="status" aria-live="polite"></div>
     </form>
@@ -123,13 +124,14 @@ input{min-height:46px;border:1px solid #cfc9bf;border-radius:10px;padding:0 12px
       .then(function(d){if(Array.isArray(d)&&d.length&&d.every(function(p){return p.price_month!=null;})){PLANS=d;render();}}).catch(function(){});
   }
   var f=document.getElementById('f'),msg=document.getElementById('msg'),btn=document.getElementById('send');
-  f.onsubmit=function(e){e.preventDefault();var co=f.co.value.trim(),nm=f.nm.value.trim(),ct=f.ct.value.trim();
-    if(co.length<2||nm.length<2||ct.length<5){msg.style.color='#a32020';msg.textContent='اكتب اسم الشركة واسمك ورقم موبايل أو إيميل.';return;}
+  f.onsubmit=function(e){e.preventDefault();var co=f.co.value.trim(),nm=f.nm.value.trim(),em=f.em.value.trim(),ph=f.ph.value.trim();
+    if(co.length<2||nm.length<2||!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(em)){msg.style.color='#a32020';msg.textContent='اكتب اسم الشركة واسمك وإيميل صحيح.';return;}
+    if(ph&&ph.replace(/[^0-9]/g,'').length<8){msg.style.color='#a32020';msg.textContent='رقم الموبايل شكله ناقص.';return;}
     if(!cfg.SUPABASE_URL){msg.style.color='#a32020';msg.textContent='الطلبات مش متاحة دلوقتي.';return;}
     btn.disabled=true;msg.style.color='#5f5a52';msg.textContent='بنبعت…';
-    fetch(cfg.SUPABASE_URL+'/rest/v1/rpc/request_trial',{method:'POST',headers:H,body:JSON.stringify({p_company:co,p_name:nm,p_contact:ct})})
+    fetch(cfg.SUPABASE_URL+'/rest/v1/rpc/request_trial',{method:'POST',headers:H,body:JSON.stringify({p_company:co,p_name:nm,p_email:em,p_phone:ph||null})})
       .then(function(r){return r.text().then(function(x){return {ok:r.ok,x:x};});})
-      .then(function(r){btn.disabled=false;if(r.ok){f.reset();msg.style.color='#1e6b34';msg.textContent='✓ وصلنا طلبك. هنكلمك في نفس اليوم.';}
+      .then(function(r){btn.disabled=false;if(r.ok){f.reset();msg.style.color='#1e6b34';msg.textContent='✓ وصلنا طلبك. بيانات الدخول هتوصلك على الإيميل في نفس اليوم.';}
         else{msg.style.color='#a32020';msg.textContent=/TRIAL_BUSY/.test(r.x)?'طلبات كتير النهارده. جرّب بكرة.':'حصل خطأ. جرّب تاني.';}})
       .catch(function(){btn.disabled=false;msg.style.color='#a32020';msg.textContent='مفيش اتصال. جرّب تاني.';});};
 })();

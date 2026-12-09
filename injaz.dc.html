@@ -86,6 +86,16 @@ button{transition:transform .08s ease,background-color .15s ease}button:active{t
   <sc-if value="{{ isLive }}" hint-placeholder-val="{{ false }}"><button onClick="{{ openSettings }}" style="display:flex;gap:8px;align-items:center;width:100%;border:none;text-align:start;background:oklch(0.9 0.07 150);color:oklch(0.3 0.09 150);font-size:12.5px;font-weight:600;padding:7px 16px;line-height:1.35"><span style="width:8px;height:8px;border-radius:50%;background:oklch(0.55 0.15 150);flex:0 0 auto"></span><span>{{ liveBar }}</span></button></sc-if>
   <sc-if value="{{ showPushAsk }}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:8px;align-items:center;background:#ffe1d6;color:#1d1b18;font-size:13px;font-weight:600;padding:8px 10px 8px 14px;line-height:1.35"><span style="font-size:18px">🔔</span><span style="flex:1">{{ t.pushAsk }}</span><button onClick="{{ pushEnable }}" style="min-height:36px;padding:0 12px;border-radius:8px;font-weight:700;font-size:13px;border:none;background:#145457;color:#fff">{{ t.pushOn }}</button><button onClick="{{ pushDismiss }}" aria-label="close" style="min-height:36px;min-width:36px;border:none;background:transparent;color:#5f5a52;font-size:18px">×</button></div></sc-if>
   <sc-if value="{{ offBar.show }}" hint-placeholder-val="{{ false }}"><div style="background:{{ offBar.bg }};color:{{ offBar.fg }};font-size:12.5px;font-weight:700;padding:7px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span style="flex:1;min-width:0">{{ offBar.txt }}</span><sc-if value="{{ offBar.canSend }}" hint-placeholder-val="{{ false }}"><button onClick="{{ offBar.send }}" style="min-height:32px;padding:0 12px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;font-weight:700;font-size:12.5px">{{ t.offSendNow }}</button></sc-if></div></sc-if>
+<sc-if value="{{ mpw.on }}" hint-placeholder-val="{{ false }}"><div style="position:fixed;inset:0;z-index:200;background:rgba(15,61,62,.92);display:grid;place-items:center;padding:16px">
+  <div style="background:#fff;border-radius:16px;padding:22px;max-width:420px;width:100%;display:flex;flex-direction:column;gap:12px">
+    <div style="font-size:20px;font-weight:800">🔑 {{ t.mpwTitle }}</div>
+    <div style="font-size:14px;color:#5f5a52;line-height:1.6">{{ t.mpwHelp }}</div>
+    <input type="password" autocomplete="new-password" value="{{ mpw.nw }}" onChange="{{ mpw.onNw }}" placeholder="{{ t.cpwNew }}" style="min-height:46px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:15px;min-width:0">
+    <input type="password" autocomplete="new-password" value="{{ mpw.nw2 }}" onChange="{{ mpw.onNw2 }}" placeholder="{{ t.cpwNew2 }}" style="min-height:46px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:15px;min-width:0">
+    <sc-if value="{{ mpw.hasErr }}" hint-placeholder-val="{{ false }}"><div style="font-size:13.5px;color:#a32020">{{ mpw.err }}</div></sc-if>
+    <button onClick="{{ mpw.save }}" style="min-height:46px;border-radius:10px;border:none;background:#145457;color:#fff;font-weight:800;font-size:14.5px">{{ mpw.btn }}</button>
+    <button onClick="{{ signOut }}" style="min-height:40px;border:none;background:transparent;color:#5f5a52;font-size:13.5px;text-decoration:underline">{{ t.signOut }}</button>
+  </div></div></sc-if>
   <sc-if value="{{ coBar.show }}" hint-placeholder-val="{{ false }}"><div style="background:{{ coBar.bg }};color:{{ coBar.fg }};font-size:12.5px;font-weight:700;padding:7px 16px;line-height:1.4">{{ coBar.txt }}</div></sc-if>
   <sc-if value="{{ hasLoadErr }}" hint-placeholder-val="{{ false }}"><div style="background:oklch(0.93 0.05 28);color:oklch(0.38 0.15 28);font-size:12.5px;font-weight:600;padding:7px 16px">⚠ {{ t.loadErrTxt }}: {{ loadErr }}</div></sc-if>
 </header>
@@ -1420,9 +1430,10 @@ button{transition:transform .08s ease,background-color .15s ease}button:active{t
     <div style="background:#fff;border:1.5px solid #e85d3c;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px">
       <div style="font-weight:800;font-size:15px">🆕 {{ t.pfTrT }}</div>
       <sc-for list="{{ pfr.tr }}" as="r" hint-placeholder-count="2"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px solid #ece7dc;padding-top:8px;font-size:13.5px">
-        <div style="flex:1 1 240px;display:flex;flex-direction:column;gap:2px"><b>{{ r.co }}</b><span style="color:#5f5a52">{{ r.who }}</span><span data-nobidi="1" style="user-select:all;direction:ltr;text-align:start">{{ r.contact }}</span></div>
+        <div style="flex:1 1 240px;display:flex;flex-direction:column;gap:2px"><b>{{ r.co }}</b><span style="color:#5f5a52">{{ r.who }}</span><span data-nobidi="1" style="user-select:all;direction:ltr;text-align:start">{{ r.contact }}</span><sc-if value="{{ r.hasDup }}" hint-placeholder-val="{{ false }}"><span style="color:#a32020;font-weight:700;font-size:12.5px">⚠ {{ r.dup }}</span></sc-if><sc-if value="{{ r.hasShow }}" hint-placeholder-val="{{ false }}"><span style="font-size:12.5px;color:#5f5a52">{{ t.pfPwShow }}</span><b data-nobidi="1" style="user-select:all;direction:ltr;text-align:start;background:#fde9c8;border-radius:6px;padding:2px 6px">{{ r.show }}</b></sc-if></div>
+        <sc-if value="{{ r.hasWa }}" hint-placeholder-val="{{ true }}"><a href="{{ r.wa }}" target="_blank" rel="noopener" style="min-height:40px;display:inline-flex;align-items:center;padding:0 12px;border-radius:10px;background:#25d366;color:#fff;font-weight:700;font-size:13px;text-decoration:none">💬 {{ t.pfWa }}</a></sc-if>
         <span style="font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;background:{{ r.bg }};color:{{ r.fg }}">{{ r.st }}</span>
-        <sc-if value="{{ r.isNew }}" hint-placeholder-val="{{ true }}"><button onClick="{{ r.make }}" style="min-height:40px;padding:0 12px;border-radius:10px;border:none;background:#145457;color:#fff;font-weight:700;font-size:13px">{{ t.pfTrMake }}</button><button onClick="{{ r.done }}" style="min-height:40px;padding:0 12px;border-radius:10px;border:1px solid #145457;background:#fff;color:#145457;font-weight:700;font-size:13px">{{ t.pfTrDone }}</button><button onClick="{{ r.no }}" style="min-height:40px;padding:0 12px;border-radius:10px;border:1px solid #cfc9bf;background:#fff;color:#a32020;font-weight:700;font-size:13px">{{ t.pfTrNo }}</button></sc-if>
+        <sc-if value="{{ r.isNew }}" hint-placeholder-val="{{ true }}"><sc-if value="{{ r.canQ }}" hint-placeholder-val="{{ true }}"><span style="display:inline-flex;align-items:center;gap:4px;font-size:12.5px;color:#5f5a52">{{ t.pfTrCodeL }}<input value="{{ r.code }}" onInput="{{ r.onCode }}" dir="ltr" style="width:120px;min-height:38px;border:1px solid #cfc9bf;border-radius:8px;padding:0 8px;font:inherit"/></span><button onClick="{{ r.quick }}" style="min-height:40px;padding:0 12px;border-radius:10px;border:none;background:#ff7a59;color:#fff;font-weight:800;font-size:13px">⚡ {{ t.pfTrQuick }}</button></sc-if><button onClick="{{ r.make }}" style="min-height:40px;padding:0 12px;border-radius:10px;border:1px solid #145457;background:#fff;color:#145457;font-weight:700;font-size:13px">{{ t.pfTrMake }}</button><button onClick="{{ r.done }}" style="min-height:40px;padding:0 12px;border-radius:10px;border:1px solid #145457;background:#fff;color:#145457;font-weight:700;font-size:13px">{{ t.pfTrDone }}</button><button onClick="{{ r.no }}" style="min-height:40px;padding:0 12px;border-radius:10px;border:1px solid #cfc9bf;background:#fff;color:#a32020;font-weight:700;font-size:13px">{{ t.pfTrNo }}</button></sc-if>
       </div></sc-for>
     </div>
     </sc-if>
@@ -1473,7 +1484,10 @@ button{transition:transform .08s ease,background-color .15s ease}button:active{t
                 <div style="font-size:12.5px;color:#5f5a52">{{ t.pfAdmHelp }}</div>
                 <input type="text" autocapitalize="none" spellcheck="false" value="{{ pfm.aUser }}" onChange="{{ pfm.onAUser }}" placeholder="{{ t.pfAdmUser }}" style="min-height:44px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:14px;min-width:0">
                 <input type="text" value="{{ pfm.aName }}" onChange="{{ pfm.onAName }}" placeholder="{{ t.pfAdmName }}" style="min-height:44px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:14px;min-width:0">
-                <input type="password" autocomplete="new-password" value="{{ pfm.aPw }}" onChange="{{ pfm.onAPw }}" placeholder="{{ t.pfAdmPw }}" style="min-height:44px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:14px;min-width:0">
+                <input type="email" autocapitalize="none" spellcheck="false" value="{{ pfm.aMail }}" onChange="{{ pfm.onAMail }}" placeholder="{{ t.pfAdmMail }}" style="min-height:44px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:14px;min-width:0;direction:ltr">
+                <div style="display:flex;gap:8px"><input type="text" autocomplete="off" spellcheck="false" value="{{ pfm.aPw }}" onChange="{{ pfm.onAPw }}" placeholder="{{ t.pfAdmPw }}" style="flex:1;min-height:44px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:14px;min-width:0;direction:ltr;font-family:monospace"><button onClick="{{ pfm.genPw }}" style="min-height:44px;padding:0 12px;border-radius:10px;border:1px solid #145457;background:#fff;color:#145457;font-weight:700;font-size:13px">🎲 {{ t.pfGenPw }}</button></div>
+                <div style="font-size:12px;color:#5f5a52">{{ t.pfMailHelp }}</div>
+                <sc-if value="{{ pfm.hasShow }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;background:#fff4d6;border-radius:8px;padding:8px 10px">{{ t.pfPwShow }} <b data-nobidi="1" style="font-family:monospace;user-select:all;direction:ltr">{{ pfm.aShow }}</b></div></sc-if>
                 <button onClick="{{ pfm.mkAdmin }}" style="min-height:44px;padding:0 14px;border-radius:10px;font-weight:700;font-size:13.5px;border:none;background:#145457;color:#fff;align-self:flex-start">{{ t.pfAdmBtn }}</button>
               </div>
             </sc-if>
@@ -2604,7 +2618,7 @@ const MAP={
 const codeEq=(a,b)=>String(a||'').replace(/\s+/g,'').toLowerCase()===String(b||'').replace(/\s+/g,'').toLowerCase()&&String(b||'').trim()!=='';
 const TABLE_ORDER=['projects','activities','updates','irs','reminders'];
 
-Object.assign(I18N.en,{seePricing:'Plans & prices · free trial',tab_sub:'Subscription',subTitle:'My subscription',subCur:'Your plan',subUse:'Your usage',subLocked:'Locked in your plan',subLockedHelp:'You can see these in the app with a lock. They open when you subscribe to a plan that has them.',
+Object.assign(I18N.en,{pfTrCodeL:'Code',pfTrQuick:'Approve & e-mail',pfTrQConf:(n,c,m)=>'Create company "'+n+'" (code '+c+'), open its admin account with a temporary password and e-mail it to '+m+'?',pfWa:'WhatsApp',pfWaMsg:c=>'Hello, this is the Injaz team about the free trial for '+c+'.',pfDupUser:'this e-mail already has an account',pfDupReq:n=>n+' other request(s) from this e-mail',pfDupCo:'a company with this name exists',pfAdmMail:'Their e-mail — the sign-in details are sent here',pfGenPw:'Generate',pfMailHelp:'The password is temporary: they must change it at first sign-in.',pfPwShow:'Not e-mailed — give them this password:',pfMailBad:'The e-mail looks wrong.',pfMailOk:m=>'e-mail sent to '+m,pfMailFail:x=>'e-mail NOT sent ('+x+')',pfMailNoCfg:'e-mail sender not set up',pfTrNext:'Check the company code, then press Create. The admin form will be filled in for you.',mpwTitle:'Choose your own password',mpwHelp:'You signed in with a temporary password. Choose a new one (10+ characters) to continue.',mpwSave:'Save and continue',seePricing:'Plans & prices · free trial',tab_sub:'Subscription',subTitle:'My subscription',subCur:'Your plan',subUse:'Your usage',subLocked:'Locked in your plan',subLockedHelp:'You can see these in the app with a lock. They open when you subscribe to a plan that has them.',
 subPlans:'Plans',subMonth:'Monthly',subYear:'Yearly · 2 months free',subPerM:'/ month',subPerY:'/ year',subFrom:'from',subCurTag:'Your plan',subPick:'Subscribe',subRenew:'Renew',subUpTo:p=>'Upgrade to '+p,subFromPlan:p=>'Available from the '+p+' plan',
 subPayT:'Pay by bank transfer',subPayPlan:'Plan',subPayAmt:'Amount (before 14% VAT)',subRef:'Transfer reference number',subNote:'Note (optional)',subFile:'Attach the receipt',subFileOk:n=>'✓ '+n,subSend:'Send for review',subCancel:'Cancel',
 subPayHelp:'After we review the transfer, your subscription is extended automatically.',subBankAsk:'The Injaz team will send you the transfer details.',subReqs:'My payment requests',subPays:'My invoices',subPaid:'Paid',
@@ -2620,7 +2634,7 @@ p6Lock:p=>'🔒 Reading P6 files is on the '+p+' plan. You can still import CSV 
 pfTrT:'New trial requests',pfTrMake:'Create the company',pfTrDone:'Done',pfTrNo:'Reject',pfTrSt:{new:'New',done:'Done',rejected:'Rejected'},
 pfPrT:'Payment requests',pfPrRc:'Receipt',pfPrReply:'Reply to the company (optional)',pfPrOk:'Approve & extend',pfPrNo:'Reject',pfPrOkT:'Approved — subscription extended',
 eTrial:'Fill in the company, your name and a phone or e-mail.',eTrialBusy:'Too many requests today. Please try again tomorrow.',ePayPend:'You already have requests waiting for review.'});
-Object.assign(I18N.ar,{seePricing:'الباقات والأسعار · تجربة مجانية',tab_sub:'اشتراكي',subTitle:'اشتراكي',subCur:'باقتك الحالية',subUse:'استخدامك من الباقة',subLocked:'مميزات مقفولة في باقتك',subLockedHelp:'بتشوفها في الأبلكيشن عليها قفل، وبتتفتح لما تشترك في باقة فيها.',
+Object.assign(I18N.ar,{pfTrCodeL:'الكود',pfTrQuick:'فعّل وابعت الإيميل',pfTrQConf:(n,c,m)=>'نعمل شركة "'+n+'" (الكود '+c+')، ونفتح حساب الأدمن بكلمة سر مؤقتة، ونبعت البيانات على '+m+'؟',pfWa:'واتساب',pfWaMsg:c=>'أهلاً، معاك فريق إنجاز بخصوص التجربة المجانية لشركة '+c+'.',pfDupUser:'الإيميل ده عنده حساب قبل كده',pfDupReq:n=>'في '+n+' طلب تاني من نفس الإيميل',pfDupCo:'في شركة بنفس الاسم',pfAdmMail:'إيميله — بيانات الدخول هتتبعت عليه',pfGenPw:'اعمل واحدة',pfMailHelp:'كلمة السر مؤقتة: لازم يغيّرها أول ما يدخل.',pfPwShow:'متبعتتش بالإيميل — اديله كلمة السر دي:',pfMailBad:'الإيميل شكله غلط.',pfMailOk:m=>'الإيميل اتبعت لـ '+m,pfMailFail:x=>'الإيميل متبعتش ('+x+')',pfMailNoCfg:'مرسل الإيميلات لسه متظبطش',pfTrNext:'اتأكد من كود الشركة ودوس إنشاء. بيانات الأدمن هتتملى لوحدها.',mpwTitle:'اختار كلمة السر بتاعتك',mpwHelp:'إنت دخلت بكلمة سر مؤقتة. اختار واحدة جديدة (١٠ حروف أو أكتر) علشان تكمل.',mpwSave:'احفظ وكمّل',seePricing:'الباقات والأسعار · تجربة مجانية',tab_sub:'اشتراكي',subTitle:'اشتراكي',subCur:'باقتك الحالية',subUse:'استخدامك من الباقة',subLocked:'مميزات مقفولة في باقتك',subLockedHelp:'بتشوفها في الأبلكيشن عليها قفل، وبتتفتح لما تشترك في باقة فيها.',
 subPlans:'الباقات',subMonth:'شهري',subYear:'سنوي · شهرين مجاناً',subPerM:'/ شهر',subPerY:'/ سنة',subFrom:'تبدأ من',subCurTag:'باقتك',subPick:'اشترك',subRenew:'جدّد',subUpTo:p=>'رقّي لباقة '+p,subFromPlan:p=>'متاحة من باقة '+p,
 subPayT:'ادفع بالتحويل البنكي',subPayPlan:'الباقة',subPayAmt:'المبلغ (قبل ضريبة ١٤٪)',subRef:'رقم التحويل',subNote:'ملاحظة (اختياري)',subFile:'ارفع صورة الإيصال',subFileOk:n=>'✓ '+n,subSend:'ابعت للمراجعة',subCancel:'إلغاء',
 subPayHelp:'بعد ما نراجع التحويل، الاشتراك بيتمد لوحده.',subBankAsk:'فريق إنجاز هيبعتلك بيانات التحويل.',subReqs:'طلبات الدفع بتاعتي',subPays:'فواتيري',subPaid:'مدفوعة',
@@ -2706,6 +2720,10 @@ class Component extends DCLogic {
     const r=await sb.auth.mfa.challengeAndVerify({factorId:m.factorId,code});
     if(r.error){this.setState({mfa:Object.assign({},m,{busy:false,code:'',err:t.mfaBad})});return;}
     this.setState({mfa:{step:'done'}});this._act=Date.now();await this.loadCo();}
+  async mustPwSave(){const s=this.state,c=s.mustPw||{},t=this.T(),sb=this._sb,set=o=>this.setState({mustPw:Object.assign({},this.state.mustPw||{},o)});
+    if(!c.nw||c.nw.length<10){set({err:t.cpwShort});return;}if(c.nw!==c.nw2){set({err:t.cpwMismatch});return;}if(!sb)return;set({busy:true,err:''});
+    const r=await sb.auth.updateUser({password:c.nw,data:{temp_pw:false}});if(r.error){set({busy:false,err:r.error.message});return;}
+    this.setState({mustPw:null});this.toast(t.cpwOk);}
   async chgPw(){const s=this.state,c=s.cpw||{},t=this.T(),sb=this._sb,set=o=>this.setState({cpw:Object.assign({},this.state.cpw||{},o)});
     if(!c.cur||!c.nw){set({err:t.cpwNeed});return;}if(c.nw.length<10){set({err:t.cpwShort});return;}
     if(c.nw!==c.nw2){set({err:t.cpwMismatch});return;}if(c.nw===c.cur){set({err:t.cpwSame});return;}
@@ -2757,7 +2775,7 @@ class Component extends DCLogic {
       else if(!(error&&isNetErr(error))&&navigator.onLine!==false){// online but the sign-in cannot be renewed: sign in again; saved updates stay on the phone until then
         this._offAuth=false;if(this._reTimer){clearInterval(this._reTimer);this._reTimer=null;}this.setState({auth:'signedOut',offline:false,loginErr:t.offRelogin});}
     }catch(e){}this._reBusy=false;}
-  async afterLogin(user){const sb=this._sb,t=this.T();try{sb.rpc('log_login',{p_ua:navigator.userAgent||''}).then(()=>{},()=>{});}catch(e){}let r=await sb.from('profiles').select('*').eq('id',user.id).maybeSingle();const PK='dmc-erp:prof:'+user.id;
+  async afterLogin(user){const sb=this._sb,t=this.T();if(user&&user.user_metadata&&user.user_metadata.temp_pw)this.setState({mustPw:{on:true}});try{sb.rpc('log_login',{p_ua:navigator.userAgent||''}).then(()=>{},()=>{});}catch(e){}let r=await sb.from('profiles').select('*').eq('id',user.id).maybeSingle();const PK='dmc-erp:prof:'+user.id;
     if(r.error&&isNetErr(r.error)){try{const c=JSON.parse(localStorage.getItem(PK)||'null');if(c)r={data:c,error:null};}catch(e){}}
     else if(r.data){try{localStorage.setItem(PK,JSON.stringify(r.data));}catch(e){}}
     if(r.error||!r.data){this.setState({auth:'signedOut',loginErr:(r.error&&r.error.message)||t.noProfile});return;}
@@ -2853,8 +2871,9 @@ class Component extends DCLogic {
   async pfReqLoad(){const sb=this._sb;if(!sb)return;const r=await Promise.all([sb.rpc('platform_trial_requests'),sb.rpc('platform_payment_requests')]);
     this.setState({pfTr:r[0].error?[]:(r[0].data||[]),pfPr:r[1].error?[]:(r[1].data||[])});}
   async pfTrial(x,st){const t=this.T();const r=await this._sb.rpc('platform_trial_decide',{p_id:x.id,p_status:st,p_company:null});if(r.error){this.toast(t.syncErr+' '+r.error.message);return;}this.toast(t.savedOk);this.pfReqLoad();}
-  pfTrMake(x){const code=String(x.company_name||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,20);
-    this.setState({pfN:{code:/^[a-z0-9][a-z0-9-]{1,29}$/.test(code)?code:'',name:x.company_name,nameAr:''},pfTrFor:x.id});this.toast(this.T().pfNew);}
+  pfTrMake(x){const code=this.trCode(x);
+    this._trPre={aMail:x.email||'',aName:x.contact_name||'',aUser:'admin',aPw:this.genPw()};
+    this.setState({pfN:{code:/^[a-z0-9][a-z0-9-]{1,29}$/.test(code)?code:'',name:x.company_name,nameAr:''},pfTrFor:x.id});this.toast(this.T().pfTrNext);}
   async pfPayDecide(x,ok){const s=this.state,t=this.T();if(s.pfBusy)return;this.setState({pfBusy:true});
     const r=await this._sb.rpc('platform_payment_decide',{p_id:x.id,p_ok:ok,p_reply:((s.pfRep||{})[x.id]||'').trim()||null});this.setState({pfBusy:false});
     if(r.error){this.toast(t.syncErr+' '+r.error.message);return;}this.toast(ok?t.pfPrOkT:t.savedOk);await this.pfLoad();}
@@ -2875,7 +2894,7 @@ class Component extends DCLogic {
   async pfCreate(){const s=this.state,t=this.T(),n=s.pfN||{},code=(n.code||'').trim().toLowerCase();
     if(!/^[a-z0-9][a-z0-9-]{1,29}$/.test(code)||!(n.name||'').trim()){this.toast(t.pfNeed);return;}
     if(await this.pfRun('platform_save_company',{p_id:null,p_code:code,p_name:n.name.trim(),p_name_ar:(n.nameAr||'').trim()||null,p_status:'active'},t.pfCreated(code))){
-      this.setState({pfN:{code:'',name:'',nameAr:''},pfSel:null});const nc=(this.state.pfRows||[]).find(x=>x.code===code);this.pfPick(nc);
+      this.setState({pfN:{code:'',name:'',nameAr:''},pfSel:null});const nc=(this.state.pfRows||[]).find(x=>x.code===code);this.pfPick(nc);if(this._trPre&&nc){this.setState({pfE:Object.assign({},this.state.pfE||{},this._trPre)});this._trPre=null;}
       if(this.state.pfTrFor){await this._sb.rpc('platform_trial_decide',{p_id:this.state.pfTrFor,p_status:'done',p_company:nc?nc.id:null});this.setState({pfTrFor:null});this.pfReqLoad();}}}
   async pfSaveSub(){const c=this.pfCur(),e=this.state.pfE||{};if(!c)return;
     await this.pfRun('platform_set_subscription',{p_company:c.id,p_plan:e.plan,p_status:e.status,p_ends_at:e.ends||null,p_note:(e.note||'').trim()||null,p_grace:null},this.T().savedOk);}
@@ -2883,13 +2902,38 @@ class Component extends DCLogic {
   async pfPay(){const t=this.T(),c=this.pfCur(),e=this.state.pfE||{},a=parseFloat(String(e.amt||'').replace(/,/g,''));if(!c)return;
     if(!(a>0)||!e.to){this.toast(t.pfPayNeed);return;}
     await this.pfRun('platform_add_payment',{p_company:c.id,p_amount:a,p_period_to:e.to,p_method:e.method||'bank',p_reference:(e.ref||'').trim()||null,p_note:null,p_paid_at:TODAY},t.pfPayOk);}
-  async pfAdmin(){const s=this.state,t=this.T(),c=this.pfCur(),e=s.pfE||{},u=(e.aUser||'').trim();if(!c)return;
-    if(!u||(e.aPw||'').length<10){this.toast(t.signUpNeed);return;}if(s.pfBusy)return;const email=this.mkEmail(u,c.code);this.setState({pfBusy:true});
-    try{const al=await this._sb.rpc('platform_allow_admin',{p_company:c.id,p_email:email});if(al.error)throw al.error;
-      const cf=connCfg(),m=await sbLib(),tmp=m.createClient(cf.url,cf.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'dmc-erp-newuser'}});
-      const r=await tmp.auth.signUp({email,password:e.aPw,options:{data:{full_name:(e.aName||'').trim()||u}}});if(r.error)throw r.error;
-      this.pfSet('aPw','');this.toast(t.pfAdmOk(email.replace(LOCAL_RE,'')+(email.match(LOCAL_RE)&&c.code!=='dmc'?'@'+c.code:'')));}
+  genPw(){const A='ABCDEFGHJKMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789',v=new Uint32Array(12);crypto.getRandomValues(v);return Array.from(v,x=>A[x%A.length]).join('');}
+  async pfMkAdmin(c,o){const t=this.T(),email=this.mkEmail(o.u,c.code),mail=o.mail||'';
+    const login=email.replace(LOCAL_RE,'')+(email.match(LOCAL_RE)&&c.code!=='dmc'?'@'+c.code:'');
+    const al=await this._sb.rpc('platform_allow_admin',{p_company:c.id,p_email:email});if(al.error)throw al.error;
+    const cf=connCfg(),m=await sbLib(),tmp=m.createClient(cf.url,cf.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'dmc-erp-newuser'}});
+    const r=await tmp.auth.signUp({email,password:o.pw,options:{data:{full_name:(o.name||'').trim()||o.u,temp_pw:true}}});if(r.error)throw r.error;
+    let sent='',ok=false;if(mail){try{await this._sb.rpc('platform_set_contact',{p_company:c.id,p_email:mail});}catch(e){}
+      try{const x=await this._sb.functions.invoke('mailer',{body:{kind:'welcome',to:mail,company:c.name,login,password:o.pw,name:(o.name||'').trim(),lang:this.state.lang==='en'?'en':'ar'}});
+        const d=x.data||{};ok=!!d.ok;sent=d.ok?t.pfMailOk(mail):t.pfMailFail(d.error==='not_configured'?t.pfMailNoCfg:(d.error||(x.error&&x.error.message)||''));}catch(err){sent=t.pfMailFail(err.message||'');}}
+    return {login,ok,sent};}
+  async pfAdmin(){const s=this.state,t=this.T(),c=this.pfCur(),e=s.pfE||{},mail=(e.aMail||'').trim().toLowerCase();if(!c)return;
+    const u=(e.aUser||'').trim()||(mail?'admin':'');if(mail&&!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(mail)){this.toast(t.pfMailBad);return;}
+    const pw=e.aPw||'';if(!u||pw.length<10){this.toast(t.signUpNeed);return;}if(s.pfBusy)return;this.setState({pfBusy:true});
+    try{const r=await this.pfMkAdmin(c,{mail,u,name:e.aName,pw});
+      this.setState({pfE:Object.assign({},this.state.pfE||{},{aPw:'',aShow:r.ok?'':pw})});this.toast(t.pfAdmOk(r.login)+(r.sent?' · '+r.sent:''));}
     catch(err){this.toast(t.syncErr+' '+(err.message||err));}this.setState({pfBusy:false});await this.pfLoad();}
+  trCode(x){return String(x.company_name||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,20);}
+  waLink(ph,co){let n=String(ph||'').replace(/[^0-9+]/g,'');if(!n)return '';n=n.replace(/^\+/,'').replace(/^00/,'');if(/^01\d{9}$/.test(n))n='2'+n;if(n.length<10)return '';
+    return 'https://wa.me/'+n+'?text='+encodeURIComponent(this.T().pfWaMsg(co||''));}
+  async pfTrQuick(x){const s=this.state,t=this.T(),sb=this._sb;if(s.pfBusy||!sb)return;const code=String(((s.pfTrCode||{})[x.id]!=null?s.pfTrCode[x.id]:this.trCode(x))||'').trim().toLowerCase();
+    if(!x.email){this.pfTrMake(x);return;}
+    if(!/^[a-z0-9][a-z0-9-]{1,29}$/.test(code)){this.toast(t.pfNeed);return;}
+    if(typeof window!=='undefined'&&window.confirm&&!window.confirm(t.pfTrQConf(x.company_name,code,x.email)))return;
+    this.setState({pfBusy:true});
+    try{const r=await sb.rpc('platform_save_company',{p_id:null,p_code:code,p_name:String(x.company_name||'').trim(),p_name_ar:null,p_status:'active'});if(r.error)throw r.error;
+      const c={id:r.data,code,name:String(x.company_name||'').trim()},pw=this.genPw();
+      const a=await this.pfMkAdmin(c,{mail:String(x.email).toLowerCase(),u:'admin',name:x.contact_name,pw});
+      await sb.rpc('platform_trial_decide',{p_id:x.id,p_status:'done',p_company:c.id});
+      if(!a.ok)this.setState({pfTrShow:Object.assign({},this.state.pfTrShow||{},{[x.id]:a.login+'  ·  '+pw})});
+      this.toast(t.pfCreated(code)+' · '+t.pfAdmOk(a.login)+(a.sent?' · '+a.sent:''));}
+    catch(err){this.toast(t.syncErr+' '+this.errTx(err.message||String(err)));}
+    this.setState({pfBusy:false});await this.pfLoad();}
   async alLoad(){const sb=this._sb;if(!sb)return;this.setState({alBusy:true,alOpen:true});
     const r=await sb.rpc('admin_activity',{p_limit:400,p_demo:false});
     this.setState({alBusy:false,alRows:r.error?[]:(r.data||[]),alErr:r.error?r.error.message:''});}
@@ -4044,7 +4088,7 @@ class Component extends DCLogic {
       amt:pfE.amt||'',onAmt:e=>this.pfSet('amt',e.target.value),to:pfE.to||'',onTo:e=>this.pfSet('to',e.target.value),ref:pfE.ref||'',onRef:e=>this.pfSet('ref',e.target.value),
       meths:[['bank',t.pfMeth.bank],['cash',t.pfMeth.cash],['cheque',t.pfMeth.cheque]].map(([k,l])=>chip(l,(pfE.method||'bank')===k,()=>this.pfSet('method',k))),pay:()=>this.pfPay(),
       aUser:pfE.aUser||'',onAUser:e=>this.pfSet('aUser',e.target.value),aName:pfE.aName||'',onAName:e=>this.pfSet('aName',e.target.value),
-      aPw:pfE.aPw||'',onAPw:e=>this.pfSet('aPw',e.target.value),mkAdmin:()=>this.pfAdmin()};
+      aPw:pfE.aPw||'',onAPw:e=>this.pfSet('aPw',e.target.value),mkAdmin:()=>this.pfAdmin(),aMail:pfE.aMail||'',onAMail:e=>this.pfSet('aMail',e.target.value),genPw:()=>this.pfSet('aPw',this.genPw()),hasShow:!!pfE.aShow,aShow:pfE.aShow||''};
     // subscription (db/40): my plan, usage, locked features, plans, pay by transfer; platform: trial + payment requests
     const isArS=s.lang==='ar',fmtN=n=>Number(n||0).toLocaleString(isArS?'ar-EG':'en-US'),money=n=>n==null?'—':fmtN(n)+(isArS?' ج':' EGP');
     const sbS=s.sub||{},sbE=s.sbE||{},sbPer=sbE.period||'month',coS=s.co||{},sbPlans=sbS.plans||[];
@@ -4069,7 +4113,11 @@ class Component extends DCLogic {
       send:()=>this.subPay(),sendLbl:s.sbBusy?t.wait:t.subSend,cancel:()=>{this._sbFile=null;this.setState({sbE:{period:sbPer}});},
       hasReqs:(sbS.reqs||[]).length>0,reqs:(sbS.reqs||[]).map(r=>{const c=reqC(r.status);return{txt:this.planNm(r.plan)+' · '+(t.subPerName[r.period]||r.period)+' · '+money(r.amount)+' · '+String(r.created_at||'').slice(0,10),st:t.subReqSt[r.status]||r.status,bg:c[0],fg:c[1],hasReply:!!r.reply,reply:r.reply||''};}),
       hasPays:(sbS.pays||[]).length>0,pays:(sbS.pays||[]).map(p=>({txt:money(p.amount)+' · '+p.paid_at+(p.period_to?' → '+p.period_to:'')+(p.reference?' · '+p.reference:'')}))};
-    const pfr={hasTr:(s.pfTr||[]).length>0,tr:(s.pfTr||[]).map(x=>({co:x.company_name,who:x.contact_name+' · '+String(x.created_at||'').slice(0,16).replace('T',' '),contact:x.contact,st:t.pfTrSt[x.status]||x.status,isNew:x.status==='new',
+    const pfr={hasTr:(s.pfTr||[]).length>0,tr:(s.pfTr||[]).map(x=>({co:x.company_name,who:x.contact_name+' · '+String(x.created_at||'').slice(0,16).replace('T',' '),contact:[x.email,x.contact].filter(Boolean).join(' · '),st:t.pfTrSt[x.status]||x.status,isNew:x.status==='new',
+        wa:this.waLink(x.contact,x.company_name),hasWa:!!this.waLink(x.contact,x.company_name),canQ:!!x.email,
+        code:(s.pfTrCode||{})[x.id]!=null?s.pfTrCode[x.id]:this.trCode(x),onCode:e=>this.setState({pfTrCode:Object.assign({},s.pfTrCode||{},{[x.id]:e.target.value})}),quick:()=>this.pfTrQuick(x),
+        hasDup:!!(x.dup_user||x.dup_req>0||x.dup_company),dup:[x.dup_user?t.pfDupUser:'',x.dup_req>0?t.pfDupReq(x.dup_req):'',x.dup_company?t.pfDupCo:''].filter(Boolean).join(' · '),
+        hasShow:!!(s.pfTrShow||{})[x.id],show:(s.pfTrShow||{})[x.id]||'',
         bg:x.status==='new'?'#ffe1d6':'#f4f1ea',fg:x.status==='new'?'#b23c1d':'#5f5a52',make:()=>this.pfTrMake(x),done:()=>this.pfTrial(x,'done'),no:()=>this.pfTrial(x,'rejected')})),
       hasPr:(s.pfPr||[]).length>0,pr:(s.pfPr||[]).map(x=>{const c=reqC(x.status);return{co:x.company_name+' ('+x.company_code+')',what:this.planNm(x.plan)+' · '+(t.subPerName[x.period]||x.period)+' · '+money(x.amount),
         ref:[x.reference,x.note,String(x.created_at||'').slice(0,10)].filter(Boolean).join(' · '),st:t.subReqSt[x.status]||x.status,bg:c[0],fg:c[1],isNew:x.status==='pending',hasRc:!!x.receipt_path,rc:()=>this.pfReceipt(x),
@@ -4083,7 +4131,8 @@ class Component extends DCLogic {
     const cp=s.cpw||{},cpSet=o=>this.setState({cpw:Object.assign({},this.state.cpw||{},o,{err:''})});
     const cpwV={open:!!cp.open,caret:cp.open?'▴':'▾',toggle:()=>this.setState({cpw:{open:!cp.open}}),cur:cp.cur||'',nw:cp.nw||'',nw2:cp.nw2||'',
       onCur:e=>cpSet({cur:e.target.value}),onNw:e=>cpSet({nw:e.target.value}),onNw2:e=>cpSet({nw2:e.target.value}),hasErr:!!cp.err,err:cp.err||'',btn:cp.busy?t.wait:t.cpwSave,save:()=>this.chgPw()};
-    const liveVals={coBar,sbV,pfr,lockV,p6On:this.feat('p6'),p6Lock:!this.feat('p6'),p6LockTx:t.p6Lock(this.planNm('pro')),pfm:pfV,mfa:mfaV,cpw:cpwV,isDemo:!live,isLive:live,wide:s.wide,notWide:!s.wide,showRoleBar:this.canSwitch()&&!s.wide,showSideRoles:this.canSwitch(),
+    const mp=s.mustPw||{},mpw={on:live&&!!mp.on,nw:mp.nw||'',nw2:mp.nw2||'',onNw:e=>this.setState({mustPw:Object.assign({},this.state.mustPw||{},{nw:e.target.value})}),onNw2:e=>this.setState({mustPw:Object.assign({},this.state.mustPw||{},{nw2:e.target.value})}),hasErr:!!mp.err,err:mp.err||'',save:()=>this.mustPwSave(),btn:mp.busy?t.wait:t.mpwSave};
+    const liveVals={mpw,coBar,sbV,pfr,lockV,p6On:this.feat('p6'),p6Lock:!this.feat('p6'),p6LockTx:t.p6Lock(this.planNm('pro')),pfm:pfV,mfa:mfaV,cpw:cpwV,isDemo:!live,isLive:live,wide:s.wide,notWide:!s.wide,showRoleBar:this.canSwitch()&&!s.wide,showSideRoles:this.canSwitch(),
       showLogin:live&&s.auth!=='ready',authChecking:live&&s.auth==='checking',authForm:live&&s.auth==='signedOut',
       loginEmail:s.loginEmail,loginPw:s.loginPw,onLoginEmail:e=>this.setState({loginEmail:e.target.value}),onLoginPw:e=>this.setState({loginPw:e.target.value}),
       signIn:()=>this.signIn(),signUp:()=>this.signUp(),openDemo:()=>this.openDemo(),hasLoginErr:!!s.loginErr,loginErr:s.loginErr,signInLbl:s.loginBusy?t.wait:t.signIn,
