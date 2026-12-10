@@ -244,6 +244,12 @@ Deno.serve(async (req) => {
   if (body.tts) {
     const text = String(body.text || "").replace(/[\u2066-\u2069\u2060]/g, "").trim().slice(0, 700);
     if (!text) return json({ error: "empty_q" }, 400);
+    // daily voice limit per user (db/36 assistant_take_tts), so one account can't use up the voice quota
+    const tlim = Number(Deno.env.get("ASSISTANT_TTS_DAILY_LIMIT") || 150);
+    const { data: tleft, error: te } = await sb.rpc("assistant_take_tts", { p_limit: tlim });
+    if (te) { console.error("tts quota", te.message); return json({ error: "quota_check" }, 500); }
+    if (tleft === -2) return json({ error: "no_access" }, 403);
+    if (tleft === -1) return json({ error: "limit" }, 429);
     const akey = Deno.env.get("AZURE_SPEECH_KEY") || "", areg = (Deno.env.get("AZURE_SPEECH_REGION") || "").trim().toLowerCase();
     if (akey && areg) {
       try {
@@ -303,7 +309,7 @@ Deno.serve(async (req) => {
 
   const limit = Number(Deno.env.get("ASSISTANT_DAILY_LIMIT") || 60);
   const { data: left, error: qe } = await sb.rpc("assistant_take", { p_limit: limit });
-  if (qe) return json({ error: "quota_check", detail: qe.message }, 500);
+  if (qe) { console.error("quota", qe.message); return json({ error: "quota_check" }, 500); }
   if (left === -2) return json({ error: "no_access" }, 403);
   if (left === -1) return json({ error: "limit" }, 429);
 

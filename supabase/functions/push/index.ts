@@ -39,7 +39,8 @@ const nameOf = (p?: Prof | null) => (p?.full_name || "").replace("@dmc.local", "
 
 async function profiles(filter: (q: any) => any = (q) => q): Promise<Prof[]> {
   const { data } = await filter(sb.from("profiles").select("id,full_name,role,discipline,active,lang"));
-  return ((data || []) as Prof[]).filter((p) => p.active !== false);
+  // only people who have access (a bare sign-up = site role with no discipline gets nothing)
+  return ((data || []) as Prof[]).filter((p) => p.active !== false && (p.role !== "site" || !!p.discipline));
 }
 async function membersOf(projectIds: string[]): Promise<Set<string>> {
   if (!projectIds.length) return new Set();
@@ -242,7 +243,7 @@ Deno.serve(async (req) => {
     if (!r) return json({ skipped: true });
     return json(await send(r[0], r[1]));
   } catch (e: any) {
-    console.error(e);
-    return json({ error: String(e?.message || e) }, 500);
+    console.error("push error", String(e?.message || e).slice(0, 500));
+    return json({ error: "failed" }, 500);
   }
 });
