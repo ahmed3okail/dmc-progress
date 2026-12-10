@@ -1,0 +1,24 @@
+create role anon; create role authenticated; create role service_role;
+create schema auth; create schema extensions; create schema storage; create schema cron; create schema net;
+create extension pgcrypto with schema extensions;
+create table auth.users(id uuid primary key, instance_id uuid, aud text, role text, email text, encrypted_password text,
+  email_confirmed_at timestamptz, raw_user_meta_data jsonb, raw_app_meta_data jsonb, created_at timestamptz, updated_at timestamptz);
+create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claims', true)::jsonb->>'sub','')::uuid $$;
+create function auth.role() returns text language sql stable as $$ select current_setting('request.jwt.claims', true)::jsonb->>'role' $$;
+create function auth.jwt() returns jsonb language sql stable as $$ select coalesce(nullif(current_setting('request.jwt.claims', true),''),'{}')::jsonb $$;
+create table storage.buckets(id text primary key, name text, public boolean, file_size_limit bigint, allowed_mime_types text[]);
+create table storage.objects(id uuid default gen_random_uuid(), bucket_id text, name text, owner uuid, owner_id text);
+alter table storage.objects enable row level security;
+create table cron.job(jobid serial, jobname text, schedule text, command text);
+create function cron.schedule(a text,b text,c text) returns bigint language sql as $$ insert into cron.job(jobname,schedule,command) values(a,b,c) returning jobid $$;
+create function cron.unschedule(a text) returns boolean language sql as $$ delete from cron.job where jobname=a returning true $$;
+create function net.http_post(url text default null, headers jsonb default null, body jsonb default null, timeout_milliseconds int default null, params jsonb default null) returns bigint language sql as $$ select 1::bigint $$;
+create publication supabase_realtime;
+grant usage on schema public, auth, extensions, storage to authenticated, anon;
+grant execute on function auth.uid() to authenticated, anon;
+grant execute on function auth.jwt() to authenticated, anon;
+create schema private;
+create table private.push_config(id int primary key default 1, fn_url text, hook_secret text, vapid_public text, vapid_private text, vapid_subject text);
+alter default privileges in schema public grant all on tables to authenticated, anon, service_role;
+alter default privileges in schema public grant all on sequences to authenticated, anon, service_role;
+alter default privileges in schema public grant execute on functions to authenticated, anon, service_role;

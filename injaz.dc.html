@@ -44,7 +44,7 @@ button{transition:transform .08s ease,background-color .15s ease}button:active{t
     <div style="display:flex;flex-direction:column;gap:4px">
       <div style="font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#8f887c;font-weight:700;padding:0 8px 4px">{{ t.modules }}</div>
       <sc-for list="{{ sideTabs }}" as="b" hint-placeholder-count="3"><button onClick="{{ b.onClick }}" style="min-height:44px;display:flex;align-items:center;gap:8px;padding:0 12px;border:none;border-radius:9px;background:{{ b.sbg }};color:{{ b.sfg }};font-size:14.5px;font-weight:{{ b.fw }};text-align:start"><img data-ico="1" src="{{ b.sic }}" alt="" style="width:20px;height:20px;display:block;flex:0 0 auto"><span style="flex:1">{{ b.label }}</span><sc-if value="{{ b.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="min-width:22px;padding:1px 6px;border-radius:999px;background:oklch(0.55 0.17 28);color:#fff;font-size:12px;font-weight:700;text-align:center">{{ b.badge }}</span></sc-if></button></sc-for>
-      <button onClick="{{ openChat }}" style="min-height:44px;margin-top:6px;display:flex;align-items:center;gap:8px;padding:0 12px;border:1px solid #3f7468;border-radius:9px;background:transparent;color:#e9e4da;font-size:14.5px;font-weight:600;text-align:start"><span style="flex:1">{{ t.chatBtn }}</span><sc-if value="{{ chatHasUnread }}" hint-placeholder-val="{{ false }}"><span style="min-width:22px;padding:1px 6px;border-radius:999px;background:oklch(0.55 0.15 150);color:#fff;font-size:12px;font-weight:700;text-align:center">{{ chatUnread }}</span></sc-if></button>
+      <sc-if value="{{ chatBtnOn }}" hint-placeholder-val="{{ true }}"><button onClick="{{ openChat }}" style="min-height:44px;margin-top:6px;display:flex;align-items:center;gap:8px;padding:0 12px;border:1px solid #3f7468;border-radius:9px;background:transparent;color:#e9e4da;font-size:14.5px;font-weight:600;text-align:start"><span style="flex:1">{{ t.chatBtn }}</span><sc-if value="{{ chatHasUnread }}" hint-placeholder-val="{{ false }}"><span style="min-width:22px;padding:1px 6px;border-radius:999px;background:oklch(0.55 0.15 150);color:#fff;font-size:12px;font-weight:700;text-align:center">{{ chatUnread }}</span></sc-if></button></sc-if>
     </div>
     <sc-if value="{{ showSideRoles }}" hint-placeholder-val="{{ true }}">
       <div style="display:flex;flex-direction:column;gap:4px">
@@ -71,7 +71,7 @@ button{transition:transform .08s ease,background-color .15s ease}button:active{t
       <div style="font-size:12px;color:#c9c3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.dataDate }} <span style="font-family:'IBM Plex Mono',monospace">{{ today }}</span></div>
     </sc-if></div>
     <sc-if value="{{ hasBell }}" hint-placeholder-val="{{ true }}"><button onClick="{{ toggleNotif }}" title="{{ t.notifTitle }}" aria-label="{{ t.notifTitle }}" style="position:relative;min-height:40px;min-width:40px;padding:0;border:1px solid {{ bellBd }};background:{{ bellBg }};border-radius:10px;display:grid;place-items:center"><img src="{{ hic.bell }}" alt="" style="width:20px;height:20px;display:block"><sc-if value="{{ hasRem }}" hint-placeholder-val="{{ true }}"><span style="position:absolute;top:-7px;inset-inline-end:-7px;min-width:21px;height:21px;padding:0 6px;border-radius:999px;background:oklch(0.55 0.19 28);color:#fff;font-size:11.5px;font-weight:700;display:grid;place-items:center;border:2px solid #145457">{{ remN }}</span></sc-if></button></sc-if>
-    <button onClick="{{ openChat }}" title="{{ t.chatBtn }}" aria-label="{{ t.chatBtn }}" style="position:relative;min-height:40px;min-width:40px;padding:0 9px;border:1px solid #ff7a59;background:rgba(255,122,89,.12);color:#f7f5f1;border-radius:10px;font-weight:600;font-size:14px;display:flex;align-items:center;gap:6px"><img src="{{ hic.chat }}" alt="" style="width:20px;height:20px;display:block"><sc-if value="{{ wide }}" hint-placeholder-val="{{ false }}"><span>{{ t.chatBtn }}</span></sc-if><sc-if value="{{ chatHasUnread }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:-7px;inset-inline-end:-7px;min-width:21px;height:21px;padding:0 6px;border-radius:999px;background:oklch(0.55 0.15 150);color:#fff;font-size:11.5px;font-weight:700;display:grid;place-items:center;border:2px solid #145457">{{ chatUnread }}</span></sc-if></button>
+    <sc-if value="{{ chatBtnOn }}" hint-placeholder-val="{{ true }}"><button onClick="{{ openChat }}" title="{{ t.chatBtn }}" aria-label="{{ t.chatBtn }}" style="position:relative;min-height:40px;min-width:40px;padding:0 9px;border:1px solid #ff7a59;background:rgba(255,122,89,.12);color:#f7f5f1;border-radius:10px;font-weight:600;font-size:14px;display:flex;align-items:center;gap:6px"><img src="{{ hic.chat }}" alt="" style="width:20px;height:20px;display:block"><sc-if value="{{ wide }}" hint-placeholder-val="{{ false }}"><span>{{ t.chatBtn }}</span></sc-if><sc-if value="{{ chatHasUnread }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:-7px;inset-inline-end:-7px;min-width:21px;height:21px;padding:0 6px;border-radius:999px;background:oklch(0.55 0.15 150);color:#fff;font-size:11.5px;font-weight:700;display:grid;place-items:center;border:2px solid #145457">{{ chatUnread }}</span></sc-if></button></sc-if>
     <button onClick="{{ refresh }}" title="{{ t.refreshBtn }}" aria-label="{{ t.refreshBtn }}" style="min-height:40px;min-width:40px;padding:0;border:1px solid #4f8a8b;background:transparent;border-radius:10px;display:grid;place-items:center"><img src="{{ hic.refresh }}" alt="" style="width:19px;height:19px;display:block"></button>
     <button onClick="{{ toggleDark }}" title="{{ darkLbl }}" aria-label="{{ darkLbl }}" style="min-height:40px;min-width:40px;padding:0;border:1px solid #4f8a8b;background:transparent;border-radius:10px;display:grid;place-items:center"><img src="{{ hic.dark }}" alt="" style="width:19px;height:19px;display:block"></button>
     <button onClick="{{ toggleLang }}" style="min-height:40px;min-width:40px;padding:0 8px;border:1px solid #4f8a8b;background:transparent;color:#f7f5f1;border-radius:10px;font-weight:700;font-size:13.5px">{{ t.otherLang }}</button>
@@ -86,6 +86,17 @@ button{transition:transform .08s ease,background-color .15s ease}button:active{t
   <sc-if value="{{ isLive }}" hint-placeholder-val="{{ false }}"><button onClick="{{ openSettings }}" style="display:flex;gap:8px;align-items:center;width:100%;border:none;text-align:start;background:oklch(0.9 0.07 150);color:oklch(0.3 0.09 150);font-size:12.5px;font-weight:600;padding:7px 16px;line-height:1.35"><span style="width:8px;height:8px;border-radius:50%;background:oklch(0.55 0.15 150);flex:0 0 auto"></span><span>{{ liveBar }}</span></button></sc-if>
   <sc-if value="{{ showPushAsk }}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:8px;align-items:center;background:#ffe1d6;color:#1d1b18;font-size:13px;font-weight:600;padding:8px 10px 8px 14px;line-height:1.35"><span style="font-size:18px">🔔</span><span style="flex:1">{{ t.pushAsk }}</span><button onClick="{{ pushEnable }}" style="min-height:36px;padding:0 12px;border-radius:8px;font-weight:700;font-size:13px;border:none;background:#145457;color:#fff">{{ t.pushOn }}</button><button onClick="{{ pushDismiss }}" aria-label="close" style="min-height:36px;min-width:36px;border:none;background:transparent;color:#5f5a52;font-size:18px">×</button></div></sc-if>
   <sc-if value="{{ offBar.show }}" hint-placeholder-val="{{ false }}"><div style="background:{{ offBar.bg }};color:{{ offBar.fg }};font-size:12.5px;font-weight:700;padding:7px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span style="flex:1;min-width:0">{{ offBar.txt }}</span><sc-if value="{{ offBar.canSend }}" hint-placeholder-val="{{ false }}"><button onClick="{{ offBar.send }}" style="min-height:32px;padding:0 12px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;font-weight:700;font-size:12.5px">{{ t.offSendNow }}</button></sc-if></div></sc-if>
+<sc-if value="{{ mpw.on }}" hint-placeholder-val="{{ false }}"><div style="position:fixed;inset:0;z-index:200;background:rgba(15,61,62,.92);display:grid;place-items:center;padding:16px">
+  <div style="background:#fff;border-radius:16px;padding:22px;max-width:420px;width:100%;display:flex;flex-direction:column;gap:12px">
+    <div style="font-size:20px;font-weight:800">🔑 {{ t.mpwTitle }}</div>
+    <div style="font-size:14px;color:#5f5a52;line-height:1.6">{{ t.mpwHelp }}</div>
+    <input type="password" autocomplete="new-password" value="{{ mpw.nw }}" onChange="{{ mpw.onNw }}" placeholder="{{ t.cpwNew }}" style="min-height:46px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:15px;min-width:0">
+    <input type="password" autocomplete="new-password" value="{{ mpw.nw2 }}" onChange="{{ mpw.onNw2 }}" placeholder="{{ t.cpwNew2 }}" style="min-height:46px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:15px;min-width:0">
+    <sc-if value="{{ mpw.hasErr }}" hint-placeholder-val="{{ false }}"><div style="font-size:13.5px;color:#a32020">{{ mpw.err }}</div></sc-if>
+    <button onClick="{{ mpw.save }}" style="min-height:46px;border-radius:10px;border:none;background:#145457;color:#fff;font-weight:800;font-size:14.5px">{{ mpw.btn }}</button>
+    <button onClick="{{ signOut }}" style="min-height:40px;border:none;background:transparent;color:#5f5a52;font-size:13.5px;text-decoration:underline">{{ t.signOut }}</button>
+  </div></div></sc-if>
+  <sc-if value="{{ coBar.show }}" hint-placeholder-val="{{ false }}"><div style="background:{{ coBar.bg }};color:{{ coBar.fg }};font-size:12.5px;font-weight:700;padding:7px 16px;line-height:1.4">{{ coBar.txt }}</div></sc-if>
   <sc-if value="{{ hasLoadErr }}" hint-placeholder-val="{{ false }}"><div style="background:oklch(0.93 0.05 28);color:oklch(0.38 0.15 28);font-size:12.5px;font-weight:600;padding:7px 16px">⚠ {{ t.loadErrTxt }}: {{ loadErr }}</div></sc-if>
 </header>
 <sc-if value="{{ notifOpen }}" hint-placeholder-val="{{ false }}">
@@ -631,6 +642,7 @@ button{transition:transform .08s ease,background-color .15s ease}button:active{t
         </div></sc-for>
       </div></sc-if>
     </div>
+<sc-if value="{{ p6On }}" hint-placeholder-val="{{ true }}">
     <div style="background:#fff;border:1.5px solid #145457;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px">
       <div style="display:flex;align-items:center;gap:10px"><span data-keepcolor="1" style="width:36px;height:36px;border-radius:10px;background:#145457;color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px">P6</span><div style="flex:1;min-width:0"><div style="font-weight:700;font-size:16px">{{ t.p6Title }}</div><div style="font-size:12.5px;color:#605a51;line-height:1.45">{{ t.p6Help }}</div></div></div>
       <label style="min-height:50px;border:none;background:#145457;color:#fff;border-radius:10px;font-weight:700;font-size:14px;display:grid;place-items:center;cursor:pointer;text-align:center;padding:0 8px">📂 {{ t.xerPick }}<input type="file" accept=".xer,.XER,text/plain" onChange="{{ onXerFile }}" style="display:none"></label>
@@ -686,6 +698,7 @@ button{transition:transform .08s ease,background-color .15s ease}button:active{t
         <button onClick="{{ p6Export }}" style="min-height:48px;border:1px solid #145457;background:#fff;color:#145457;border-radius:10px;font-weight:700;font-size:14px">↓ {{ t.p6ExpBtn }}</button></sc-if>
       </div>
     </div>
+</sc-if><sc-if value="{{ p6Lock }}" hint-placeholder-val="{{ false }}"><div style="background:#faf8f4;border:1.5px dashed #cfc9bf;border-radius:14px;padding:14px;font-size:14px;color:#4a463f;line-height:1.6">{{ p6LockTx }}</div></sc-if>
     <div style="background:#fff;border:1px solid #e2ded6;border-radius:10px;overflow:hidden">
       <button onClick="{{ toggleGuide }}" style="width:100%;text-align:start;border:none;background:transparent;padding:12px;display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px;color:inherit">{{ guideBtn }} {{ t.columns }}<span style="margin-inline-start:auto;font-size:12px;font-weight:600;color:#605a51">{{ t.colGuideHint }}</span></button>
       <sc-if value="{{ guideOpen }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;border-top:1px solid #f0ede7">
@@ -1309,6 +1322,185 @@ button{transition:transform .08s ease,background-color .15s ease}button:active{t
   </div>
 </sc-if>
 
+<sc-if value="{{ lockV.show }}" hint-placeholder-val="{{ false }}">
+  <div style="padding:16px;max-width:560px;margin:24px auto;width:100%">
+    <div style="background:#fff;border:1px solid #e2ded6;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+      <div style="font-size:34px" aria-hidden="true">🔒</div>
+      <div style="font-size:20px;font-weight:800">{{ lockV.title }}</div>
+      <div style="font-size:14.5px;color:#5f5a52;line-height:1.6">{{ lockV.help }}</div>
+      <sc-if value="{{ lockV.canUp }}" hint-placeholder-val="{{ false }}"><button onClick="{{ lockV.go }}" style="min-height:46px;padding:0 18px;border-radius:12px;border:none;background:#145457;color:#fff;font-weight:800;font-size:14px">{{ t.subSeePlans }}</button></sc-if>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ show.sub }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;flex-direction:column;gap:14px;padding:16px;max-width:1100px;margin:0 auto;width:100%">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div style="font-size:22px;font-weight:700;flex:1">💳 {{ t.subTitle }}</div><button onClick="{{ sbV.load }}" style="min-height:44px;padding:0 14px;border-radius:10px;font-weight:700;font-size:13.5px;border:1px solid #0f3d3e;color:#0f3d3e;background:#fff">{{ t.al_refresh }}</button></div>
+    <div style="display:flex;flex-wrap:wrap;gap:14px">
+      <div data-keepcolor="1" style="flex:1 1 380px;background:#0f3d3e;color:#fff;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="font-size:13.5px;color:#cde3e3;flex:1">{{ t.subCur }}</span><span style="background:{{ sbV.stBg }};color:{{ sbV.stFg }};font-weight:700;font-size:12.5px;border-radius:999px;padding:3px 12px">{{ sbV.st }}</span></div>
+        <div style="font-size:28px;font-weight:800">{{ sbV.plan }}</div>
+        <div style="font-size:15px;line-height:1.5">{{ sbV.left }}</div>
+        <sc-if value="{{ sbV.hasPend }}" hint-placeholder-val="{{ false }}"><div style="font-size:13.5px;background:rgba(255,255,255,.12);border-radius:10px;padding:8px 10px">⏳ {{ sbV.pendTxt }}</div></sc-if>
+      </div>
+      <div style="flex:1 1 380px;background:#fff;border:1px solid #e2ded6;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px">
+        <div style="font-size:17px;font-weight:800">{{ t.subUse }}</div>
+        <sc-for list="{{ sbV.use }}" as="u" hint-placeholder-count="3"><div style="display:flex;flex-direction:column;gap:5px"><div style="display:flex;gap:8px;font-size:14px"><span style="font-weight:700;flex:1">{{ u.label }}</span><span style="color:#5f5a52">{{ u.txt }}</span></div><div style="height:9px;background:#ece7dc;border-radius:999px;overflow:hidden"><div style="width:{{ u.w }};height:100%;background:{{ u.c }};border-radius:999px"></div></div></div></sc-for>
+        <sc-if value="{{ sbV.hasWarn }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:#b23c1d;background:#ffe1d6;border-radius:10px;padding:8px 10px">{{ sbV.warn }}</div></sc-if>
+      </div>
+    </div>
+    <sc-if value="{{ sbV.hasLocked }}" hint-placeholder-val="{{ false }}">
+      <div style="background:#fff;border:1px solid #e2ded6;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px">
+        <div style="font-size:17px;font-weight:800">{{ t.subLocked }}</div>
+        <div style="font-size:13.5px;color:#5f5a52">{{ t.subLockedHelp }}</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">
+          <sc-for list="{{ sbV.locked }}" as="x" hint-placeholder-count="3"><div style="border:1px solid #e2ded6;border-radius:12px;padding:12px;background:#faf8f4;display:flex;flex-direction:column;gap:6px"><b>🔒 {{ x.name }}</b><span style="font-size:13px;color:#5f5a52">{{ x.from }}</span><button onClick="{{ x.pick }}" style="min-height:42px;border-radius:10px;border:1.5px solid #145457;background:#fff;color:#145457;font-weight:700;font-size:13.5px">{{ x.btn }}</button></div></sc-for>
+        </div>
+      </div>
+    </sc-if>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div style="font-size:17px;font-weight:800;flex:1">{{ t.subPlans }}</div>
+      <div role="group" style="display:flex;gap:4px;background:#fff;border:1px solid #e2ded6;border-radius:999px;padding:4px"><sc-for list="{{ sbV.pers }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="min-height:40px;padding:0 16px;border-radius:999px;border:none;background:{{ c.bg }};color:{{ c.fg }};font-weight:700;font-size:13.5px">{{ c.label }}</button></sc-for></div></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;align-items:stretch">
+      <sc-for list="{{ sbV.cards }}" as="p" hint-placeholder-count="4"><div style="background:{{ p.bg }};border:1.5px solid {{ p.bd }};border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;align-items:center;gap:6px"><span style="font-size:18px;font-weight:800;flex:1">{{ p.name }}</span><sc-if value="{{ p.isCur }}" hint-placeholder-val="{{ false }}"><span style="font-size:11.5px;font-weight:700;background:#e5f4e4;color:#1e6b34;border-radius:999px;padding:2px 8px">{{ t.subCurTag }}</span></sc-if></div>
+        <div><span style="font-size:12.5px;color:#5f5a52">{{ p.from }}</span> <span style="font-size:26px;font-weight:800;color:#0f3d3e">{{ p.price }}</span> <span style="font-size:13px;color:#5f5a52">{{ p.per }}</span></div>
+        <div style="display:flex;flex-direction:column;gap:5px;font-size:13.5px"><sc-for list="{{ p.feats }}" as="f" hint-placeholder-count="5"><span>✓ {{ f.txt }}</span></sc-for></div>
+        <div style="flex:1"></div>
+        <button onClick="{{ p.pick }}" style="min-height:44px;border-radius:10px;border:{{ p.btnBd }};background:{{ p.btnBg }};color:{{ p.btnFg }};font-weight:700;font-size:13.5px">{{ p.btn }}</button>
+      </div></sc-for>
+    </div>
+    <sc-if value="{{ sbV.payOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="background:#fff;border:1.5px solid #145457;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px">
+        <div style="font-size:17px;font-weight:800">{{ t.subPayT }}</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;font-size:14px">
+          <div style="background:#f4f1ea;border-radius:10px;padding:10px"><div style="font-size:12.5px;color:#5f5a52">{{ t.subPayPlan }}</div><b>{{ sbV.payPlan }}</b></div>
+          <div style="background:#f4f1ea;border-radius:10px;padding:10px"><div style="font-size:12.5px;color:#5f5a52">{{ t.subPayAmt }}</div><b>{{ sbV.payAmt }}</b></div>
+          <sc-for list="{{ sbV.bank }}" as="b" hint-placeholder-count="2"><div style="background:#f4f1ea;border-radius:10px;padding:10px"><div style="font-size:12.5px;color:#5f5a52">{{ b.k }}</div><b data-nobidi="1" style="user-select:all">{{ b.v }}</b></div></sc-for>
+        </div>
+        <sc-if value="{{ sbV.noBank }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:#5f5a52">{{ t.subBankAsk }}</div></sc-if>
+        <input type="text" value="{{ sbV.ref }}" onChange="{{ sbV.onRef }}" placeholder="{{ t.subRef }}" style="min-height:46px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:15px;min-width:0">
+        <input type="text" value="{{ sbV.note }}" onChange="{{ sbV.onNote }}" placeholder="{{ t.subNote }}" style="min-height:46px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:15px;min-width:0">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <label style="min-height:46px;padding:0 16px;border-radius:12px;border:1.5px dashed #145457;background:#eef6f6;color:#145457;font-weight:700;font-size:14px;display:grid;place-items:center;cursor:pointer">📎 {{ sbV.fileLbl }}<input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" onChange="{{ sbV.onFile }}" style="position:absolute;width:1px;height:1px;opacity:0"></label>
+          <button onClick="{{ sbV.send }}" style="min-height:46px;padding:0 20px;border-radius:12px;border:none;background:#145457;color:#fff;font-weight:800;font-size:14px">{{ sbV.sendLbl }}</button>
+          <button onClick="{{ sbV.cancel }}" style="min-height:46px;padding:0 14px;border-radius:12px;border:none;background:transparent;color:#5f5a52;font-size:13.5px;text-decoration:underline">{{ t.subCancel }}</button>
+        </div>
+        <div style="font-size:13px;color:#5f5a52">{{ t.subPayHelp }}</div>
+      </div>
+    </sc-if>
+    <sc-if value="{{ sbV.hasReqs }}" hint-placeholder-val="{{ false }}">
+      <div style="background:#fff;border:1px solid #e2ded6;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px">
+        <div style="font-size:17px;font-weight:800">{{ t.subReqs }}</div>
+        <sc-for list="{{ sbV.reqs }}" as="r" hint-placeholder-count="2"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px solid #ece7dc;padding-top:8px;font-size:14px"><span style="flex:1 1 220px">{{ r.txt }}</span><span style="font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 10px;background:{{ r.bg }};color:{{ r.fg }}">{{ r.st }}</span><sc-if value="{{ r.hasReply }}" hint-placeholder-val="{{ false }}"><span style="flex-basis:100%;font-size:13px;color:#5f5a52">{{ r.reply }}</span></sc-if></div></sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{ sbV.hasPays }}" hint-placeholder-val="{{ false }}">
+      <div style="background:#fff;border:1px solid #e2ded6;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px">
+        <div style="font-size:17px;font-weight:800">{{ t.subPays }}</div>
+        <sc-for list="{{ sbV.pays }}" as="r" hint-placeholder-count="2"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px solid #ece7dc;padding-top:8px;font-size:14px"><span style="flex:1 1 220px">{{ r.txt }}</span><span style="font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 10px;background:#e5f4e4;color:#1e6b34">{{ t.subPaid }}</span></div></sc-for>
+      </div>
+    </sc-if>
+  </div>
+</sc-if>
+
+<sc-if value="{{ show.pf }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;flex-direction:column;gap:12px;padding:16px;max-width:980px;margin:0 auto;width:100%">
+    <sc-if value="{{ mfa.gate }}" hint-placeholder-val="{{ false }}">
+    <div style="background:#fff;border:1px solid #e2ded6;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px;max-width:460px;margin:20px auto;width:100%">
+      <div style="font-size:20px;font-weight:700">🔐 {{ mfa.title }}</div>
+      <div style="font-size:14px;color:#5f5a52;line-height:1.6">{{ mfa.help }}</div>
+      <sc-if value="{{ mfa.hasQr }}" hint-placeholder-val="{{ false }}">
+        <img src="{{ mfa.qr }}" alt="QR" style="width:200px;height:200px;align-self:center;background:#fff;border:1px solid #e2ded6;border-radius:10px;padding:6px">
+        <div style="font-size:12.5px;color:#5f5a52">{{ t.mfaKey }}</div>
+        <div data-nobidi="1" style="font-family:monospace;font-size:14px;background:#f4f1ea;border-radius:8px;padding:8px 10px;direction:ltr;overflow-wrap:anywhere;user-select:all">{{ mfa.secret }}</div>
+      </sc-if>
+      <input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" value="{{ mfa.code }}" onChange="{{ mfa.onCode }}" placeholder="{{ t.mfaCodePh }}" style="min-height:46px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:22px;letter-spacing:.3em;text-align:center;direction:ltr;min-width:0">
+      <sc-if value="{{ mfa.hasErr }}" hint-placeholder-val="{{ false }}"><div style="font-size:13.5px;color:#a32020">{{ mfa.err }}</div></sc-if>
+      <button onClick="{{ mfa.verify }}" style="min-height:46px;padding:0 16px;border-radius:10px;font-weight:700;font-size:14px;border:none;background:#145457;color:#fff;align-self:stretch">{{ mfa.btn }}</button>
+      <button onClick="{{ signOut }}" style="min-height:40px;border:none;background:transparent;color:#5f5a52;font-size:13.5px;text-decoration:underline">{{ t.signOut }}</button>
+    </div>
+    </sc-if>
+    <sc-if value="{{ mfa.ok }}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div style="font-size:22px;font-weight:700;flex:1">🏢 {{ t.pfTitle }}</div><button onClick="{{ pfm.load }}" style="min-height:44px;padding:0 14px;border-radius:10px;font-weight:700;font-size:13.5px;border:1px solid #0f3d3e;color:#0f3d3e;background:#fff">{{ pfm.btn }}</button></div>
+    <div style="font-size:13.5px;color:#5f5a52;line-height:1.5">{{ t.pfHelp }}</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px">
+      <sc-for list="{{ pfm.tiles }}" as="k" hint-placeholder-count="6"><button onClick="{{ k.onClick }}" style="text-align:start;background:{{ k.bg }};border:1.5px solid {{ k.bd }};border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;font:inherit;color:#1b1a17;min-height:70px"><span style="font-size:24px;font-weight:800;color:{{ k.fg }}">{{ k.n }}</span><span style="font-size:12.5px;color:#5f5a52">{{ k.label }}</span></button></sc-for>
+    </div>
+    <sc-if value="{{ pfr.hasTr }}" hint-placeholder-val="{{ false }}">
+    <div style="background:#fff;border:1.5px solid #e85d3c;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px">
+      <div style="font-weight:800;font-size:15px">🆕 {{ t.pfTrT }}</div>
+      <sc-for list="{{ pfr.tr }}" as="r" hint-placeholder-count="2"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px solid #ece7dc;padding-top:8px;font-size:13.5px">
+        <div style="flex:1 1 240px;display:flex;flex-direction:column;gap:2px"><b>{{ r.co }}</b><span style="color:#5f5a52">{{ r.who }}</span><span data-nobidi="1" style="user-select:all;direction:ltr;text-align:start">{{ r.contact }}</span><sc-if value="{{ r.hasDup }}" hint-placeholder-val="{{ false }}"><span style="color:#a32020;font-weight:700;font-size:12.5px">⚠ {{ r.dup }}</span></sc-if><sc-if value="{{ r.hasShow }}" hint-placeholder-val="{{ false }}"><span style="font-size:12.5px;color:#5f5a52">{{ t.pfPwShow }}</span><b data-nobidi="1" style="user-select:all;direction:ltr;text-align:start;background:#fde9c8;border-radius:6px;padding:2px 6px">{{ r.show }}</b></sc-if></div>
+        <sc-if value="{{ r.hasWa }}" hint-placeholder-val="{{ true }}"><a href="{{ r.wa }}" target="_blank" rel="noopener" style="min-height:40px;display:inline-flex;align-items:center;padding:0 12px;border-radius:10px;background:#25d366;color:#fff;font-weight:700;font-size:13px;text-decoration:none">💬 {{ t.pfWa }}</a></sc-if>
+        <span style="font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;background:{{ r.bg }};color:{{ r.fg }}">{{ r.st }}</span>
+        <sc-if value="{{ r.isNew }}" hint-placeholder-val="{{ true }}"><sc-if value="{{ r.canQ }}" hint-placeholder-val="{{ true }}"><span style="display:inline-flex;align-items:center;gap:4px;font-size:12.5px;color:#5f5a52">{{ t.pfTrCodeL }}<input value="{{ r.code }}" onInput="{{ r.onCode }}" dir="ltr" style="width:120px;min-height:38px;border:1px solid #cfc9bf;border-radius:8px;padding:0 8px;font:inherit"/></span><button onClick="{{ r.quick }}" style="min-height:40px;padding:0 12px;border-radius:10px;border:none;background:#ff7a59;color:#fff;font-weight:800;font-size:13px">⚡ {{ t.pfTrQuick }}</button></sc-if><button onClick="{{ r.make }}" style="min-height:40px;padding:0 12px;border-radius:10px;border:1px solid #145457;background:#fff;color:#145457;font-weight:700;font-size:13px">{{ t.pfTrMake }}</button><button onClick="{{ r.done }}" style="min-height:40px;padding:0 12px;border-radius:10px;border:1px solid #145457;background:#fff;color:#145457;font-weight:700;font-size:13px">{{ t.pfTrDone }}</button><button onClick="{{ r.no }}" style="min-height:40px;padding:0 12px;border-radius:10px;border:1px solid #cfc9bf;background:#fff;color:#a32020;font-weight:700;font-size:13px">{{ t.pfTrNo }}</button></sc-if>
+      </div></sc-for>
+    </div>
+    </sc-if>
+    <sc-if value="{{ pfr.hasPr }}" hint-placeholder-val="{{ false }}">
+    <div style="background:#fff;border:1.5px solid #145457;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px">
+      <div style="font-weight:800;font-size:15px">💳 {{ t.pfPrT }}</div>
+      <sc-for list="{{ pfr.pr }}" as="r" hint-placeholder-count="2"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px solid #ece7dc;padding-top:8px;font-size:13.5px">
+        <div style="flex:1 1 240px;display:flex;flex-direction:column;gap:2px"><b>{{ r.co }}</b><span>{{ r.what }}</span><span style="color:#5f5a52">{{ r.ref }}</span></div>
+        <span style="font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;background:{{ r.bg }};color:{{ r.fg }}">{{ r.st }}</span>
+        <sc-if value="{{ r.hasRc }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.rc }}" style="min-height:40px;padding:0 12px;border-radius:10px;border:1px solid #145457;background:#fff;color:#145457;font-weight:700;font-size:13px">🧾 {{ t.pfPrRc }}</button></sc-if>
+        <sc-if value="{{ r.isNew }}" hint-placeholder-val="{{ true }}"><div style="flex-basis:100%;display:flex;gap:8px;flex-wrap:wrap"><input type="text" value="{{ r.reply }}" onChange="{{ r.onReply }}" placeholder="{{ t.pfPrReply }}" style="flex:1 1 200px;min-height:40px;padding:0 10px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:13.5px;min-width:0"><button onClick="{{ r.ok }}" style="min-height:40px;padding:0 12px;border-radius:10px;border:none;background:#1e6b34;color:#fff;font-weight:700;font-size:13px">{{ t.pfPrOk }}</button><button onClick="{{ r.no }}" style="min-height:40px;padding:0 12px;border-radius:10px;border:1px solid #cfc9bf;background:#fff;color:#a32020;font-weight:700;font-size:13px">{{ t.pfPrNo }}</button></div></sc-if>
+      </div></sc-for>
+    </div>
+    </sc-if>
+    <sc-if value="{{ pfm.busy }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:#5f5a52">{{ t.al_loading }}</div></sc-if>
+    <sc-if value="{{ pfm.empty }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:#5f5a52">{{ t.noItems }}</div></sc-if>
+    <div style="background:#fff;border:1px solid #e2ded6;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px">
+            <sc-if value="{{ pfm.hasErr }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:oklch(0.45 0.16 28)">{{ pfm.err }}</div></sc-if>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <sc-for list="{{ pfm.rows }}" as="r" hint-placeholder-count="2"><button onClick="{{ r.onClick }}" style="text-align:start;background:#fff;border:1.5px solid {{ r.bd }};border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:3px;font:inherit;color:#1b1a17">
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span style="font-weight:700;font-size:14px">{{ r.name }}</span><span style="font-size:12px;color:#5f5a52;direction:ltr">{{ r.code }}</span><span style="margin-inline-start:auto;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:{{ r.stBg }};color:{{ r.stFg }}">{{ r.st }}</span></div>
+                <div style="font-size:12.5px;color:#4a463f">{{ r.plan }} · {{ t.pfEndsL }} {{ r.ends }}</div>
+                <div style="font-size:12px;color:#5f5a52">{{ r.use }} · {{ t.pfAdminL }} {{ r.owner }}</div>
+              </button></sc-for>
+            </div>
+            <sc-if value="{{ pfm.ed }}" hint-placeholder-val="{{ false }}">
+              <div style="background:#f6f4ef;border:1px solid #e2ded6;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px">
+                <div style="font-weight:700">{{ pfm.edName }}</div>
+                <div style="font-size:12.5px;color:#5f5a52">{{ pfm.edLogin }}</div>
+                <div style="font-weight:700;font-size:13px">{{ t.pfPlan }}</div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ pfm.plans }}" as="c" hint-placeholder-count="4"><button onClick="{{ c.onClick }}" style="min-height:44px;padding:4px 12px;border-radius:10px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:13px;display:flex;flex-direction:column;align-items:flex-start"><span style="font-weight:700">{{ c.label }}</span><span style="font-size:11px;opacity:.85">{{ c.sub }}</span></button></sc-for></div>
+                <div style="font-weight:700;font-size:13px">{{ t.pfStatus }}</div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ pfm.sts }}" as="c" hint-placeholder-count="4"><button onClick="{{ c.onClick }}" style="flex:0 0 auto;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:13px;white-space:nowrap">{{ c.label }}</button></sc-for></div>
+                <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700">{{ t.pfEnds }}<input type="date" value="{{ pfm.ends }}" onChange="{{ pfm.onEnds }}" style="min-height:44px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:14px;min-width:0"></label>
+                <input type="text" value="{{ pfm.note }}" onChange="{{ pfm.onNote }}" placeholder="{{ t.pfNote }}" style="min-height:44px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:14px;min-width:0">
+                <button onClick="{{ pfm.saveSub }}" style="min-height:44px;padding:0 14px;border-radius:10px;font-weight:700;font-size:13.5px;border:none;background:#145457;color:#fff;align-self:flex-start">{{ t.pfSaveSub }}</button>
+                <div style="border-top:1px dashed #d8d2c6;padding-top:10px;font-weight:700;font-size:13px">{{ t.pfPayT }}</div>
+                <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+                  <input type="text" inputmode="decimal" value="{{ pfm.amt }}" onChange="{{ pfm.onAmt }}" placeholder="{{ t.pfAmt }}" style="min-height:44px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:14px;min-width:0">
+                  <label style="display:flex;flex-direction:column;gap:2px;font-size:12px;color:#5f5a52">{{ t.pfTo }}<input type="date" value="{{ pfm.to }}" onChange="{{ pfm.onTo }}" style="min-height:44px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:14px;min-width:0"></label>
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ pfm.meths }}" as="c" hint-placeholder-count="3"><button onClick="{{ c.onClick }}" style="flex:0 0 auto;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:13px;white-space:nowrap">{{ c.label }}</button></sc-for></div>
+                <input type="text" value="{{ pfm.ref }}" onChange="{{ pfm.onRef }}" placeholder="{{ t.pfRef }}" style="min-height:44px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:14px;min-width:0">
+                <button onClick="{{ pfm.pay }}" style="min-height:44px;padding:0 14px;border-radius:10px;font-weight:700;font-size:13.5px;border:none;background:#145457;color:#fff;align-self:flex-start">{{ t.pfPayBtn }}</button>
+                <div style="border-top:1px dashed #d8d2c6;padding-top:10px;font-weight:700;font-size:13px">{{ t.pfCoSt }}</div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ pfm.coSts }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="flex:0 0 auto;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:13px;white-space:nowrap">{{ c.label }}</button></sc-for></div>
+                <div style="border-top:1px dashed #d8d2c6;padding-top:10px;font-weight:700;font-size:13px">{{ t.pfAdmT }}</div>
+                <div style="font-size:12.5px;color:#5f5a52">{{ t.pfAdmHelp }}</div>
+                <input type="text" autocapitalize="none" spellcheck="false" value="{{ pfm.aUser }}" onChange="{{ pfm.onAUser }}" placeholder="{{ t.pfAdmUser }}" style="min-height:44px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:14px;min-width:0">
+                <input type="text" value="{{ pfm.aName }}" onChange="{{ pfm.onAName }}" placeholder="{{ t.pfAdmName }}" style="min-height:44px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:14px;min-width:0">
+                <input type="email" autocapitalize="none" spellcheck="false" value="{{ pfm.aMail }}" onChange="{{ pfm.onAMail }}" placeholder="{{ t.pfAdmMail }}" style="min-height:44px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:14px;min-width:0;direction:ltr">
+                <div style="display:flex;gap:8px"><input type="text" autocomplete="off" spellcheck="false" value="{{ pfm.aPw }}" onChange="{{ pfm.onAPw }}" placeholder="{{ t.pfAdmPw }}" style="flex:1;min-height:44px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:14px;min-width:0;direction:ltr;font-family:monospace"><button onClick="{{ pfm.genPw }}" style="min-height:44px;padding:0 12px;border-radius:10px;border:1px solid #145457;background:#fff;color:#145457;font-weight:700;font-size:13px">🎲 {{ t.pfGenPw }}</button></div>
+                <div style="font-size:12px;color:#5f5a52">{{ t.pfMailHelp }}</div>
+                <sc-if value="{{ pfm.hasShow }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;background:#fff4d6;border-radius:8px;padding:8px 10px">{{ t.pfPwShow }} <b data-nobidi="1" style="font-family:monospace;user-select:all;direction:ltr">{{ pfm.aShow }}</b></div></sc-if>
+                <button onClick="{{ pfm.mkAdmin }}" style="min-height:44px;padding:0 14px;border-radius:10px;font-weight:700;font-size:13.5px;border:none;background:#145457;color:#fff;align-self:flex-start">{{ t.pfAdmBtn }}</button>
+              </div>
+            </sc-if>
+            <div style="border-top:1px dashed #e2ded6;padding-top:10px;font-weight:700;font-size:13px">{{ t.pfNew }}</div>
+            <input type="text" autocapitalize="none" spellcheck="false" value="{{ pfm.nCode }}" onChange="{{ pfm.onNCode }}" placeholder="{{ t.pfCode }}" style="min-height:44px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:14px;min-width:0;direction:ltr">
+            <input type="text" value="{{ pfm.nName }}" onChange="{{ pfm.onNName }}" placeholder="{{ t.pfName }}" style="min-height:44px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:14px;min-width:0">
+            <input type="text" value="{{ pfm.nNameAr }}" onChange="{{ pfm.onNNameAr }}" placeholder="{{ t.pfNameAr }}" style="min-height:44px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:14px;min-width:0">
+            <button onClick="{{ pfm.create }}" style="min-height:44px;padding:0 14px;border-radius:10px;font-weight:700;font-size:13.5px;border:none;background:#145457;color:#fff;align-self:flex-start">{{ pfm.createLbl }}</button>
+    </div>
+    </sc-if>
+  </div>
+</sc-if>
+
 <sc-if value="{{ show.users }}" hint-placeholder-val="{{ false }}">
   <div style="display:flex;flex-direction:column;gap:12px;padding:16px;max-width:980px;margin:0 auto;width:100%">
     <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div style="font-size:22px;font-weight:700;flex:1">{{ t.usersTitle }}</div><button onClick="{{ toggleNu }}" style="min-height:46px;padding:0 16px;border:none;background:#145457;color:#fff;border-radius:10px;font-weight:700;font-size:14px">{{ nuBtn }}</button></div>
@@ -1596,6 +1788,7 @@ button{transition:transform .08s ease,background-color .15s ease}button:active{t
         <sc-if value="{{ hasLoginErr }}" hint-placeholder-val="{{ false }}"><div style="background:oklch(0.95 0.035 28);color:oklch(0.42 0.16 28);border-radius:8px;padding:9px 11px;font-size:13.5px;font-weight:600">{{ loginErr }}</div></sc-if>
         <button onClick="{{ signIn }}" style="min-height:52px;border:none;background:#145457;color:#fff;border-radius:10px;font-weight:700;font-size:15px">{{ signInLbl }}</button>
         <div style="text-align:center;font-size:12.5px;color:#5f5a52;line-height:1.5">{{ t.signUpNote }}</div>
+        <a href="pricing.html" style="text-align:center;font-size:13.5px;font-weight:700;color:#145457">{{ t.seePricing }}</a>
       </sc-if>
       <div style="text-align:center;font-size:11.5px;color:#5f5a52;border-top:1px solid #e4e0d8;padding-top:10px">© 2026 {{ t.copyright }} <span style="direction:ltr;unicode-bidi:isolate;font-weight:700">Ahmed A.Okail</span></div>
     </div>
@@ -1650,6 +1843,16 @@ button{transition:transform .08s ease,background-color .15s ease}button:active{t
         </sc-if>
       </div>
       <sc-if value="{{ isSignedIn }}" hint-placeholder-val="{{ false }}"><div style="background:#fff;border:1px solid #e2ded6;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.5">
+        <button onClick="{{ cpw.toggle }}" style="display:flex;align-items:center;gap:8px;border:none;background:transparent;padding:0;font:inherit;color:inherit;text-align:start"><span style="font-size:18px">🔑</span><span style="font-weight:700;font-size:16px;flex:1">{{ t.cpwTitle }}</span><span style="color:#5f5a52">{{ cpw.caret }}</span></button>
+        <sc-if value="{{ cpw.open }}" hint-placeholder-val="{{ false }}">
+          <input type="password" autocomplete="current-password" value="{{ cpw.cur }}" onChange="{{ cpw.onCur }}" placeholder="{{ t.cpwCur }}" style="min-height:46px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:16px;min-width:0">
+          <input type="password" autocomplete="new-password" value="{{ cpw.nw }}" onChange="{{ cpw.onNw }}" placeholder="{{ t.cpwNew }}" style="min-height:46px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:16px;min-width:0">
+          <input type="password" autocomplete="new-password" value="{{ cpw.nw2 }}" onChange="{{ cpw.onNw2 }}" placeholder="{{ t.cpwNew2 }}" style="min-height:46px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:16px;min-width:0">
+          <sc-if value="{{ cpw.hasErr }}" hint-placeholder-val="{{ false }}"><div style="font-size:13.5px;color:#a32020">{{ cpw.err }}</div></sc-if>
+          <button onClick="{{ cpw.save }}" style="min-height:46px;padding:0 16px;border-radius:10px;font-weight:700;font-size:14px;border:none;background:#145457;color:#fff;align-self:flex-start">{{ cpw.btn }}</button>
+        </sc-if>
+      </div></sc-if>
+      <sc-if value="{{ isSignedIn }}" hint-placeholder-val="{{ false }}"><div style="background:#fff;border:1px solid #e2ded6;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.5">
         <div style="display:flex;align-items:center;gap:8px"><span style="font-size:18px">🔔</span><div style="font-weight:700;font-size:16px;flex:1">{{ t.pushTitle }}</div></div>
         <div style="display:inline-flex;align-self:flex-start;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:{{ pushBg }};color:{{ pushFg }}">{{ pushStatus }}</div>
         <div style="font-size:13px;color:#5f5a52">{{ t.pushWhat }}</div>
@@ -1693,6 +1896,7 @@ const addD=(s,n)=>new Date(Date.parse(s)+n*DAY).toISOString().slice(0,10);
 const dd=(a,b)=>Math.round((Date.parse(b.slice(0,10))-Date.parse(a.slice(0,10)))/DAY);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const r1=v=>Math.round(v*10)/10;
+const LOCAL_RE=/@[a-z0-9-]+\.local$/i;
 const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const isDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s)&&!isNaN(Date.parse(s));
 // Accepts P6 / Excel style dates too: 2026-11-05, 2026/11/05, 05/11/2026, 05-Nov-26, 05-Nov-2026, 5 Nov 2026 (time part ignored) → YYYY-MM-DD
@@ -1710,7 +1914,7 @@ const COL_GUIDE=[['project_code',1,'PX-106','Project code','رمز المشرو�
   ['actual_start',0,'2026-11-01','Opening balance: actual start','رصيد افتتاحي: البداية الفعلية'],['actual_finish',0,'','Opening balance: actual finish (= 100%)','رصيد افتتاحي: النهاية الفعلية (= 100%)'],['actual_pct',0,'30','Opening balance: % complete 0–100','رصيد افتتاحي: نسبة الإنجاز 0–100'],['predecessors',0,'A1010; A1020','Predecessor activity ids (finish-to-start), separated by ; — used to flag out-of-sequence progress','أكواد الأنشطة السابقة (نهاية ← بداية) مفصولة بـ ; — بتستخدم لاكتشاف التقدّم خارج التسلسل'],['pct_type',0,'Duration','% complete type like P6: Physical (engineer enters %), Duration (% from remaining days) or Units (% from quantity done). Empty = Physical','نوع نسبة الإنجاز زي بريمافيرا: Physical (المهندس يكتب النسبة) أو Duration (النسبة من الأيام الباقية) أو Units (النسبة من الكمية المنفذة). فاضي = Physical'],['work_days',0,'Sat-Thu','Working days of the project (planned % counts working days like P6), e.g. Sat-Thu, Sun-Thu, Mon-Fri','أيام الشغل في المشروع (النسبة المخططة بأيام الشغل زي بريمافيرا)، مثلاً Sat-Thu أو Sun-Thu أو Mon-Fri']];
 const DELAYS=['material','manpower','equipment','weather','design','client','subcon','permit','other'];
 // Line icons (24x24, stroke) — rendered as <img data-ico> data URLs so templates stay plain lookups
-const ICO={mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/>',bot:'<rect x="4" y="7" width="16" height="12" rx="4"/><path d="M12 3v4"/><circle cx="9" cy="13" r="1.2"/><circle cx="15" cy="13" r="1.2"/><path d="M2 12v3M22 12v3"/>',week:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',qc:'<path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+const ICO={sub:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/>',bot:'<rect x="4" y="7" width="16" height="12" rx="4"/><path d="M12 3v4"/><circle cx="9" cy="13" r="1.2"/><circle cx="15" cy="13" r="1.2"/><path d="M2 12v3M22 12v3"/>',week:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',qc:'<path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
  acts:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v3h6V3M9 11h6M9 15h4"/>',
  hist:'<path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/>',
  lookahead:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h2M14 14h2M8 18h2"/>',
@@ -1723,7 +1927,7 @@ const ICO={mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7
  portfolio:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
  trends:'<path d="M22 12h-4l-3 8L9 4l-3 8H2"/>',
  delays:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>',
- users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',
+ pf:'<path d="M3 21h18M5 21V5l7-3v19M12 9h7v12M8 8v.01M8 12v.01M8 16v.01M15 13v.01M15 17v.01"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',
  bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',
  chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/>',
  refresh:'<path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/>',
@@ -1742,7 +1946,7 @@ const ICO={mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7
 };
 const _icoC={};
 function ico(n,c){c=String(c).replace(OKLCH_RE,oklchRgb);const k=n+'|'+c;if(_icoC[k])return _icoC[k];const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="'+c+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(ICO[n]||ICO.acts)+'</svg>';return _icoC[k]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);}
-const TAB_ICON={week:'🎯',qc:'🛡️',acts:'📋',hist:'📤',lookahead:'📅',review:'✅',progress:'📈',import:'📥',dash:'📊',bldg:'🏢',report:'📄',portfolio:'💼',trends:'📉',delays:'⏱️',users:'👥'};
+const TAB_ICON={week:'🎯',qc:'🛡️',acts:'📋',hist:'📤',lookahead:'📅',review:'✅',progress:'📈',import:'📥',dash:'📊',bldg:'🏢',report:'📄',portfolio:'💼',trends:'📉',delays:'⏱️',users:'👥',pf:'🏢',sub:'💳'};
 const PARTIES=['contractor','subcon','supplier','owner','consultant','other'];
 const DPARTY={material:'contractor',manpower:'contractor',equipment:'contractor',weather:'other',design:'consultant',client:'owner',subcon:'subcon',permit:'owner',other:'other'};
 const ENG=['CIV','ARC','LND','MEC','ELE'];
@@ -1915,10 +2119,12 @@ adjPreview:(p0,p1,q0,q1,u)=>`سيُعتمد بنسبة ${p1}% (المرسل ${p0
 err_adjComment:'التعليق مطلوب عند التعديل',err_adjFinish:'لا يمكن التعديل إلى 100% — لم يُدخل المهندس تاريخ النهاية الفعلية. أعد التحديث بدلاً من ذلك.',t_adjusted:'تم التعديل والموافقة — تم إشعار المهندس',repProjSummary:'ملخص المشروع',repPhotos:'صور الموقع هذا الأسبوع',repNoPhotos:'لا توجد صور مرفقة هذا الأسبوع.',actPhotos:'صور النشاط',ev_adjusted:'عُدّل'});
 Object.assign(I18N.en,{title:'Injaz',modules:'Modules',roleView:'Role view',demoUser:'Demo mode · no sign-in',
 connTitle:'Database connection',connDemo:'Not connected — DEMO mode (this browser only)',connLive:h=>'Connected to shared database · '+h,connHelp:'Paste your Supabase Project URL and anon public key (Project Settings → API). Saved in this browser.',connFile:'Connection is set by the site administrator (config.js).',connect:'Connect',disconnect:'Disconnect (back to demo)',connBad:'Enter a valid https URL and anon key',
-signIn:'Sign in',signUp:'Create account',signOut:'Sign out',wait:'Please wait…',email:'Username or email',tab_users:'Users',usersTitle:'Users & permissions',usersHelp:'Add colleagues with “+ Add user” using their work e-mail (or a username). Set role, discipline, projects and who they report to. Changes apply immediately.',you:'You',uActive:'Active',uDisabled:'Disabled',uRole:'Role',uDisc:'Discipline',uProj:'Projects (site engineers & CM see only these)',cantDemoteSelf:'You cannot remove your own admin role',savedOk:'Saved',password:'Password',loginTag:'Site progress · Planning · Reporting',loginSub:'Sign in with your company account. Your role and discipline are assigned by the administrator.',
-signUpNote:'No account? The administrator creates accounts — ask them for your username and password.',loginNeed:'Enter username and password',signUpNeed:'Enter a username and a password of at least 10 characters',signUpOk:'Account created — confirm your email, then sign in.',
+signIn:'Sign in',signUp:'Create account',signOut:'Sign out',wait:'Please wait…',email:'Username or email',tab_users:'Users',mfaTitleNew:'Protect the platform account',mfaTitle:'Enter your code',mfaHelpNew:'1) Open an authenticator app on your phone (Google Authenticator or Microsoft Authenticator). 2) Add an account and scan this QR code, or type the key under it. 3) Type the 6-digit code it shows. From now on the platform asks for a new code at every sign-in.',mfaHelp:'Open your authenticator app and type the 6-digit code for Injaz.',mfaKey:'Or type this key in the app:',mfaCodePh:'6-digit code',mfaBtnNew:'Turn on and continue',mfaBtn:'Continue',mfaBad:'Wrong or expired code, try the new one',cpwTitle:'Change my password',cpwCur:'Current password',cpwNew:'New password (10 characters or more)',cpwNew2:'New password again',cpwSave:'Save new password',cpwNeed:'Fill in the current and the new password',cpwShort:'The new password must be 10 characters or more',cpwMismatch:'The two new passwords are not the same',cpwSame:'The new password is the same as the current one',cpwWrong:'The current password is wrong',cpwOk:'Password changed',idleOut:'Signed out after 30 minutes without use',tab_pf:'Platform',pfTile:{all:'Companies',paid:'Paid',trial:'On trial',ending:'Ending in 14 days',ro:'Read-only / stopped'},usersTitle:'Users & permissions',usersHelp:'Add colleagues with “+ Add user” using their work e-mail (or a username). Set role, discipline, projects and who they report to. Changes apply immediately.',you:'You',uActive:'Active',uDisabled:'Disabled',uRole:'Role',uDisc:'Discipline',uProj:'Projects (site engineers & CM see only these)',cantDemoteSelf:'You cannot remove your own admin role',savedOk:'Saved',password:'Password',loginTag:'Site progress · Planning · Reporting',loginSub:'Sign in with your company account. Your role and discipline are assigned by the administrator.',
+signUpNote:'No account? The administrator creates accounts — ask them for your username and password. Company users: type username@company code.',loginNeed:'Enter username and password',signUpNeed:'Enter a username and a password of at least 10 characters',signUpOk:'Account created — confirm your email, then sign in.',
 noProfile:'No profile found for this account. Ask the administrator.',inactive:'Your account is disabled.',openDemo:'Open demo mode instead',connecting:'Connecting…',
-liveBar:(h,s)=>'LIVE · Shared database'+(s?' · '+s:''),syncing:'Saving…',syncedAt:x=>'synced '+x,syncErr:'Not saved:',bvFloors:'Floors — tap a floor to see its activities',loadingData:'Loading data…',al_pw:n=>'Set a new password for '+n,pwNew:'New password',pwPh:'At least 8 characters',pwSave:'Save password',pwShort:'Password must be at least 10 characters',soUnsent:n=>n+' update(s) on this device have not been sent yet. If you sign out now they will be deleted. Sign out anyway?',pwDemo:'Only in the live app',pwDone:n=>'Password changed for '+n+' — send it to them privately',planAt:d=>'as of cut-off '+d,offSaved:'No connection — saved on this device. It will be sent automatically when the internet is back.',offOpened:x=>`No internet — showing the data saved on this phone (${x}). Your updates are kept here and sent when the internet is back.`,offRelogin:'Please sign in again. Your saved updates are still on this phone and will be sent after you sign in.',offSent:n=>n+' saved update(s) sent',offBar:n=>'📶 Offline'+(n?' · '+n+' update(s) saved on this device, waiting to send':' · showing the last loaded data'),offWait:n=>'⏳ '+n+' update(s) waiting to send',offSendNow:'Send now',loadErrTxt:'Could not load data',
+liveBar:(h,s)=>'LIVE · Shared database'+(s?' · '+s:''),syncing:'Saving…',syncedAt:x=>'synced '+x,syncErr:'Not saved:',planLimit:(k,n)=>'Your subscription plan allows '+n+' '+({projects:'projects',activities:'activities',users:'users with access'}[k]||k)+'. Ask Injaz to upgrade the plan.',coRO:'Your company subscription has ended — the app is read-only until it is renewed.',coROBar:'⛔ Subscription ended — read-only. You can view and download reports; contact Injaz to renew.',coTrial:n=>n>0?'Trial: '+n+' day(s) left':'Trial ends today',coEnds:n=>'Subscription ends in '+n+' day(s) — contact Injaz to renew',coGrace:n=>'Subscription ended — '+Math.max(0,n)+' day(s) of grace left before read-only',
+pfTitle:'Companies & subscriptions',pfHelp:'Platform admin only. Each company sees only its own data. Users of a company sign in as name@code (DME keeps plain names).',pfNew:'New company (starts a 14-day trial on Basic)',pfCode:'Code: lowercase letters / numbers, e.g. acme',pfName:'Company name',pfNameAr:'Arabic name (optional)',pfCreate:'Create company',pfNeed:'Enter a code (2–30 lowercase letters, numbers or -) and a name',pfCreated:c=>'Company '+c+' created — 14-day trial',pfUse:(u,p,a)=>u+' users · '+p+' projects · '+a+' activities',pfLim:(u,p,a)=>(u==null?'∞':u)+' users · '+(p==null?'∞':p)+' proj · '+(a==null?'∞':a)+' act',pfSt:{trial:'Trial',active:'Active',past_due:'Payment due',cancelled:'Cancelled'},pfOpenEnd:'open-ended',pfEndsL:'until',pfAdminL:'admin:',pfNoAdmin:'none yet',pfLogin:c=>c==='dmc'?'Sign-in: plain username':'Sign-in: username@'+c,
+pfPlan:'Plan',pfStatus:'Subscription status',pfEnds:'Ends on (empty = open-ended)',pfNote:'Note (optional)',pfSaveSub:'Save subscription',pfPayT:'Record a payment',pfAmt:'Amount (EGP)',pfTo:'Paid until',pfMeth:{bank:'Bank transfer',cash:'Cash',cheque:'Cheque'},pfRef:'Reference / invoice no. (optional)',pfPayBtn:'Record payment',pfPayNeed:'Enter the amount and the date it is paid until',pfPayOk:'Payment recorded — subscription extended',pfCoSt:'Company access',pfCoActive:'Active',pfCoSusp:'Suspended',pfAdmT:'Company administrator',pfAdmHelp:'Creates the company\'s first admin. They then add their own users from the Users tab.',pfAdmUser:'Username (e.g. ahmed)',pfAdmName:'Full name',pfAdmPw:'Password (at least 10 characters)',pfAdmBtn:'Create admin account',pfAdmOk:l=>'Admin created — sign-in: '+l,bvFloors:'Floors — tap a floor to see its activities',loadingData:'Loading data…',al_pw:n=>'Set a new password for '+n,pwNew:'New password',pwPh:'At least 8 characters',pwSave:'Save password',pwShort:'Password must be at least 10 characters',soUnsent:n=>n+' update(s) on this device have not been sent yet. If you sign out now they will be deleted. Sign out anyway?',pwDemo:'Only in the live app',pwDone:n=>'Password changed for '+n+' — send it to them privately',planAt:d=>'as of cut-off '+d,offSaved:'No connection — saved on this device. It will be sent automatically when the internet is back.',offOpened:x=>`No internet — showing the data saved on this phone (${x}). Your updates are kept here and sent when the internet is back.`,offRelogin:'Please sign in again. Your saved updates are still on this phone and will be sent after you sign in.',offSent:n=>n+' saved update(s) sent',offBar:n=>'📶 Offline'+(n?' · '+n+' update(s) saved on this device, waiting to send':' · showing the last loaded data'),offWait:n=>'⏳ '+n+' update(s) waiting to send',offSendNow:'Send now',loadErrTxt:'Could not load data',
 adminTools:'Administrator tools',adminHelp:'Demo rows are marked is_demo and can be removed at any time without touching real data.',demoLoading:'Loading sample data… keep this page open',loadDemoDb:'Load demo data into database',removeDemoDb:'Remove demo data',demoLoaded:'Demo data loaded',demoRemoved:'Demo data removed',
 storageBadgeLive:'Shared · Supabase PostgreSQL · real-time',storageLive1:'Data is stored in a shared PostgreSQL database (Supabase). Every signed-in user sees the same data, and changes appear for others within seconds.',
 storageLive2:'Workflow rules (CM → Planning approval, approved updates locked, roles per discipline) are enforced by the database itself, not only by this screen. Every change is written to an audit log.',
@@ -1926,10 +2132,12 @@ storageLive3:'Free plan limits apply (database size, file storage, inactive proj
 prole_site:'Site engineer',prole_cm:'Construction Manager',prole_planner:'Planning Engineer',prole_pm:'Project Manager / Planning Manager',prole_admin:'Administrator'});
 Object.assign(I18N.ar,{title:'إنجاز',modules:'الوحدات',roleView:'عرض حسب الدور',demoUser:'وضع تجريبي · بدون تسجيل دخول',
 connTitle:'الاتصال بقاعدة البيانات',connDemo:'غير متصل — وضع تجريبي (هذا المتصفح فقط)',connLive:h=>'متصل بقاعدة بيانات مشتركة · '+h,connHelp:'الصق رابط مشروع Supabase والمفتاح العام anon، وتلاقيهم في إعدادات المشروع في صفحة الـ API. بيتحفظوا في المتصفح ده بس.',connFile:'الاتصال مضبوط من مسؤول الموقع (config.js).',connect:'اتصال',disconnect:'قطع الاتصال (العودة للتجريبي)',connBad:'أدخل رابط https صحيح والمفتاح العام',
-signIn:'تسجيل الدخول',signUp:'إنشاء حساب',signOut:'تسجيل الخروج',wait:'انتظر…',email:'اسم المستخدم أو البريد',tab_users:'المستخدمون',usersTitle:'المستخدمون والصلاحيات',usersHelp:'ضيف الزملاء من «+ إضافة مستخدم» بإيميل الشغل (أو اسم مستخدم). حدد الدور والتخصص والمشاريع وهو تابع لمين. التغيير يطبق فوراً.',you:'أنت',uActive:'نشط',uDisabled:'موقوف',uRole:'الدور',uDisc:'التخصص',uProj:'المشاريع (مهندس الموقع ومدير الإنشاءات يرون هذه فقط)',cantDemoteSelf:'لا يمكنك إزالة صلاحية المسؤول عن نفسك',savedOk:'تم الحفظ',password:'كلمة المرور',loginTag:'متابعة تقدم الموقع · التخطيط · التقارير',loginSub:'سجّل الدخول بحساب الشركة. الدور والتخصص يحددهما مسؤول النظام.',
-signUpNote:'معندكش حساب؟ الحسابات بيعملها الأدمن بس — اطلب منه اسم المستخدم وكلمة المرور.',loginNeed:'أدخل البريد وكلمة المرور',signUpNeed:'أدخل البريد وكلمة مرور 10 أحرف على الأقل',signUpOk:'تم إنشاء الحساب — أكّد بريدك ثم سجّل الدخول.',
+signIn:'تسجيل الدخول',signUp:'إنشاء حساب',signOut:'تسجيل الخروج',wait:'انتظر…',email:'اسم المستخدم أو البريد',tab_users:'المستخدمون',mfaTitleNew:'حماية حساب المنصة',mfaTitle:'اكتب الكود',mfaHelpNew:'١) افتح على موبايلك تطبيق Google Authenticator أو Microsoft Authenticator. ٢) أضف حساب وامسح الكود ده، أو اكتب المفتاح اللي تحته. ٣) اكتب هنا الكود اللي من ٦ أرقام. من النهارده المنصة هتطلب كود جديد مع كل دخول.',mfaHelp:'افتح تطبيق الأكواد على موبايلك واكتب الكود بتاع إنجاز (٦ أرقام).',mfaKey:'أو اكتب المفتاح ده في التطبيق:',mfaCodePh:'الكود (٦ أرقام)',mfaBtnNew:'فعّل وكمّل',mfaBtn:'كمّل',mfaBad:'الكود غلط أو خلص وقته، جرب الكود الجديد',cpwTitle:'تغيير كلمة السر',cpwCur:'كلمة السر الحالية',cpwNew:'كلمة السر الجديدة (١٠ حروف أو أكتر)',cpwNew2:'كلمة السر الجديدة تاني',cpwSave:'احفظ كلمة السر الجديدة',cpwNeed:'اكتب كلمة السر الحالية والجديدة',cpwShort:'كلمة السر الجديدة لازم تبقى ١٠ حروف أو أكتر',cpwMismatch:'كلمتين السر الجداد مش زي بعض',cpwSame:'كلمة السر الجديدة زي القديمة',cpwWrong:'كلمة السر الحالية غلط',cpwOk:'اتغيرت كلمة السر',idleOut:'اتعمل خروج لوحده بعد ٣٠ دقيقة من غير استخدام',tab_pf:'المنصة',pfTile:{all:'الشركات',paid:'مشتركة',trial:'في التجربة',ending:'بتخلص خلال 14 يوم',ro:'قراءة بس / موقوفة'},usersTitle:'المستخدمون والصلاحيات',usersHelp:'ضيف الزملاء من «+ إضافة مستخدم» بإيميل الشغل (أو اسم مستخدم). حدد الدور والتخصص والمشاريع وهو تابع لمين. التغيير يطبق فوراً.',you:'أنت',uActive:'نشط',uDisabled:'موقوف',uRole:'الدور',uDisc:'التخصص',uProj:'المشاريع (مهندس الموقع ومدير الإنشاءات يرون هذه فقط)',cantDemoteSelf:'لا يمكنك إزالة صلاحية المسؤول عن نفسك',savedOk:'تم الحفظ',password:'كلمة المرور',loginTag:'متابعة تقدم الموقع · التخطيط · التقارير',loginSub:'سجّل الدخول بحساب الشركة. الدور والتخصص يحددهما مسؤول النظام.',
+signUpNote:'معندكش حساب؟ الحسابات بيعملها الأدمن بس — اطلب منه اسم المستخدم وكلمة المرور. لو شركتك غير DME اكتب: اسم المستخدم@كود الشركة.',loginNeed:'أدخل البريد وكلمة المرور',signUpNeed:'أدخل البريد وكلمة مرور 10 أحرف على الأقل',signUpOk:'تم إنشاء الحساب — أكّد بريدك ثم سجّل الدخول.',
 noProfile:'لا يوجد ملف لهذا الحساب. تواصل مع المسؤول.',inactive:'حسابك موقوف.',openDemo:'فتح الوضع التجريبي بدلاً من ذلك',connecting:'جارٍ الاتصال…',
-liveBar:(h,s)=>'مباشر · قاعدة بيانات مشتركة'+(s?' · '+s:''),syncing:'جارٍ الحفظ…',syncedAt:x=>'آخر مزامنة '+x,syncErr:'لم يُحفظ:',bvFloors:'الأدوار — اضغط على أي دور لعرض أنشطته',loadingData:'جارٍ تحميل البيانات…',al_pw:n=>'عمل كلمة مرور جديدة لـ '+n,pwNew:'كلمة مرور جديدة',pwPh:'8 حروف على الأقل',pwSave:'حفظ كلمة المرور',pwShort:'كلمة المرور لازم 10 حروف على الأقل',soUnsent:n=>'فيه '+n+' تحديث على الجهاز ده لسه ما اتبعتش. لو خرجت دلوقتي هيتمسحوا. تخرج برضه؟',pwDemo:'متاح في النسخة المباشرة فقط',pwDone:n=>'تم تغيير كلمة مرور '+n+' — ابعتها له في رسالة خاصة',planAt:d=>'حتى يوم القطع '+d,offSaved:'لا يوجد اتصال — تم الحفظ على هذا الجهاز وسيُرسل تلقائياً عند عودة الإنترنت.',offOpened:x=>`مفيش نت — بنعرض البيانات المحفوظة على الموبايل (${x}). تحديثاتك بتتحفظ هنا وتتبعت لما النت يرجع.`,offRelogin:'سجّل الدخول تاني. تحديثاتك المحفوظة لسه على الموبايل وهتتبعت بعد ما تدخل.',offSent:n=>'تم إرسال '+n+' تحديث محفوظ',offBar:n=>'📶 بدون إنترنت'+(n?' · '+n+' تحديث محفوظ على الجهاز في انتظار الإرسال':' · يتم عرض آخر بيانات محمّلة'),offWait:n=>'⏳ '+n+' تحديث في انتظار الإرسال',offSendNow:'إرسال الآن',loadErrTxt:'تعذر تحميل البيانات',
+liveBar:(h,s)=>'مباشر · قاعدة بيانات مشتركة'+(s?' · '+s:''),syncing:'جارٍ الحفظ…',syncedAt:x=>'آخر مزامنة '+x,syncErr:'لم يُحفظ:',planLimit:(k,n)=>'باقة الاشتراك بتسمح بـ '+n+' '+({projects:'مشروع',activities:'نشاط',users:'مستخدم شغال'}[k]||k)+' بس. كلّم إنجاز علشان تكبّر الباقة.',coRO:'اشتراك شركتك انتهى — التطبيق للقراءة بس لحد ما يتجدد.',coROBar:'⛔ الاشتراك انتهى — قراءة بس. تقدر تشوف وتنزّل التقارير؛ كلّم إنجاز للتجديد.',coTrial:n=>n>0?'فترة تجربة: باقي '+n+' يوم':'فترة التجربة بتخلص النهارده',coEnds:n=>'الاشتراك بيخلص بعد '+n+' يوم — كلّم إنجاز للتجديد',coGrace:n=>'الاشتراك خلص — باقي '+Math.max(0,n)+' يوم سماح قبل ما يبقى قراءة بس',
+pfTitle:'الشركات والاشتراكات',pfHelp:'لأدمن المنصة بس. كل شركة بتشوف بياناتها بس. مستخدمين أي شركة بيدخلوا بالاسم@كود الشركة، وDME بالاسم بس زي ما هو.',pfNew:'شركة جديدة (تبدأ بتجربة 14 يوم على الأساسية)',pfCode:'كود الشركة: حروف إنجليزي صغيرة أو أرقام',pfName:'اسم الشركة',pfNameAr:'الاسم بالعربي (اختياري)',pfCreate:'إنشاء الشركة',pfNeed:'اكتب كود (من 2 لـ 30 حرف إنجليزي صغير أو رقم) واسم الشركة',pfCreated:c=>'اتعملت الشركة '+c+' — تجربة 14 يوم',pfUse:(u,p,a)=>u+' مستخدم · '+p+' مشروع · '+a+' نشاط',pfLim:(u,p,a)=>(u==null?'∞':u)+' مستخدم · '+(p==null?'∞':p)+' مشروع · '+(a==null?'∞':a)+' نشاط',pfSt:{trial:'تجربة',active:'شغال',past_due:'متأخر في الدفع',cancelled:'ملغي'},pfOpenEnd:'مفتوح',pfEndsL:'لحد',pfAdminL:'الأدمن:',pfNoAdmin:'لسه مفيش',pfLogin:c=>c==='dmc'?'الدخول: باسم المستخدم بس':'الدخول: اسم المستخدم@'+c,
+pfPlan:'الباقة',pfStatus:'حالة الاشتراك',pfEnds:'تاريخ النهاية (فاضي = مفتوح)',pfNote:'ملاحظة (اختياري)',pfSaveSub:'حفظ الاشتراك',pfPayT:'تسجيل دفعة',pfAmt:'المبلغ (جنيه)',pfTo:'مدفوع لحد',pfMeth:{bank:'تحويل بنكي',cash:'كاش',cheque:'شيك'},pfRef:'رقم المرجع أو الفاتورة (اختياري)',pfPayBtn:'تسجيل الدفعة',pfPayNeed:'اكتب المبلغ والتاريخ اللي الدفعة مغطياه',pfPayOk:'الدفعة اتسجلت والاشتراك اتمد',pfCoSt:'دخول الشركة',pfCoActive:'شغالة',pfCoSusp:'موقوفة',pfAdmT:'أدمن الشركة',pfAdmHelp:'بيعمل أول أدمن للشركة، وبعدين هو يضيف مستخدمينه من تبويب المستخدمين.',pfAdmUser:'اسم المستخدم (مثلاً ahmed)',pfAdmName:'الاسم بالكامل',pfAdmPw:'كلمة المرور (10 حروف على الأقل)',pfAdmBtn:'إنشاء حساب الأدمن',pfAdmOk:l=>'الأدمن اتعمل — الدخول: '+l,bvFloors:'الأدوار — اضغط على أي دور لعرض أنشطته',loadingData:'جارٍ تحميل البيانات…',al_pw:n=>'عمل كلمة مرور جديدة لـ '+n,pwNew:'كلمة مرور جديدة',pwPh:'8 حروف على الأقل',pwSave:'حفظ كلمة المرور',pwShort:'كلمة المرور لازم 10 حروف على الأقل',soUnsent:n=>'فيه '+n+' تحديث على الجهاز ده لسه ما اتبعتش. لو خرجت دلوقتي هيتمسحوا. تخرج برضه؟',pwDemo:'متاح في النسخة المباشرة فقط',pwDone:n=>'تم تغيير كلمة مرور '+n+' — ابعتها له في رسالة خاصة',planAt:d=>'حتى يوم القطع '+d,offSaved:'لا يوجد اتصال — تم الحفظ على هذا الجهاز وسيُرسل تلقائياً عند عودة الإنترنت.',offOpened:x=>`مفيش نت — بنعرض البيانات المحفوظة على الموبايل (${x}). تحديثاتك بتتحفظ هنا وتتبعت لما النت يرجع.`,offRelogin:'سجّل الدخول تاني. تحديثاتك المحفوظة لسه على الموبايل وهتتبعت بعد ما تدخل.',offSent:n=>'تم إرسال '+n+' تحديث محفوظ',offBar:n=>'📶 بدون إنترنت'+(n?' · '+n+' تحديث محفوظ على الجهاز في انتظار الإرسال':' · يتم عرض آخر بيانات محمّلة'),offWait:n=>'⏳ '+n+' تحديث في انتظار الإرسال',offSendNow:'إرسال الآن',loadErrTxt:'تعذر تحميل البيانات',
 adminTools:'أدوات المسؤول',adminHelp:'الصفوف التجريبية معلّمة is_demo ويمكن حذفها في أي وقت دون المساس بالبيانات الحقيقية.',demoLoading:'جارٍ تحميل البيانات التجريبية… لا تغلق الصفحة',loadDemoDb:'تحميل بيانات تجريبية في القاعدة',removeDemoDb:'حذف البيانات التجريبية',demoLoaded:'تم تحميل البيانات التجريبية',demoRemoved:'تم حذف البيانات التجريبية',
 storageBadgeLive:'مشترك · Supabase PostgreSQL · لحظي',storageLive1:'البيانات محفوظة في قاعدة بيانات PostgreSQL مشتركة (Supabase). كل المستخدمين المسجلين يرون نفس البيانات، والتغييرات تظهر للآخرين خلال ثوانٍ.',
 storageLive2:'قواعد سير العمل (موافقة مدير الإنشاءات ثم التخطيط، قفل التحديثات المعتمدة، الصلاحيات حسب التخصص) تفرضها قاعدة البيانات نفسها وليس الشاشة فقط. كل تغيير يُسجَّل في سجل تدقيق.',
@@ -2410,6 +2618,41 @@ const MAP={
 const codeEq=(a,b)=>String(a||'').replace(/\s+/g,'').toLowerCase()===String(b||'').replace(/\s+/g,'').toLowerCase()&&String(b||'').trim()!=='';
 const TABLE_ORDER=['projects','activities','updates','irs','reminders'];
 
+Object.assign(I18N.en,{loginHintMail:'if you got a welcome e-mail from Injaz, sign in with the username written in it (like admin@yourcompany).',subTooSmall:(nm,k,n,m)=>'You already use '+n+' '+({users:'users',projects:'projects',activities:'activities'}[k]||k)+'; '+(nm||'this plan')+' allows '+m+'. Pick a bigger plan or reduce first.',subTooSmallBtn:'Too small for your usage',subContact:'This plan is priced per company. Contact the Injaz team and we will send you an offer.',subContactBtn:'Contact us',eCodeTaken:'This company code is taken. Type another code.',pfTrCodeL:'Code',pfTrQuick:'Approve & e-mail',pfTrQConf:(n,c,m)=>'Create company "'+n+'" (code '+c+'), open its admin account with a temporary password and e-mail it to '+m+'?',pfWa:'WhatsApp',pfWaMsg:c=>'Hello, this is the Injaz team about the free trial for '+c+'.',pfDupUser:'this e-mail already has an account',pfDupReq:n=>n+' other request(s) from this e-mail',pfDupCo:'a company with this name exists',pfAdmMail:'Their e-mail — the sign-in details are sent here',pfGenPw:'Generate',pfMailHelp:'The password is temporary: they must change it at first sign-in.',pfPwShow:'Not e-mailed — give them this password:',pfMailBad:'The e-mail looks wrong.',pfMailOk:m=>'e-mail sent to '+m,pfMailFail:x=>'e-mail NOT sent ('+x+')',pfMailNoCfg:'e-mail sender not set up',pfTrNext:'Check the company code, then press Create. The admin form will be filled in for you.',mpwTitle:'Choose your own password',mpwHelp:'You signed in with a temporary password. Choose a new one (10+ characters) to continue.',mpwSave:'Save and continue',seePricing:'Plans & prices · free trial',tab_sub:'Subscription',subTitle:'My subscription',subCur:'Your plan',subUse:'Your usage',subLocked:'Locked in your plan',subLockedHelp:'You can see these in the app with a lock. They open when you subscribe to a plan that has them.',
+subPlans:'Plans',subMonth:'Monthly',subYear:'Yearly · 2 months free',subPerM:'/ month',subPerY:'/ year',subFrom:'from',subCurTag:'Your plan',subPick:'Subscribe',subRenew:'Renew',subUpTo:p=>'Upgrade to '+p,subFromPlan:p=>'Available from the '+p+' plan',
+subPayT:'Pay by bank transfer',subPayPlan:'Plan',subPayAmt:'Amount (before 14% VAT)',subRef:'Transfer reference number',subNote:'Note (optional)',subFile:'Attach the receipt',subFileOk:n=>'✓ '+n,subSend:'Send for review',subCancel:'Cancel',
+subPayHelp:'After we review the transfer, your subscription is extended automatically.',subBankAsk:'The Injaz team will send you the transfer details.',subReqs:'My payment requests',subPays:'My invoices',subPaid:'Paid',
+subNeed:'Add the transfer reference or attach the receipt.',subSent:'Sent ✓ — we will review it soon.',subBig:'The receipt must be under 5 MB.',subPend:n=>n+' payment request(s) waiting for review',subSeePlans:'See the plans',
+subLeftTrial:(n,d)=>'Free trial: '+n+' day(s) left · until '+d,subLeft:(n,d)=>n+' day(s) left · until '+d,subOpen:'Open-ended',subExpired:d=>'Ended on '+d,
+subWarn:k=>'You reached the '+({users:'users',projects:'projects',activities:'activities'})[k]+' limit of your plan. Upgrade to add more.',subUsers:'Users',subProjects:'Projects',subActs:'Activities',subNoLim:'no limit',
+subReqSt:{pending:'Waiting for review',approved:'Approved',rejected:'Rejected'},subPerName:{month:'monthly',year:'yearly'},
+fx:{users:n=>n==null?'Unlimited users':'Up to '+n+' users',projects:n=>n==null?'Unlimited projects':n===1?'1 project':'Up to '+n+' projects',acts:n=>n==null?'Unlimited activities':'Up to '+n.toLocaleString('en-US')+' activities',
+ flow:'Full update and approval workflow',dash:'Dashboard and S-curve',report:'Weekly PDF report',p6:'Import and export P6 files',qc:'Quality inspections (QC)',train:'Team training',support:'Direct support'},
+featName:{report:'Weekly report',p6:'Primavera P6 files',qc:'Quality inspections (QC)'},
+lockHelpAdm:p=>'This is not in your plan. It opens on the '+p+' plan.',lockHelp:p=>'This is not in your company\'s plan (needs '+p+'). Ask your company administrator.',
+p6Lock:p=>'🔒 Reading P6 files is on the '+p+' plan. You can still import CSV / Excel.',
+pfTrT:'New trial requests',pfTrMake:'Create the company',pfTrDone:'Done',pfTrNo:'Reject',pfTrSt:{new:'New',done:'Done',rejected:'Rejected'},
+pfPrT:'Payment requests',pfPrRc:'Receipt',pfPrReply:'Reply to the company (optional)',pfPrOk:'Approve & extend',pfPrNo:'Reject',pfPrOkT:'Approved — subscription extended',
+eTrial:'Fill in the company, your name and a phone or e-mail.',eTrialBusy:'Too many requests today. Please try again tomorrow.',ePayPend:'You already have requests waiting for review.'});
+Object.assign(I18N.ar,{loginHintMail:'لو جالك إيميل ترحيب من إنجاز، ادخل باسم المستخدم المكتوب فيه (زي admin@شركتك).',subTooSmall:(nm,k,n,m)=>'إنت مستخدم '+n+' '+({users:'مستخدم',projects:'مشروع',activities:'نشاط'}[k]||k)+'، و'+(nm||'الباقة دي')+' فيها '+m+' بس. اختار باقة أكبر أو قلّل الأول.',subTooSmallBtn:'أصغر من استخدامك',subContact:'الباقة دي سعرها حسب الشركة. كلّم فريق إنجاز وهنبعتلك عرض.',subContactBtn:'كلّمنا',eCodeTaken:'كود الشركة ده مستخدم. اكتب كود تاني.',pfTrCodeL:'الكود',pfTrQuick:'فعّل وابعت الإيميل',pfTrQConf:(n,c,m)=>'نعمل شركة "'+n+'" (الكود '+c+')، ونفتح حساب الأدمن بكلمة سر مؤقتة، ونبعت البيانات على '+m+'؟',pfWa:'واتساب',pfWaMsg:c=>'أهلاً، معاك فريق إنجاز بخصوص التجربة المجانية لشركة '+c+'.',pfDupUser:'الإيميل ده عنده حساب قبل كده',pfDupReq:n=>'في '+n+' طلب تاني من نفس الإيميل',pfDupCo:'في شركة بنفس الاسم',pfAdmMail:'إيميله — بيانات الدخول هتتبعت عليه',pfGenPw:'اعمل واحدة',pfMailHelp:'كلمة السر مؤقتة: لازم يغيّرها أول ما يدخل.',pfPwShow:'متبعتتش بالإيميل — اديله كلمة السر دي:',pfMailBad:'الإيميل شكله غلط.',pfMailOk:m=>'الإيميل اتبعت لـ '+m,pfMailFail:x=>'الإيميل متبعتش ('+x+')',pfMailNoCfg:'مرسل الإيميلات لسه متظبطش',pfTrNext:'اتأكد من كود الشركة ودوس إنشاء. بيانات الأدمن هتتملى لوحدها.',mpwTitle:'اختار كلمة السر بتاعتك',mpwHelp:'إنت دخلت بكلمة سر مؤقتة. اختار واحدة جديدة (١٠ حروف أو أكتر) علشان تكمل.',mpwSave:'احفظ وكمّل',seePricing:'الباقات والأسعار · تجربة مجانية',tab_sub:'اشتراكي',subTitle:'اشتراكي',subCur:'باقتك الحالية',subUse:'استخدامك من الباقة',subLocked:'مميزات مقفولة في باقتك',subLockedHelp:'بتشوفها في الأبلكيشن عليها قفل، وبتتفتح لما تشترك في باقة فيها.',
+subPlans:'الباقات',subMonth:'شهري',subYear:'سنوي · شهرين مجاناً',subPerM:'/ شهر',subPerY:'/ سنة',subFrom:'تبدأ من',subCurTag:'باقتك',subPick:'اشترك',subRenew:'جدّد',subUpTo:p=>'رقّي لباقة '+p,subFromPlan:p=>'متاحة من باقة '+p,
+subPayT:'ادفع بالتحويل البنكي',subPayPlan:'الباقة',subPayAmt:'المبلغ (قبل ضريبة ١٤٪)',subRef:'رقم التحويل',subNote:'ملاحظة (اختياري)',subFile:'ارفع صورة الإيصال',subFileOk:n=>'✓ '+n,subSend:'ابعت للمراجعة',subCancel:'إلغاء',
+subPayHelp:'بعد ما نراجع التحويل، الاشتراك بيتمد لوحده.',subBankAsk:'فريق إنجاز هيبعتلك بيانات التحويل.',subReqs:'طلبات الدفع بتاعتي',subPays:'فواتيري',subPaid:'مدفوعة',
+subNeed:'اكتب رقم التحويل أو ارفع صورة الإيصال.',subSent:'اتبعت ✓ وهنراجعه قريب.',subBig:'الإيصال لازم يكون أقل من ٥ ميجا.',subPend:n=>n+' طلب دفع مستني المراجعة',subSeePlans:'شوف الباقات',
+subLeftTrial:(n,d)=>'تجربة مجانية: فاضل '+n+' يوم · لحد '+d,subLeft:(n,d)=>'فاضل '+n+' يوم · لحد '+d,subOpen:'من غير تاريخ نهاية',subExpired:d=>'انتهى في '+d,
+subWarn:k=>'وصلت لحد '+({users:'المستخدمين',projects:'المشاريع',activities:'الأنشطة'})[k]+' في باقتك. رقّي علشان تضيف أكتر.',subUsers:'المستخدمين',subProjects:'المشاريع',subActs:'الأنشطة',subNoLim:'من غير حد',
+subReqSt:{pending:'مستني المراجعة',approved:'اتقبل',rejected:'اترفض'},subPerName:{month:'شهري',year:'سنوي'},
+fx:{users:n=>n==null?'مستخدمين من غير حد':'حتى '+n.toLocaleString('ar-EG')+' مستخدم',projects:n=>n==null?'مشاريع من غير حد':n===1?'مشروع واحد':'حتى '+n.toLocaleString('ar-EG')+' مشاريع',acts:n=>n==null?'أنشطة من غير حد':'حتى '+n.toLocaleString('ar-EG')+' نشاط',
+ flow:'دورة التحديث والاعتماد كاملة',dash:'لوحة المتابعة ومنحنى S',report:'التقرير الأسبوعي PDF',p6:'استيراد وتصدير ملفات P6',qc:'الجودة والاستلامات QC',train:'تدريب للفريق',support:'دعم مباشر'},
+featName:{report:'التقرير الأسبوعي',p6:'ملفات بريمافيرا P6',qc:'الجودة والاستلامات'},
+lockHelpAdm:p=>'الميزة دي مش في باقتك. بتتفتح في باقة '+p+'.',lockHelp:p=>'الميزة دي مش في باقة شركتك (محتاجة '+p+'). كلّم أدمن الشركة.',
+p6Lock:p=>'🔒 قراءة ملفات P6 في باقة '+p+'. تقدر تستورد CSV أو Excel عادي.',
+pfTrT:'طلبات تجربة جديدة',pfTrMake:'اعمل الشركة',pfTrDone:'تم',pfTrNo:'رفض',pfTrSt:{new:'جديد',done:'تم',rejected:'اترفض'},
+pfPrT:'طلبات الدفع',pfPrRc:'الإيصال',pfPrReply:'رد للشركة (اختياري)',pfPrOk:'وافق ومدّ الاشتراك',pfPrNo:'رفض',pfPrOkT:'اتقبل والاشتراك اتمد',
+eTrial:'اكتب اسم الشركة واسمك ورقم موبايل أو إيميل.',eTrialBusy:'طلبات كتير النهارده. جرّب بكرة.',ePayPend:'عندك طلبات لسه مستنية المراجعة.'});
+// bank transfer details shown on "My subscription" (empty = "the Injaz team will send them")
+const PAY_INFO={en:[],ar:[]};
+const FEAT_PLAN={report:'advanced',p6:'pro',qc:'pro'};
 class Component extends DCLogic {
   state=(()=>{const s=load();return{data:s?s.data:seed(),lang:(s&&s.prefs&&s.prefs.lang)||'en',role:(s&&s.prefs&&s.prefs.role)||'site',eng:(s&&s.prefs&&ENG.indexOf(s.prefs.eng)>=0&&s.prefs.eng)||'CIV',
     tab:{site:'week',cm:'review',planner:'review',pm:'dash',qc:'qc'},offline:false,obN:0,pwFor:null,pwVal:'',pwBusy:false,bvFl:'',repMode:'ext',repNotes:null,repGhost:false,pdfBusy:false,wrList:[],wrOpen:false,wrTo:{cm:true,pm:true,consultant:false},wrNote:'',wrBusy:false,cutDow:(()=>{try{const v=localStorage.getItem('dmc-erp:cutDow');return v==null?4:Number(v);}catch(e){return 4;}})(),push:'',pushAskHidden:(()=>{try{return localStorage.getItem('dmc-erp:pushAsk')==='no';}catch(e){return false;}})(),detail:null,review:null,form:null,errors:[],q:'',sProj:'all',sFilter:'all',plProj:'P1',plFilter:'all',mode:'demo',auth:'none',user:null,profile:null,syncing:false,lastSync:'',loadErr:'',settingsDb:{},loginEmail:'',loginPw:'',loginErr:'',loginBusy:false,connUrl:connCfg().url,connKey:connCfg().key,wide:false,liveArm:'',pmProj:'all',dlProj:'all',
@@ -2460,9 +2703,41 @@ class Component extends DCLogic {
       if(!was)this.setState({report:false,repGhost:false});if(html)await this.pdfSave(html,info.no,this.state.lang);},600));}
   canCut(){return !this.live()||(this.state.profile&&this.state.profile.role==='admin');}
   async setCut(n){if(!this.canCut())return;if(this.live()){const sb=this._sb;const {error}=await sb.from('app_settings').upsert({key:'cutoff_dow',value:n});if(error){this.toast(error.message);return;}this.setState({settingsDb:Object.assign({},this.state.settingsDb,{cutoff_dow:n})});}else{try{localStorage.setItem('dmc-erp:cutDow',String(n));}catch(e){}this.setState({cutDow:n});}}
-  canSwitch(){return !this.live()||(this.state.profile&&this.state.profile.role==='admin');}
+  pfOnly(){const c=this.state.co;return this.live()&&!!(c&&c.platform_member&&c.code==='injaz');}
+  // platform account: second factor (authenticator app code). db/39 refuses platform powers without it.
+  async mfaInit(){const sb=this._sb;if(!sb)return;this.setState({mfa:{step:'wait'}});
+    try{const r=await sb.auth.mfa.listFactors();if(r.error)throw r.error;const all=(r.data&&r.data.all)||[];
+      const ok=all.find(f=>f.factor_type==='totp'&&f.status==='verified');
+      if(ok){this.setState({mfa:{step:'verify',factorId:ok.id,code:''}});return;}
+      for(const f of all.filter(f=>f.status!=='verified'))try{await sb.auth.mfa.unenroll({factorId:f.id});}catch(e){}
+      const e=await sb.auth.mfa.enroll({factorType:'totp',friendlyName:'Injaz '+new Date().toISOString().slice(0,16)});if(e.error)throw e.error;
+      let qr=(e.data.totp&&e.data.totp.qr_code)||'';if(qr&&qr.indexOf('data:')!==0)qr='data:image/svg+xml;utf8,'+encodeURIComponent(qr);
+      this.setState({mfa:{step:'enroll',factorId:e.data.id,qr,secret:(e.data.totp&&e.data.totp.secret)||'',code:''}});}
+    catch(err){this.setState({mfa:{step:'verify',err:(err&&err.message)||String(err),code:''}});}}
+  async mfaVerify(){const sb=this._sb,m=this.state.mfa||{},t=this.T(),code=String(m.code||'').replace(/\D/g,'');
+    if(!m.factorId){this.mfaInit();return;}if(code.length!==6){this.setState({mfa:Object.assign({},m,{err:t.mfaBad})});return;}
+    this.setState({mfa:Object.assign({},m,{busy:true,err:''})});
+    const r=await sb.auth.mfa.challengeAndVerify({factorId:m.factorId,code});
+    if(r.error){this.setState({mfa:Object.assign({},m,{busy:false,code:'',err:t.mfaBad})});return;}
+    this.setState({mfa:{step:'done'}});this._act=Date.now();await this.loadCo();}
+  async mustPwSave(){const s=this.state,c=s.mustPw||{},t=this.T(),sb=this._sb,set=o=>this.setState({mustPw:Object.assign({},this.state.mustPw||{},o)});
+    if(!c.nw||c.nw.length<10){set({err:t.cpwShort});return;}if(c.nw!==c.nw2){set({err:t.cpwMismatch});return;}if(!sb)return;set({busy:true,err:''});
+    const r=await sb.auth.updateUser({password:c.nw,data:{temp_pw:false}});if(r.error){set({busy:false,err:r.error.message});return;}
+    this.setState({mustPw:null});this.toast(t.cpwOk);}
+  async chgPw(){const s=this.state,c=s.cpw||{},t=this.T(),sb=this._sb,set=o=>this.setState({cpw:Object.assign({},this.state.cpw||{},o)});
+    if(!c.cur||!c.nw){set({err:t.cpwNeed});return;}if(c.nw.length<10){set({err:t.cpwShort});return;}
+    if(c.nw!==c.nw2){set({err:t.cpwMismatch});return;}if(c.nw===c.cur){set({err:t.cpwSame});return;}
+    const email=s.user&&s.user.email;if(!sb||!email)return;set({busy:true,err:''});
+    try{const cf=connCfg(),m=await sbLib(),tmp=m.createClient(cf.url,cf.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'dmc-erp-pwcheck'}});
+      const chk=await tmp.auth.signInWithPassword({email,password:c.cur});
+      if(chk.error){set({busy:false,err:t.cpwWrong});return;}try{await tmp.auth.signOut({scope:'local'});}catch(e){}
+      const r=await sb.auth.updateUser({password:c.nw});if(r.error){set({busy:false,err:r.error.message});return;}
+      this.setState({cpw:{open:false}});this.toast(t.cpwOk);}
+    catch(e){set({busy:false,err:(e&&e.message)||String(e)});}}
+  idleCheck(){if(!this.pfOnly()||this.state.auth!=='ready')return;if(Date.now()-(this._act||Date.now())>30*60e3){this._act=Date.now();const t=this.T();this.signOut().then(()=>this.toast(t.idleOut));}}
+  canSwitch(){if(this.pfOnly())return false;return !this.live()||(this.state.profile&&this.state.profile.role==='admin');}
   savePrefs(){try{localStorage.setItem(PREF_KEY,JSON.stringify({lang:this.state.lang}));}catch(e){}}
-  componentDidMount(){applyDark(this.state.dark);this._onVis=()=>{if(document.hidden){if(this._wake)try{this._wake.abort();}catch(e){}}else setTimeout(()=>this.wakeStart(),500);};document.addEventListener('visibilitychange',this._onVis);if(this.state.wakeOn)setTimeout(()=>this.wakeStart(),2500);
+  componentDidMount(){this._act=Date.now();const act=()=>{this._act=Date.now();};['pointerdown','keydown','scroll','touchstart'].forEach(e=>window.addEventListener(e,act,{passive:true}));this._idleT=setInterval(()=>this.idleCheck(),60e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)this.idleCheck();});applyDark(this.state.dark);this._onVis=()=>{if(document.hidden){if(this._wake)try{this._wake.abort();}catch(e){}}else setTimeout(()=>this.wakeStart(),500);};document.addEventListener('visibilitychange',this._onVis);if(this.state.wakeOn)setTimeout(()=>this.wakeStart(),2500);
     try{this._bidiObs=new MutationObserver(()=>{if(this._bidiQ||this.state.lang!=='ar')return;this._bidiQ=requestAnimationFrame(()=>{this._bidiQ=0;try{bidiFix(document.body);}catch(e){}});});
       this._bidiObs.observe(document.body,{subtree:true,childList:true,characterData:true});}catch(e){}this._onOnline=()=>{if(this._offAuth){this.reconnect();return;}this.setState({offline:false});this.flushOutbox();this.reloadLive();};this._onOffline=()=>this.setState({offline:true});window.addEventListener('online',this._onOnline);window.addEventListener('offline',this._onOffline);this._onResize=()=>{const w=window.innerWidth>=1024;if(w!==this.state.wide)this.setState({wide:w});};window.addEventListener('resize',this._onResize);this._onResize();
     try{const p=JSON.parse(localStorage.getItem(PREF_KEY)||'{}');if(p.lang&&p.lang!==this.state.lang)this.setState({lang:p.lang});}catch(e){}
@@ -2500,14 +2775,14 @@ class Component extends DCLogic {
       else if(!(error&&isNetErr(error))&&navigator.onLine!==false){// online but the sign-in cannot be renewed: sign in again; saved updates stay on the phone until then
         this._offAuth=false;if(this._reTimer){clearInterval(this._reTimer);this._reTimer=null;}this.setState({auth:'signedOut',offline:false,loginErr:t.offRelogin});}
     }catch(e){}this._reBusy=false;}
-  async afterLogin(user){const sb=this._sb,t=this.T();try{sb.rpc('log_login',{p_ua:navigator.userAgent||''}).then(()=>{},()=>{});}catch(e){}let r=await sb.from('profiles').select('*').eq('id',user.id).maybeSingle();const PK='dmc-erp:prof:'+user.id;
+  async afterLogin(user){const sb=this._sb,t=this.T();if(user&&user.user_metadata&&user.user_metadata.temp_pw)this.setState({mustPw:{on:true}});try{sb.rpc('log_login',{p_ua:navigator.userAgent||''}).then(()=>{},()=>{});}catch(e){}let r=await sb.from('profiles').select('*').eq('id',user.id).maybeSingle();const PK='dmc-erp:prof:'+user.id;
     if(r.error&&isNetErr(r.error)){try{const c=JSON.parse(localStorage.getItem(PK)||'null');if(c)r={data:c,error:null};}catch(e){}}
     else if(r.data){try{localStorage.setItem(PK,JSON.stringify(r.data));}catch(e){}}
     if(r.error||!r.data){this.setState({auth:'signedOut',loginErr:(r.error&&r.error.message)||t.noProfile});return;}
     const prof=r.data;if(prof.active===false){try{localStorage.removeItem('dmc-erp:lastUser');}catch(e){}this.setState({auth:'signedOut',loginErr:t.inactive});await sb.auth.signOut();return;}
     const role=prof.role==='admin'?(['site','cm','planner','pm','qc'].indexOf(this.state.role)>=0?this.state.role:'planner'):prof.role;
     this.setState({user:{id:user.id,email:user.email},profile:prof,role,eng:prof.discipline||'CIV',auth:'ready',loginErr:''});try{localStorage.setItem('dmc-erp:lastUser',JSON.stringify({id:user.id,email:user.email}));}catch(e){}setTimeout(()=>warmCache(),4000);
-    await this.reloadLive();this.reloadChat();this.pushCheck();
+    this.loadCo();await this.reloadLive();this.reloadChat();this.pushCheck();
     if(this._openChatAfterLogin){this._openChatAfterLogin=false;this.setState({chatOpen:true});}
     this.applyGoBldg();
     if(!this._ch){let tmr=null,tc=null;this._ch=sb.channel('dmc-live').on('postgres_changes',{event:'*',schema:'public'},p=>{
@@ -2567,7 +2842,101 @@ class Component extends DCLogic {
     if(sent)await this.reloadLive();}
   async mergeOutbox(data){const items=await this.obItems();if(!items.length)return data;const m=new Map(data.updates.map(x=>[x.id,x]));items.forEach(o=>m.set(o.x.id,o.x));
     return Object.assign({},data,{updates:[...m.values()]});}
-  loginId(){const v=this.state.loginEmail.trim();return v.indexOf('@')<0?v.toLowerCase().replace(/\s+/g,'.')+'@dmc.local':v;}
+  // login names: "ahmed" = company DME (ahmed@dmc.local); "ahmed@acme" = company acme (ahmed@acme.local); a real e-mail stays as typed (db/38)
+  mkEmail(v,dom){v=(v||'').trim();const nm=x=>x.toLowerCase().replace(/\s+/g,'.');if(v.indexOf('@')<0)return nm(v)+'@'+(dom||'dmc')+'.local';
+    const i=v.lastIndexOf('@'),d=v.slice(i+1);return d&&d.indexOf('.')<0?nm(v.slice(0,i))+'@'+d.toLowerCase()+'.local':v;}
+  loginId(){return this.mkEmail(this.state.loginEmail,'dmc');}
+  coDom(){const c=this.state.co;return (c&&c.code)||'dmc';}
+  // ids are built from codes; another company's project with the same code must not clash with DME's
+  idPre(){const c=this.state.co;return this.live()&&c&&c.code&&c.code!=='dmc'?c.code+'_':'';}
+  // plan features (db/40): DEMO = everything; LIVE without company info (old DB) = everything
+  feat(k){if(!this.live())return true;const c=this.state.co;if(!c||!c.features)return true;return c.features[k]===true;}
+  planNm(code){const s=this.state,p=((s.sub&&s.sub.plans)||s.pfPlans||[]).find(x=>x.code===code);const t=this.T();
+    return p?((s.lang==='ar'?p.name_ar:p.name)||code):({basic:s.lang==='ar'?'أساسية':'Basic',advanced:s.lang==='ar'?'متقدمة':'Advanced',pro:s.lang==='ar'?'احترافية':'Pro',enterprise:s.lang==='ar'?'مؤسسات':'Enterprise'})[code]||code;}
+  async subLoad(){const sb=this._sb;if(!sb)return;this.setState({sub:Object.assign({},this.state.sub||{},{busy:true})});
+    try{const r=await Promise.all([sb.from('plans').select('*').eq('active',true).order('sort'),sb.from('payment_requests').select('*').order('created_at',{ascending:false}).limit(20),
+      sb.from('subscription_payments').select('*').order('paid_at',{ascending:false}).limit(20)]);
+      this.setState({sub:{plans:r[0].data||[],reqs:r[1].error?[]:(r[1].data||[]),pays:r[2].error?[]:(r[2].data||[]),busy:false}});}
+    catch(e){this.setState({sub:Object.assign({},this.state.sub||{},{busy:false})});}this.loadCo();}
+  sbSet(k,v){this.setState({sbE:Object.assign({},this.state.sbE||{},{[k]:v})});}
+  async subPay(){const s=this.state,t=this.T(),e=s.sbE||{},f=this._sbFile,c=s.co,sb=this._sb;if(!sb||!c||s.sbBusy||!e.plan)return;
+    const ref=(e.ref||'').trim();if(!ref&&!f){this.toast(t.subNeed);return;}if(f&&f.size>5*1048576){this.toast(t.subBig);return;}
+    this.setState({sbBusy:true});let path=null;
+    try{if(f){const ext=((f.name||'').split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,5)||'jpg';
+        path=c.id+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.'+ext;
+        const up=await sb.storage.from('receipts').upload(path,f,{contentType:f.type||'image/jpeg',upsert:false});if(up.error)throw up.error;}
+      const r=await sb.rpc('company_payment_request',{p_plan:e.plan,p_period:e.period||'month',p_reference:ref||null,p_receipt:path,p_note:(e.note||'').trim()||null});if(r.error)throw r.error;
+      this._sbFile=null;this.setState({sbE:{period:e.period||'month'}});this.toast(t.subSent);await this.subLoad();}
+    catch(err){this.toast(t.syncErr+' '+this.errTx(err.message||String(err)));}this.setState({sbBusy:false});}
+  async pfReqLoad(){const sb=this._sb;if(!sb)return;const r=await Promise.all([sb.rpc('platform_trial_requests'),sb.rpc('platform_payment_requests')]);
+    this.setState({pfTr:r[0].error?[]:(r[0].data||[]),pfPr:r[1].error?[]:(r[1].data||[])});}
+  async pfTrial(x,st){const t=this.T();const r=await this._sb.rpc('platform_trial_decide',{p_id:x.id,p_status:st,p_company:null});if(r.error){this.toast(t.syncErr+' '+r.error.message);return;}this.toast(t.savedOk);this.pfReqLoad();}
+  pfTrMake(x){const code=this.trCode(x);
+    this._trPre={aMail:x.email||'',aName:x.contact_name||'',aUser:'admin',aPw:this.genPw()};
+    this.setState({pfN:{code:/^[a-z0-9][a-z0-9-]{1,29}$/.test(code)?code:'',name:x.company_name,nameAr:''},pfTrFor:x.id});this.toast(this.T().pfTrNext);}
+  async pfPayDecide(x,ok){const s=this.state,t=this.T();if(s.pfBusy)return;this.setState({pfBusy:true});
+    const r=await this._sb.rpc('platform_payment_decide',{p_id:x.id,p_ok:ok,p_reply:((s.pfRep||{})[x.id]||'').trim()||null});this.setState({pfBusy:false});
+    if(r.error){this.toast(t.syncErr+' '+r.error.message);return;}this.toast(ok?t.pfPrOkT:t.savedOk);await this.pfLoad();}
+  async pfReceipt(x){const w=window.open('','_blank');const r=await this._sb.storage.from('receipts').createSignedUrl(x.receipt_path,300);
+    if(r.error||!r.data){if(w)w.close();this.toast(this.T().syncErr+' '+(r.error?r.error.message:''));return;}if(w)w.location=r.data.signedUrl;else window.location.href=r.data.signedUrl;}
+  async loadCo(){const sb=this._sb;if(!sb)return;try{const r=await sb.rpc('my_company');if(!r.error){const c=r.data||null;this.setState({co:c});if(c&&c.platform_admin)this.pfLoad();else if(c&&c.platform_member&&c.code==='injaz')this.mfaInit();}}catch(e){}}
+  errTx(m){if(typeof m!=='string')return m;const t=this.T(),x=m.match(/PLAN_LIMIT:(\w+):(\d+)/);if(x)return t.planLimit(x[1],x[2]);
+    if(/co_sub_|Subscription is not active/.test(m))return t.coRO;if(/TRIAL_FIELDS/.test(m))return t.eTrial;if(/TRIAL_BUSY/.test(m))return t.eTrialBusy;if(/PAY_PENDING/.test(m))return t.ePayPend;
+    {const y=m.match(/PLAN_SMALL:(\w+):(\d+):(\d+)/);if(y)return t.subTooSmall('',y[1],+y[2],+y[3]);}if(/PLAN_CONTACT/.test(m))return t.subContact;if(/BAD_EMAIL/.test(m))return t.pfMailBad;if(/CODE_TAKEN/.test(m))return t.eCodeTaken;if(/CO_CODE/.test(m))return t.pfNeed;if(/CO_NAME/.test(m))return t.pfNeed;
+    if(/plan_feat_report/.test(m))return t.lockHelp(this.planNm('advanced'));if(/plan_feat_qc/.test(m))return t.lockHelp(this.planNm('pro'));return m;}
+  async pfLoad(){const sb=this._sb;if(!sb)return;this.setState({pfBusy:true,pfOpen:true});
+    const r=await Promise.all([sb.rpc('platform_companies'),sb.from('plans').select('*').order('sort')]);
+    this.setState({pfBusy:false,pfRows:r[0].error?[]:(r[0].data||[]),pfPlans:r[1].data||[],pfErr:r[0].error?r[0].error.message:''});this.pfReqLoad();}
+  pfPick(c){if(!c||!c.id)return;this.setState({pfSel:this.state.pfSel===c.id?null:c.id,pfE:{plan:c.plan||'basic',status:c.sub_status||'trial',ends:c.ends_at||'',note:c.note||'',amt:'',to:'',method:'bank',ref:'',aUser:'',aName:'',aPw:''}});}
+  pfCur(){const s=this.state;return (s.pfRows||[]).find(x=>x.id===s.pfSel)||null;}
+  pfSet(k,v){this.setState({pfE:Object.assign({},this.state.pfE||{},{[k]:v})});}
+  async pfRun(fn,args,ok){const t=this.T();if(this.state.pfBusy)return false;this.setState({pfBusy:true});const r=await this._sb.rpc(fn,args);this.setState({pfBusy:false});
+    if(r.error){this.toast(t.syncErr+' '+r.error.message);return false;}if(ok)this.toast(ok);await this.pfLoad();this.loadCo();return true;}
+  async pfCreate(){const s=this.state,t=this.T(),n=s.pfN||{},code=(n.code||'').trim().toLowerCase();
+    if(!/^[a-z0-9][a-z0-9-]{1,29}$/.test(code)||!(n.name||'').trim()){this.toast(t.pfNeed);return;}
+    if(await this.pfRun('platform_save_company',{p_id:null,p_code:code,p_name:n.name.trim(),p_name_ar:(n.nameAr||'').trim()||null,p_status:'active'},t.pfCreated(code))){
+      this.setState({pfN:{code:'',name:'',nameAr:''},pfSel:null});const nc=(this.state.pfRows||[]).find(x=>x.code===code);this.pfPick(nc);if(this._trPre&&nc){this.setState({pfE:Object.assign({},this.state.pfE||{},this._trPre)});this._trPre=null;}
+      if(this.state.pfTrFor){await this._sb.rpc('platform_trial_decide',{p_id:this.state.pfTrFor,p_status:'done',p_company:nc?nc.id:null});this.setState({pfTrFor:null});this.pfReqLoad();}}}
+  async pfSaveSub(){const c=this.pfCur(),e=this.state.pfE||{};if(!c)return;
+    await this.pfRun('platform_set_subscription',{p_company:c.id,p_plan:e.plan,p_status:e.status,p_ends_at:e.ends||null,p_note:(e.note||'').trim()||null,p_grace:null},this.T().savedOk);}
+  async pfSaveCo(st){const c=this.pfCur();if(!c)return;await this.pfRun('platform_save_company',{p_id:c.id,p_code:c.code,p_name:c.name,p_name_ar:c.name_ar||null,p_status:st},this.T().savedOk);}
+  async pfPay(){const t=this.T(),c=this.pfCur(),e=this.state.pfE||{},a=parseFloat(String(e.amt||'').replace(/,/g,''));if(!c)return;
+    if(!(a>0)||!e.to){this.toast(t.pfPayNeed);return;}
+    await this.pfRun('platform_add_payment',{p_company:c.id,p_amount:a,p_period_to:e.to,p_method:e.method||'bank',p_reference:(e.ref||'').trim()||null,p_note:null,p_paid_at:TODAY},t.pfPayOk);}
+  genPw(){const A='ABCDEFGHJKMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789',v=new Uint32Array(12);crypto.getRandomValues(v);return Array.from(v,x=>A[x%A.length]).join('');}
+  async pfMkAdmin(c,o){const t=this.T(),email=this.mkEmail(o.u,c.code),mail=o.mail||'';
+    const login=email.replace(LOCAL_RE,'')+(email.match(LOCAL_RE)&&c.code!=='dmc'?'@'+c.code:'');
+    const al=await this._sb.rpc('platform_allow_admin',{p_company:c.id,p_email:email});if(al.error)throw al.error;
+    const cf=connCfg(),m=await sbLib(),tmp=m.createClient(cf.url,cf.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'dmc-erp-newuser'}});
+    const r=await tmp.auth.signUp({email,password:o.pw,options:{data:{full_name:(o.name||'').trim()||o.u,temp_pw:true}}});if(r.error)throw r.error;
+    let sent='',ok=false;if(mail){try{await this._sb.rpc('platform_set_contact',{p_company:c.id,p_email:mail});}catch(e){}
+      try{const x=await this._sb.functions.invoke('mailer',{body:{kind:'welcome',to:mail,company:c.name,login,password:o.pw,name:(o.name||'').trim(),lang:this.state.lang==='en'?'en':'ar'}});
+        const d=x.data||{};ok=!!d.ok;sent=d.ok?t.pfMailOk(mail):t.pfMailFail(d.error==='not_configured'?t.pfMailNoCfg:(d.error||(x.error&&x.error.message)||''));}catch(err){sent=t.pfMailFail(err.message||'');}}
+    return {login,ok,sent};}
+  async pfAdmin(){const s=this.state,t=this.T(),c=this.pfCur(),e=s.pfE||{},mail=(e.aMail||'').trim().toLowerCase();if(!c)return;
+    const u=(e.aUser||'').trim()||(mail?'admin':'');if(mail&&!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(mail)){this.toast(t.pfMailBad);return;}
+    const pw=e.aPw||'';if(!u||pw.length<10){this.toast(t.signUpNeed);return;}if(s.pfBusy)return;this.setState({pfBusy:true});
+    try{const r=await this.pfMkAdmin(c,{mail,u,name:e.aName,pw});
+      this.setState({pfE:Object.assign({},this.state.pfE||{},{aPw:'',aShow:r.ok?'':pw})});this.toast(t.pfAdmOk(r.login)+(r.sent?' · '+r.sent:''));}
+    catch(err){this.toast(t.syncErr+' '+(err.message||err));}this.setState({pfBusy:false});await this.pfLoad();}
+  trCode(x){return String(x.company_name||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,20);}
+  waLink(ph,co){let n=String(ph||'').replace(/[^0-9+]/g,'');if(!n)return '';n=n.replace(/^\+/,'').replace(/^00/,'');if(/^01\d{9}$/.test(n))n='2'+n;else if(/^1\d{9}$/.test(n))n='20'+n;if(n.length<10)return '';
+    return 'https://wa.me/'+n+'?text='+encodeURIComponent(this.T().pfWaMsg(co||''));}
+  async pfTrQuick(x){const s=this.state,t=this.T(),sb=this._sb;if(s.pfBusy||!sb)return;const code=String(((s.pfTrCode||{})[x.id]!=null?s.pfTrCode[x.id]:this.trCode(x))||'').trim().toLowerCase();
+    if(!x.email){this.pfTrMake(x);return;}
+    if(!/^[a-z0-9][a-z0-9-]{1,29}$/.test(code)){this.toast(t.pfNeed);return;}
+    if(typeof window!=='undefined'&&window.confirm&&!window.confirm(t.pfTrQConf(x.company_name,code,x.email)))return;
+    this.setState({pfBusy:true});
+    try{const nm=String(x.company_name||'').trim(),ex=(s.pfRows||[]).find(c=>c.code===code);let id=null;
+      if(ex&&!ex.owner_email&&String(ex.name||'').trim().toLowerCase()===nm.toLowerCase())id=ex.id; // a half-finished earlier try: reuse it
+      else{const r=await sb.rpc('platform_save_company',{p_id:null,p_code:code,p_name:nm,p_name_ar:null,p_status:'active'});if(r.error)throw r.error;id=r.data;}
+      const c={id,code,name:nm},pw=this.genPw();
+      const a=await this.pfMkAdmin(c,{mail:String(x.email).toLowerCase(),u:'admin',name:x.contact_name,pw});
+      await sb.rpc('platform_trial_decide',{p_id:x.id,p_status:'done',p_company:c.id});
+      if(!a.ok)this.setState({pfTrShow:Object.assign({},this.state.pfTrShow||{},{[x.id]:a.login+'  ·  '+pw})});
+      this.toast(t.pfCreated(code)+' · '+t.pfAdmOk(a.login)+(a.sent?' · '+a.sent:''));}
+    catch(err){this.toast(t.syncErr+' '+this.errTx(err.message||String(err)));}
+    this.setState({pfBusy:false});await this.pfLoad();}
   async alLoad(){const sb=this._sb;if(!sb)return;this.setState({alBusy:true,alOpen:true});
     const r=await sb.rpc('admin_activity',{p_limit:400,p_demo:false});
     this.setState({alBusy:false,alRows:r.error?[]:(r.data||[]),alErr:r.error?r.error.message:''});}
@@ -2583,7 +2952,7 @@ class Component extends DCLogic {
     if(r.error)this.toast(this.T().syncErr+' '+r.error.message);await this.loadAdmin();}
   async signIn(){const s=this.state,t=this.T();if(!s.loginEmail.trim()||!s.loginPw){this.setState({loginErr:t.loginNeed});return;}
     this.setState({loginBusy:true,loginErr:''});const r=await this._sb.auth.signInWithPassword({email:this.loginId(),password:s.loginPw});
-    if(r.error){this.setState({loginBusy:false,loginErr:r.error.message});return;}this.setState({loginBusy:false,loginPw:''});await this.afterLogin(r.data.user);}
+    if(r.error){const real=/@[^@\s]+\.[a-z]{2,}$/i.test((s.loginEmail||'').trim());this.setState({loginBusy:false,loginErr:r.error.message+(real?' — '+t.loginHintMail:'')});return;}this.setState({loginBusy:false,loginPw:''});await this.afterLogin(r.data.user);}
   async signUp(){const s=this.state,t=this.T();if(!s.loginEmail.trim()||s.loginPw.length<10){this.setState({loginErr:t.signUpNeed});return;}
     this.setState({loginBusy:true,loginErr:''});const r=await this._sb.auth.signUp({email:this.loginId(),password:s.loginPw,options:{data:{full_name:s.loginEmail.trim()}}});
     this.setState({loginBusy:false});if(r.error){this.setState({loginErr:r.error.message});return;}
@@ -2617,7 +2986,7 @@ class Component extends DCLogic {
     try{let r=await sb.from('notifications').delete().like('id','R_seed%');if(r.error)throw r.error;r=await sb.from('projects').delete().eq('is_demo',true);if(r.error)throw r.error;this.toast(t.demoRemoved);}
     catch(e){this.toast(t.syncErr+' '+(e.message||e));}this.setState({syncing:false});await this.reloadLive();}
   async createUser(){const s=this.state,t=this.T(),f=s.nu,name=(f.name||'').trim();if(!name||(f.pw||'').length<10){this.toast(t.signUpNeed);return;}
-    const email=name.indexOf('@')<0?name.toLowerCase().replace(/\s+/g,'.')+'@dmc.local':name;this.setState({nuBusy:true});
+    const email=this.mkEmail(name,this.coDom());this.setState({nuBusy:true});
     try{const c=connCfg(),m=await sbLib();
       // separate client without a stored session, so the administrator stays signed in
       const tmp=m.createClient(c.url,c.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'dmc-erp-newuser'}});
@@ -2693,7 +3062,7 @@ class Component extends DCLogic {
   async pushDisable(){this.setState({push:'busy'});try{const sub=await this.pushSub();if(sub){await this._sb.rpc('push_unsubscribe',{p_endpoint:sub.endpoint});await sub.unsubscribe();}}catch(e){}this.setState({push:'off'});}
   async pushTest(){const t=this.T();try{const r=await this._sb.functions.invoke('push',{body:{test:true}});if(r.error)throw r.error;this.toast(r.data&&r.data.sent?t.pushTestSent:t.pushTestNone);}catch(e){this.toast(t.pushErr+' '+(e.message||e));}}
   pushDismiss(){try{localStorage.setItem('dmc-erp:pushAsk','no');}catch(e){}this.setState({pushAskHidden:true});}
-  toast(m){clearTimeout(this._tt);this.setState({toast:m});this._tt=setTimeout(()=>this.setState({toast:''}),2800);}
+  toast(m){m=this.errTx(m);clearTimeout(this._tt);this.setState({toast:m});this._tt=setTimeout(()=>this.setState({toast:''}),2800);}
   ttsStop(){this._ttsTk=(this._ttsTk||0)+1;if(this._audio){try{this._audio.pause();}catch(e){}this._audio=null;}if(this.state.botSay)this.setState({botSay:false});}
   // Stop button in the Fateen header: stops the voice now (cloud or phone voice).
   botStop(){this.ttsStop();try{window.speechSynthesis&&window.speechSynthesis.cancel();}catch(e){}this._speaking=false;this.setState({botSay:false});setTimeout(()=>this.wakeStart(),600);}
@@ -2744,7 +3113,7 @@ class Component extends DCLogic {
       const L=this.state.lang==='ar'?'ar':'en',u=new SpeechSynthesisUtterance(String(text).replace(/[⁦-⁩⁠]/g,'').replace(/[•·]/g,'،').slice(0,700));u.lang=L==='ar'?'ar-EG':'en-US';const vs=(ss.getVoices()||[]).filter(v=>v.lang&&v.lang.toLowerCase().indexOf(L)===0),want=L==='ar'?'ar-eg':'en-us',v=vs.find(v=>v.lang.toLowerCase().replace('_','-')===want&&/google|natural|online/i.test(v.name))||vs.find(v=>v.lang.toLowerCase().replace('_','-')===want)||vs.find(v=>/google|natural|online/i.test(v.name))||vs[0];if(v)u.voice=v;
       let fin=false;const f=()=>{if(fin)return;fin=true;done();};u.onend=f;u.onerror=f;setTimeout(f,Math.min(40000,1500+String(text).length*90));ss.speak(u);}catch(e){done();}}
   wakeSet(on){try{localStorage.setItem('dmc-erp:wake',on?'1':'0');}catch(e){}this.setState({wakeOn:on},()=>{if(on){this.toast(this.T().wakeOnToast);this.wakeStart();}else if(this._wake)try{this._wake.abort();}catch(e){}});}
-  wakeStart(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR||!this.state.wakeOn||document.hidden||this._wake||this._rec||this._speaking)return;
+  wakeStart(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR||!this.feat('assistant')||!this.state.wakeOn||document.hidden||this._wake||this._rec||this._speaking)return;
     const r=new SR();r.lang=this.state.micLang==='en'?'en-US':'ar-EG';r.continuous=true;r.interimResults=true;r.maxAlternatives=1;let hit=null,denied=false;
     // Strong spellings work alone; look-alike transcriptions (فاتن، قطين، fatten…) only after a greeting.
     const RX=/(?:^|\s)(?:(?:hi|hey|hello|ok|okay|يا|هاي|هاى|اهلا|ياه|هلا|مرحبا)\s*)?(fateen|fatin|fateem|fatheen|fatine|فطين|فطينه|فطينة|فاطين|فطيم)(?=\s|$|[،,.!?؟])|(?:^|\s)(?:hi|hey|hello|ok|okay|يا|هاي|هاى|اهلا|هلا|مرحبا)\s*(faten|fatten|fatima|feteen|fetin|fatine|فاتن|فتين|فطن|قطين|بطين|فاتين|فتحين|فطيمه)(?=\s|$|[،,.!?؟])/i;
@@ -2978,12 +3347,12 @@ class Component extends DCLogic {
     const projects=s.data.projects.slice(),activities=s.data.activities.slice(),updates=s.data.updates.slice();
     const oTs=addD(this.D().nextCut,-7)+'T12:00';let openN=0,openSkip=0;const newP=[];
     ok.forEach(({rec})=>{let p=projects.find(x=>x.code===rec.project_code);
-      if(!p){p={id:'P_'+rec.project_code,code:rec.project_code,name:rec.project_name||rec.project_code,nameAr:rec.project_name||rec.project_code,loc:'—',locAr:'—',region:'',value:10,src:'imported'};projects.push(p);newP.push(p.code);}
+      if(!p){p={id:'P_'+this.idPre()+rec.project_code,code:rec.project_code,name:rec.project_name||rec.project_code,nameAr:rec.project_name||rec.project_code,loc:'—',locAr:'—',region:'',value:10,src:'imported'};projects.push(p);newP.push(p.code);}
       if(rec.wd&&p.wd!==rec.wd){const j=projects.indexOf(p);p=Object.assign({},p,{wd:rec.wd});projects[j]=p;}
       if(rec.region&&p.region!==rec.region){const j=projects.indexOf(p);p=Object.assign({},p,{region:rec.region});projects[j]=p;}
       const fields={bldg:rec.bldg,zone:rec.zone,btype:rec.btype||'',code:rec.code,name:rec.name,nameAr:rec.nameAr||rec.name,wbs:rec.wbs||'—',ps:rec.ps,pf:rec.pf,qty:rec.qty,unit:rec.unit,w:rec.w,eng:rec.eng,src:'imported',preds:rec.preds||[],pt:rec.pt||'P'};
       const i=activities.findIndex(a=>a.pid===p.id&&a.code===rec.code);
-      let aid;if(i>=0){activities[i]=Object.assign({},activities[i],fields);aid=activities[i].id;}else{aid='X_'+p.code+'_'+rec.code;activities.push(Object.assign({id:aid,pid:p.id},fields));}
+      let aid;if(i>=0){activities[i]=Object.assign({},activities[i],fields);aid=activities[i].id;}else{aid='X_'+this.idPre()+p.code+'_'+rec.code;activities.push(Object.assign({id:aid,pid:p.id},fields));}
       if(rec.open){if(updates.some(u=>u.actId===aid&&u.status==='approved')){openSkip++;return;}
         const o=rec.open,q=Math.round(rec.qty*o.pct)/100;
         updates.push({id:uid('U'),actId:aid,by:rec.eng,pct:o.pct,qty:q,aStart:o.aS||'',aFinish:o.aF||'',remD:null,remarks:OPEN_NOTE,delay:'',party:'',photos:[],status:'approved',created:oTs,submitted:oTs,reviewed:oTs,reviewer:'PL',comment:'',prevId:'',src:'opening',log:[{at:stamp(),ev:'approved',by:'PL'}]});openN++;}});
@@ -3018,18 +3387,20 @@ class Component extends DCLogic {
       if(bulk&&!a.pending&&a.actual<100&&(a.ps<=TODAY||a.actual>0)){const b=this.bulkBase(a),v=s.bulkVals[a.id]!=null?s.bulkVals[a.id]:b;
         Object.assign(o,{bulkOn:true,bulkTxt:v+'%',bulkFrom:v!==b?b+'% →':'',bulkColor:v!==b?C.blue:'#1b1a17',dec:()=>this.bulkStep(a,-5),inc:()=>this.bulkStep(a,5),inc10:()=>this.bulkStep(a,10),full:()=>this.bulkStep(a,null),hasBulkErr:!!s.bulkErr[a.id],bulkErr:s.bulkErr[a.id]||''});}
       return o;};
-    const role=s.role,tab=s.tab[role]||'acts';
-    const setTab=k=>()=>{this.setState({tab:Object.assign({},s.tab,{[role]:k}),detail:null,review:null,errors:[],bulk:false,bulkVals:{},bulkErr:{}});this.top();};
+    const role=s.role,pfOnly=this.pfOnly(),isPf=pfOnly,tab=pfOnly?'pf':(s.tab[role]||'acts');
+    const setTab=k=>()=>{if(k==='pf')this.pfLoad();if(k==='sub')this.subLoad();this.setState({tab:Object.assign({},s.tab,{[role]:k}),detail:null,review:null,errors:[],bulk:false,bulkVals:{},bulkErr:{}});this.top();};
     const qS=this.qStatuses(isRev?s.role:'planner');const pendingAll=s.data.updates.filter(u=>qS.indexOf(u.status)>=0&&D.actMap[u.actId]).sort((a,b)=>a.submitted<b.submitted?-1:1);
     const mine=D.acts.filter(a=>a.eng===s.eng);
     const FIL={all:()=>true,needs:a=>a.missing||(!!a.returned&&!a.draft),returned:a=>!!a.returned,drafts:a=>!!a.draft,pending:a=>!!a.pending};
     const needsN=mine.filter(FIL.needs).length;
     const TABS={site:['week','acts','hist','qc','lookahead'],cm:['review','progress','dash','bldg','qc','report','lookahead'],planner:['review','progress','import','dash','bldg','report','lookahead'],pm:['dash','bldg','portfolio','trends','report','lookahead','delays'],qc:['qc','bldg','lookahead']};
-    const isAdm=this.live()&&s.profile&&s.profile.role==='admin';const tabs=(TABS[role]||TABS.site).concat(isAdm?['users']:[]).map(k=>{const bd=k==='review'?pendingAll.length:k==='qc'?(role==='qc'?D.acts.filter(a=>a.qc==='ready'||a.qc==='open').length:D.acts.filter(a=>a.qc==='rejected'&&(role!=='site'||a.eng===s.eng)).length):0;const on=k===tab;return{label:t['tab_'+k],icon:TAB_ICON[k]||'•',ic:ico(k,on?'#0f3d3e':'#6b655b'),sic:ico(k,on?'#1b1a17':'#cde3e3'),pill:on?'#d9ecec':'transparent',onClick:setTab(k),fg:on?'#0f3d3e':'#605a51',fw:on?'700':'500',bg:'transparent',hasBadge:bd>0,badge:bd};});
+    const lockedTab=k=>this.live()&&!pfOnly&&(k==='report'||k==='qc')&&!this.feat(k);const isAdm=this.live()&&s.profile&&s.profile.role==='admin';const tabs=(pfOnly?['pf']:(TABS[role]||TABS.site).concat(isAdm?['users']:[]).concat(isAdm&&s.co&&s.co.code&&s.co.code!=='injaz'?['sub']:[]).concat(isPf?['pf']:[])).map(k=>{const bd=k==='review'?pendingAll.length:k==='qc'?(role==='qc'?D.acts.filter(a=>a.qc==='ready'||a.qc==='open').length:D.acts.filter(a=>a.qc==='rejected'&&(role!=='site'||a.eng===s.eng)).length):0;const on=k===tab;return{label:t['tab_'+k]+(lockedTab(k)?' 🔒':''),icon:TAB_ICON[k]||'•',ic:ico(k,on?'#0f3d3e':'#6b655b'),sic:ico(k,on?'#1b1a17':'#cde3e3'),pill:on?'#d9ecec':'transparent',onClick:setTab(k),fg:on?'#0f3d3e':'#605a51',fw:on?'700':'500',bg:'transparent',hasBadge:bd>0,badge:bd};});
     const roles=['site','cm','planner','pm','qc'].map(r=>({label:t['role_'+r],onClick:()=>{this.set({role:r,detail:null,review:null,errors:[],bulk:false,bulkVals:{},bulkErr:{},sel:{}});this.top();},bg:r===role?'#ff7a59':'transparent',fg:r===role?'#1b1a17':'#e9e4da'}));
     const inDetail=!!(s.detail&&D.actMap[s.detail]),inReview=isRev&&!!(s.review&&pendingAll.find(u=>u.id===s.review));
-    const show={week:role==='site'&&tab==='week'&&!inDetail,dash:role!=='site'&&tab==='dash'&&!inDetail,users:!!isAdm&&tab==='users'&&!inDetail,siteList:role==='site'&&tab==='acts'&&!inDetail,siteHist:role==='site'&&tab==='hist'&&!inDetail,detail:inDetail,review:isRev&&tab==='review'&&!inReview&&!inDetail,reviewDetail:inReview&&!inDetail,progress:isRev&&tab==='progress'&&!inDetail,import:role==='planner'&&tab==='import'&&!inDetail,portfolio:role==='pm'&&tab==='portfolio'&&!inDetail,trends:role==='pm'&&tab==='trends'&&!inDetail,lookahead:tab==='lookahead'&&!inDetail,report:role!=='site'&&tab==='report'&&!inDetail,bldg:role!=='site'&&tab==='bldg'&&!inDetail,delays:role==='pm'&&tab==='delays'&&!inDetail,qc:(role==='qc'||role==='site'||role==='cm')&&tab==='qc'&&!inDetail};
-    const skel=this.live()&&s.auth==='ready'&&!s.lastSync&&!s.loadErr&&!s.data.activities.length;if(skel)Object.keys(show).forEach(k=>{show[k]=false;});
+    const show={week:role==='site'&&tab==='week'&&!inDetail,dash:role!=='site'&&tab==='dash'&&!inDetail,users:!!isAdm&&tab==='users'&&!inDetail,siteList:role==='site'&&tab==='acts'&&!inDetail,siteHist:role==='site'&&tab==='hist'&&!inDetail,detail:inDetail,review:isRev&&tab==='review'&&!inReview&&!inDetail,reviewDetail:inReview&&!inDetail,progress:isRev&&tab==='progress'&&!inDetail,import:role==='planner'&&tab==='import'&&!inDetail,portfolio:role==='pm'&&tab==='portfolio'&&!inDetail,trends:role==='pm'&&tab==='trends'&&!inDetail,lookahead:tab==='lookahead'&&!inDetail,report:role!=='site'&&tab==='report'&&!inDetail,bldg:role!=='site'&&tab==='bldg'&&!inDetail,delays:role==='pm'&&tab==='delays'&&!inDetail,qc:(role==='qc'||role==='site'||role==='cm')&&tab==='qc'&&!inDetail,pf:isPf&&tab==='pf',sub:!!isAdm&&tab==='sub'&&!inDetail};
+    if(pfOnly)Object.keys(show).forEach(k=>{show[k]=k==='pf';});
+    const lockK=['report','qc'].find(k=>show[k]&&lockedTab(k))||null;if(lockK)show[lockK]=false;
+    const skel=this.live()&&s.auth==='ready'&&!s.lastSync&&!s.loadErr&&!s.data.activities.length;if(skel&&!pfOnly)Object.keys(show).forEach(k=>{show[k]=false;});
 
     const memOf=id=>new Set((s.members||[]).filter(m=>m.user_id===id).map(m=>m.project_id));
     const allUsers=s.users||[],isPendU=u=>u.active!==false&&u.role==='site'&&(!u.discipline||!memOf(u.id).size),uQ=(s.uq||'').trim().toLowerCase();
@@ -3037,9 +3408,9 @@ class Component extends DCLogic {
     const uStats=!show.users?[]:[['all',t.uAll],['pending',t.uPendingL]].concat(['site','cm','planner','pm','qc','admin'].map(r=>[r,t['prole_'+r]])).concat([['disabled',t.uDisabledL]]).map(([k,l])=>{const n=allUsers.filter(UF[k]).length,on=s.uFilter===k;
       return{k,l,n,c:k==='pending'&&n?C.amber:k==='disabled'&&n?C.red:'#1b1a17',bg:on?'#fff1eb':'#fff',bd:on?'#1b1a17':'#e4e0d8',onClick:()=>this.setState({uFilter:on?'all':k})};});
     // only the primary admin (Admin = admin@dmc.local) may set passwords — enforced in db/18 too
-    const canPw=s.mode==='demo'||!!(s.user&&(s.user.email||'').toLowerCase()==='admin@dmc.local');
+    const canPw=s.mode==='demo'||(s.co?!!(s.co.is_owner||s.co.platform_admin):!!(s.user&&(s.user.email||'').toLowerCase()==='admin@dmc.local'));
     const uById={};allUsers.forEach(u=>uById[u.id]=u);const kids={};allUsers.forEach(u=>{if(u.reports_to&&uById[u.reports_to])(kids[u.reports_to]=kids[u.reports_to]||[]).push(u);});
-    const uNm=u=>(u.full_name||u.email||'—').replace('@dmc.local',''),uMail=u=>u.email||((u.full_name||'').indexOf('@')>0?u.full_name:'—');
+    const uNm=u=>(u.full_name||u.email||'—').replace(LOCAL_RE,''),uMail=u=>u.email||((u.full_name||'').indexOf('@')>0?u.full_name:'—');
     const under=id=>{const out=new Set();const walk=x=>(kids[x]||[]).forEach(k=>{if(!out.has(k.id)){out.add(k.id);walk(k.id);}});walk(id);return out;};
     const RORD={admin:0,pm:1,planner:2,cm:3,qc:4,site:5};const bySeniority=(a,b)=>(RORD[a.role]-RORD[b.role])||uNm(a).localeCompare(uNm(b));
     const mgrChipsFor=(u,cur,pick)=>{const bad=u?under(u.id):new Set();return [chip(t.uNoMgr,!cur,()=>pick(null))].concat(allUsers.filter(m=>m.active!==false&&(!u||m.id!==u.id)&&!bad.has(m.id)&&m.role!=='site').sort(bySeniority).map(m=>chip(uNm(m)+' · '+t['prole_'+m.role],cur===m.id,()=>pick(m.id))));};
@@ -3061,7 +3432,7 @@ class Component extends DCLogic {
         discChips:ENG.map(e=>chip(person(e),u.discipline===e,()=>this.updProfile(u.id,{discipline:e}))),
         projChips:D.projects.map(p=>chip((mem.has(p.id)?'✓ ':'')+p.code,mem.has(p.id),()=>this.toggleMember(p.id,u.id,mem.has(p.id)))),hasProj:D.projects.length>0,
         activeLbl:u.active!==false?t.uActive:t.uDisabled,activeBg:u.active!==false?C.greenBg:C.redBg,activeFg:u.active!==false?C.green:C.red,toggleActive:()=>{if(me)return;this.updProfile(u.id,{active:u.active===false});},
-        pwOpen:s.pwFor===u.id,pwToggle:()=>this.setState({pwFor:s.pwFor===u.id?null:u.id,pwVal:''}),pwSave:()=>this.setPw(u.id,(u.full_name||'').replace('@dmc.local',''))};}):[];
+        pwOpen:s.pwFor===u.id,pwToggle:()=>this.setState({pwFor:s.pwFor===u.id?null:u.id,pwVal:''}),pwSave:()=>this.setPw(u.id,(u.full_name||'').replace(LOCAL_RE,''))};}):[];
     // Team per project: admin assigns each engineer by role; a new project starts with nobody
     const actU=allUsers.filter(u=>u.active!==false),memP=pid=>new Set((s.members||[]).filter(m=>m.project_id===pid).map(m=>m.user_id));
     const uNoTeam=show.users?D.projects.filter(p=>!actU.some(u=>(u.role==='site'||u.role==='cm')&&memP(p.id).has(u.id))).map(p=>p.code):[];
@@ -3136,7 +3507,7 @@ class Component extends DCLogic {
           return{rem:q(x.rem),remD:x.done?'—':t.daysN(x.remD),rate:x.rate==null?t.notStartedRate:q(x.rate)+t.perDay,req:x.done?'—':x.req==null?t.overduePf:q(x.req)+t.perDay,reqC:x.rate!=null&&x.req!=null&&x.req>x.rate*1.1?C.red:'#1b1a17',
             fc:x.fc,fcC:x.late?C.red:C.green,fcNote:x.done?t.k_done:x.late?t.fcLate(x.late):t.fcOk,src:x.done?'':x.site?t.remSrcSite(a.remRep.days,a.remRep.at)+(a.remRep.pending?' · '+t.remSrcPend:''):t.remSrcCalc};})(),showProd:role!=='site',remHint:t.remHint(a.pf),
         ...(()=>{const QC={ready:['#ffe1d6','#b23c1d'],open:[C.blueBg,C.blue],rejected:[C.redBg,C.red],passed:[C.greenBg,C.green],comments:[C.greenBg,C.green]},isQ=role==='qc',q=QC[a.qc]||[C.greyBg,C.grey];
-          return{qcShow:a.actual>=100||a.irs.length>0,qcStL:a.qc?t.qcSt[a.qc]:'',qcBg:q[0],qcFg:q[1],qcNoIr:!a.irs.length,qcHasHist:a.irs.length>0,
+          return{qcShow:(a.actual>=100||a.irs.length>0)&&this.feat('qc'),qcStL:a.qc?t.qcSt[a.qc]:'',qcBg:q[0],qcFg:q[1],qcNoIr:!a.irs.length,qcHasHist:a.irs.length>0,
             qcHist:a.irs.slice().reverse().map(x=>{const c=QC[x.status]||q;return{no:x.no,st:t.qcSt[x.status]||x.status,bg:c[0],fg:c[1],line:t.qcDate+': '+(x.date||'—')+' · '+t.qcRaised+' '+(x.at||'').replace('T',' ')+(x.resAt?' · '+t.qcResAt+' '+x.resAt.replace('T',' '):''),notes:x.notes||'',hasNotes:!!x.notes,res:x.res||'',hasRes:!!x.res};}),
             qcCanNew:isQ&&(a.qc==='ready'||a.qc==='rejected'),qcNewLbl:a.qc==='rejected'?t.qcReNew:t.qcNew,qcDate:s.qcDate||addD(TODAY,1),onQcDate:e=>this.setState({qcDate:e.target.value}),qcNotes:s.qcNotes||'',onQcNotes:e=>this.setState({qcNotes:e.target.value}),qcCreate:()=>this.qcCreate(a.id),
             qcCanRes:isQ&&a.qc==='open',qcOpenNo:a.ir?a.ir.no:'',qcRes:s.qcRes||'',onQcRes:e=>this.setState({qcRes:e.target.value}),qcPass:()=>this.qcResult(a.id,'passed'),qcCom:()=>this.qcResult(a.id,'comments'),qcRej:()=>this.qcResult(a.id,'rejected')};})(),
@@ -3247,7 +3618,7 @@ class Component extends DCLogic {
     const alAct=id=>{const a=s.data.activities.find(x=>x.id===id);return a?a.code:(id||'');};
     const alTxt=r=>{const o=r.old_row||{},n=r.new_row||{},k=r.kind;
       if(k==='login')return '🔑 '+t.al_login+' '+alDev(n.ua);
-      if(k==='password')return '🔐 '+t.al_pw((n.full_name||'').replace('@dmc.local',''));
+      if(k==='password')return '🔐 '+t.al_pw((n.full_name||'').replace(LOCAL_RE,''));
       if(r.tbl==='progress_updates'){const code=alAct(n.activity_id||o.activity_id);
         if(k==='insert')return '📝 '+t.al_upNew(code,n.pct,t['st_'+n.status]||n.status);
         if(k==='delete')return '🗑 '+t.al_upDel(code);
@@ -3557,7 +3928,7 @@ class Component extends DCLogic {
       const prog=s.data.updates.filter(u=>u.status==='approved'&&u.src!=='opening'&&u.reviewed&&u.reviewed.slice(0,10)>=wk0&&D.actMap[u.actId]&&(!rP||D.actMap[u.actId].pid===rP.id)).sort((a,b)=>a.reviewed<b.reviewed?1:-1);
       const lim=addD(TODAY,14),ahead=acts.filter(a=>a.actual<100&&((a.actual===0&&a.ps>=TODAY&&a.ps<=lim)||(a.pf>=TODAY&&a.pf<=lim))).sort((x,y)=>(x.actual===0?x.ps:x.pf)<(y.actual===0?y.ps:y.pf)?-1:1);
       const anyDemo=rList.some(p=>p.src==='demo');
-      const prepName=this.live()&&s.profile?(s.profile.full_name||(s.user&&s.user.email)||'').replace('@dmc.local',''):t['prole_'+(role==='site'?'planner':role)];
+      const prepName=this.live()&&s.profile?(s.profile.full_name||(s.user&&s.user.email)||'').replace(LOCAL_RE,''):t['prole_'+(role==='site'?'planner':role)];
       // table helpers: H = header cell, Cl = body cell (n = numeric, centred, LTR)
       const H=v=>({v,bg:'#145457',fg:'#fff',fw:'700',al:'start',dir:'auto',bt:'none'});
       const Cl=(v,o)=>Object.assign({v:v==null||v===''?'—':String(v),bg:'#fff',fg:'#1d1b18',fw:'400',al:'start',dir:'auto',bt:'1px solid #e4e0d8'},o||{});
@@ -3634,7 +4005,7 @@ class Component extends DCLogic {
     const me=this.chatMe(),cAll=this.chatAll(),dir=s.chatDir||[];
     const AV=['oklch(0.55 0.13 150)','oklch(0.55 0.14 250)','oklch(0.6 0.15 50)','oklch(0.52 0.15 320)','oklch(0.55 0.12 200)','oklch(0.55 0.16 28)'];
     const avC=k=>{let h=0;String(k).split('').forEach(ch=>{h=(h*31+ch.charCodeAt(0))>>>0;});return AV[h%AV.length];};
-    const cName=id=>{if(cLive){const u=dir.find(x=>x.id===id);return u?(u.full_name||'—').replace('@dmc.local',''):'—';}return person(id);};
+    const cName=id=>{if(cLive){const u=dir.find(x=>x.id===id);return u?(u.full_name||'—').replace(LOCAL_RE,''):'—';}return person(id);};
     const cSub=id=>{if(cLive){const u=dir.find(x=>x.id===id);return u?(t['prole_'+u.role]||u.role)+(u.discipline&&u.role==='site'?' · '+person(u.discipline):''):'';}return t['prole_'+(({CM:'cm',PL:'planner',PM:'pm'})[id]||'site')];};
     const cIni=id=>{if(!cLive)return id;const w=cName(id).split(/[\s._-]+/).filter(Boolean);return ((w[0]||'?')[0]+((w[1]||'')[0]||'')).toUpperCase();};
     const fmtT=ms=>{const d=new Date(ms);return p2(d.getHours())+':'+p2(d.getMinutes());},dayOf=ms=>fmtMs(ms).slice(0,10);
@@ -3687,12 +4058,92 @@ class Component extends DCLogic {
             to:t.wrToLine(r.sent_to.map(k=>t['wrTo_'+k]).join('، ')),when:fmtMs(Date.parse(r.created_at)),note:r.note,hasNote:!!r.note,dl:()=>this.wrDownload(r.id)};}),
         pdf:()=>this.pdfCurrent()};})();
     const live=this.live(),host=(()=>{try{return new URL(s.connUrl).host;}catch(e){return '';}})(),prof=s.profile;
-    const liveVals={isDemo:!live,isLive:live,wide:s.wide,notWide:!s.wide,showRoleBar:this.canSwitch()&&!s.wide,showSideRoles:this.canSwitch(),
+    // company + subscription (db/38): banner for read-only / trial / ending soon
+    const coBar=(()=>{const c=s.co;if(!live||!c||s.auth!=='ready')return{show:false};const adm=!!(prof&&prof.role==='admin');
+      const left=c.ends_at?Math.round((new Date(c.ends_at+'T00:00')-new Date(TODAY+'T00:00'))/864e5):null;
+      if(c.writable===false)return{show:true,bg:'oklch(0.93 0.05 28)',fg:'oklch(0.38 0.15 28)',txt:t.coROBar};
+      if(adm&&left!=null&&left<0)return{show:true,bg:'#ffe1d6',fg:'#b23c1d',txt:t.coGrace((c.grace_days||0)+left)};
+      if(adm&&c.sub_status==='trial'&&left!=null)return{show:true,bg:'#ffe1d6',fg:'#b23c1d',txt:t.coTrial(left)};
+      if(adm&&left!=null&&left<=14)return{show:true,bg:'#ffe1d6',fg:'#b23c1d',txt:t.coEnds(left)};return{show:false};})();
+    // platform admin: companies + subscriptions (manual billing)
+    const pfE=s.pfE||{},pfN=s.pfN||{},pfC=this.pfCur(),pfPl=(s.pfPlans||[]);
+    const pfAll=(s.pfRows||[]).filter(c=>c.code!=='injaz'),pfToday=new Date().toISOString().slice(0,10),pfIn14=new Date(Date.now()+14*864e5).toISOString().slice(0,10);
+    const PFF={all:c=>true,paid:c=>c.writable&&c.sub_status==='active',trial:c=>c.writable&&c.sub_status==='trial',ending:c=>c.writable&&!!c.ends_at&&c.ends_at<=pfIn14,ro:c=>!c.writable||c.status==='suspended'};
+    const pfF=PFF[s.pfF]?s.pfF:'all',pfList=(s.pfRows||[]).filter(c=>pfF==='all'||(c.code!=='injaz'&&PFF[pfF](c)));
+    const pfTiles=[['all','#1b1a17'],['paid','#1e6b34'],['trial','#145457'],['ending','#b4500a'],['ro','#a32020']].map(([k,fg])=>({n:pfAll.filter(PFF[k]).length,label:t.pfTile[k],fg,
+      bg:pfF===k?'#eef6f6':'#fff',bd:pfF===k?'#0f3d3e':'#e2ded6',onClick:()=>this.setState({pfF:k})}));
+    const pfV={show:live&&!!(s.co&&s.co.platform_admin),tiles:pfTiles,empty:!s.pfBusy&&!!s.pfOpen&&!pfList.length,open:!!s.pfOpen,busy:!!s.pfBusy,err:s.pfErr||'',hasErr:!!s.pfErr,load:()=>this.pfLoad(),btn:s.pfOpen?t.al_refresh:t.al_show,
+      nCode:pfN.code||'',nName:pfN.name||'',nNameAr:pfN.nameAr||'',onNCode:e=>this.setState({pfN:Object.assign({},pfN,{code:e.target.value})}),
+      onNName:e=>this.setState({pfN:Object.assign({},pfN,{name:e.target.value})}),onNNameAr:e=>this.setState({pfN:Object.assign({},pfN,{nameAr:e.target.value})}),
+      create:()=>this.pfCreate(),createLbl:s.pfBusy?t.wait:t.pfCreate,
+      rows:pfList.map(c=>{const pl=pfPl.find(x=>x.code===c.plan)||{},lim=(n,m)=>n+(m!=null?' / '+m:'');
+        return{key:c.id,name:c.name+(c.name_ar&&c.name_ar!==c.name?' · '+c.name_ar:''),code:c.code,plan:(s.lang==='ar'?pl.name_ar:pl.name)||c.plan||'—',
+          st:(c.status==='suspended'?t.pfCoSusp:(t.pfSt[c.sub_status]||c.sub_status||'—')),ends:c.ends_at||t.pfOpenEnd,
+          use:t.pfUse(lim(c.users,pl.max_users),lim(c.projects,pl.max_projects),lim(c.activities,pl.max_activities)),
+          owner:(c.owner_email||'').replace(LOCAL_RE,'')||t.pfNoAdmin,stBg:c.writable?'#e5f4e4':'#fbebeb',stFg:c.writable?'#1e6b34':'#a32020',
+          bd:s.pfSel===c.id?'#0f3d3e':'#ece7dc',onClick:()=>this.pfPick(c)};}),
+      ed:!!pfC,edName:pfC?pfC.name+' ('+pfC.code+')':'',edLogin:pfC?t.pfLogin(pfC.code):'',
+      plans:pfPl.filter(x=>x.active||x.code===pfE.plan).map(x=>{const c=chip((s.lang==='ar'?x.name_ar:x.name)||x.code,pfE.plan===x.code,()=>this.pfSet('plan',x.code));
+        c.sub=t.pfLim(x.max_users,x.max_projects,x.max_activities);return c;}),
+      sts:['trial','active','past_due','cancelled'].map(k=>chip(t.pfSt[k],pfE.status===k,()=>this.pfSet('status',k))),
+      ends:pfE.ends||'',onEnds:e=>this.pfSet('ends',e.target.value),note:pfE.note||'',onNote:e=>this.pfSet('note',e.target.value),saveSub:()=>this.pfSaveSub(),
+      coSts:[['active',t.pfCoActive],['suspended',t.pfCoSusp]].map(([k,l])=>chip(l,(pfC&&pfC.status)===k,()=>this.pfSaveCo(k))),
+      amt:pfE.amt||'',onAmt:e=>this.pfSet('amt',e.target.value),to:pfE.to||'',onTo:e=>this.pfSet('to',e.target.value),ref:pfE.ref||'',onRef:e=>this.pfSet('ref',e.target.value),
+      meths:[['bank',t.pfMeth.bank],['cash',t.pfMeth.cash],['cheque',t.pfMeth.cheque]].map(([k,l])=>chip(l,(pfE.method||'bank')===k,()=>this.pfSet('method',k))),pay:()=>this.pfPay(),
+      aUser:pfE.aUser||'',onAUser:e=>this.pfSet('aUser',e.target.value),aName:pfE.aName||'',onAName:e=>this.pfSet('aName',e.target.value),
+      aPw:pfE.aPw||'',onAPw:e=>this.pfSet('aPw',e.target.value),mkAdmin:()=>this.pfAdmin(),aMail:pfE.aMail||'',onAMail:e=>this.pfSet('aMail',e.target.value),genPw:()=>this.pfSet('aPw',this.genPw()),hasShow:!!pfE.aShow,aShow:pfE.aShow||''};
+    // subscription (db/40): my plan, usage, locked features, plans, pay by transfer; platform: trial + payment requests
+    const isArS=s.lang==='ar',fmtN=n=>Number(n||0).toLocaleString(isArS?'ar-EG':'en-US'),money=n=>n==null?'—':fmtN(n)+(isArS?' ج':' EGP');
+    const sbS=s.sub||{},sbE=s.sbE||{},sbPer=sbE.period||'month',coS=s.co||{},sbPlans=sbS.plans||[];
+    const featsOf=p=>{const f=p.features||{},x=t.fx;return [x.users(p.max_users),x.projects(p.max_projects),x.acts(p.max_activities),x.flow,x.dash].concat(f.report?[x.report]:[]).concat(f.p6?[x.p6]:[]).concat(f.qc?[x.qc]:[]).concat(p.code==='enterprise'?[x.train,x.support]:[]).map(txt=>({txt}));};
+    const priceOf=p=>sbPer==='year'?(p.price_year!=null?p.price_year:(p.price_month!=null?p.price_month*10:null)):p.price_month;
+    const sbLeft=coS.ends_at?Math.round((new Date(coS.ends_at+'T00:00')-new Date(TODAY+'T00:00'))/864e5):null,sbRO=coS.writable===false,sbTrial=coS.sub_status==='trial';
+    const useRow=(label,n,m,k)=>({label,txt:m==null?fmtN(n)+' · '+t.subNoLim:fmtN(n)+' / '+fmtN(m),w:(m==null?0:Math.min(100,Math.round((n||0)/m*100)))+'%',c:m!=null&&(n||0)>=m?'#e85d3c':'#145457',full:m!=null&&(n||0)>=m,k});
+    const sbUse=[useRow(t.subUsers,coS.users,coS.max_users,'users'),useRow(t.subProjects,coS.projects,coS.max_projects,'projects'),useRow(t.subActs,coS.activities,coS.max_activities,'activities')],sbFull=sbUse.find(u=>u.full);
+    const sbPick=code=>()=>this.setState({sbE:Object.assign({},sbE,{plan:code,period:sbPer})}),sbCurRank=(sbPlans.find(p=>p.code===coS.plan)||{}).sort||0,sbPay=sbPlans.find(p=>p.code===sbE.plan);
+    const sbPend=(sbS.reqs||[]).filter(r=>r.status==='pending'),reqC=st=>st==='approved'?['#e5f4e4','#1e6b34']:st==='rejected'?['#fbebeb','#a32020']:['#fff4d6','#7a5200'];
+    const sbV={load:()=>this.subLoad(),plan:this.planNm(coS.plan),st:sbRO?t.pfTile.ro:(t.pfSt[coS.sub_status]||''),stBg:sbRO?'#fbebeb':sbTrial?'#ffe1d6':'#e5f4e4',stFg:sbRO?'#a32020':sbTrial?'#b23c1d':'#1e6b34',
+      left:!coS.ends_at?t.subOpen:sbLeft<0?t.subExpired(coS.ends_at):sbTrial?t.subLeftTrial(sbLeft,coS.ends_at):t.subLeft(sbLeft,coS.ends_at),
+      hasPend:sbPend.length>0,pendTxt:t.subPend(sbPend.length),use:sbUse,hasWarn:!!sbFull,warn:sbFull?t.subWarn(sbFull.k):'',
+      hasLocked:['report','p6','qc'].some(k=>!(coS.features||{})[k]),locked:['report','p6','qc'].filter(k=>!(coS.features||{})[k]).map(k=>({name:t.featName[k],from:t.subFromPlan(this.planNm(FEAT_PLAN[k])),btn:t.subUpTo(this.planNm(FEAT_PLAN[k])),pick:sbPick(FEAT_PLAN[k])})),
+      pers:[['month',t.subMonth],['year',t.subYear]].map(([k,l])=>({label:l,onClick:()=>this.sbSet('period',k),bg:sbPer===k?'#145457':'transparent',fg:sbPer===k?'#fff':'#1b1a17'})),
+      cards:sbPlans.map(p=>{const isCur=p.code===coS.plan,nm=(isArS?p.name_ar:p.name)||p.code,sel=sbE.plan===p.code;
+        const small=[['users',coS.users,p.max_users],['projects',coS.projects,p.max_projects],['activities',coS.activities,p.max_activities]].find(([k,n,m])=>m!=null&&(n||0)>m);
+        const block=small?t.subTooSmall(nm,small[0],small[1],small[2]):p.price_from?t.subContact:'';
+        return{name:nm,isCur,from:p.price_from?t.subFrom:'',price:money(priceOf(p)),per:sbPer==='year'?t.subPerY:t.subPerM,feats:featsOf(p),bg:isCur?'#eef6f6':'#fff',bd:sel?'#e85d3c':isCur?'#145457':'#e2ded6',
+          btn:small?t.subTooSmallBtn:p.price_from?t.subContactBtn:isCur&&!sbTrial?t.subRenew:(p.sort>sbCurRank?t.subUpTo(nm):t.subPick),btnBg:block?'#fff':sel?'#e85d3c':'#145457',btnFg:block?'#5f5a52':'#fff',btnBd:block?'1px solid #cfc9bf':'none',
+          pick:block?()=>{this.setState({sbE:{period:sbPer}});this.toast(block);}:sbPick(p.code)};}),
+      payOpen:!!sbPay,payPlan:sbPay?this.planNm(sbPay.code)+' · '+t.subPerName[sbPer]:'',payAmt:sbPay?money(priceOf(sbPay))+' '+(sbPer==='year'?t.subPerY:t.subPerM):'',
+      bank:(PAY_INFO[s.lang]||[]).map(([k,v])=>({k,v})),noBank:!(PAY_INFO[s.lang]||[]).length,ref:sbE.ref||'',onRef:e=>this.sbSet('ref',e.target.value),note:sbE.note||'',onNote:e=>this.sbSet('note',e.target.value),
+      fileLbl:sbE.file?t.subFileOk(sbE.file):t.subFile,onFile:e=>{const f=e.target.files&&e.target.files[0];this._sbFile=f||null;this.sbSet('file',f?f.name:'');},
+      send:()=>this.subPay(),sendLbl:s.sbBusy?t.wait:t.subSend,cancel:()=>{this._sbFile=null;this.setState({sbE:{period:sbPer}});},
+      hasReqs:(sbS.reqs||[]).length>0,reqs:(sbS.reqs||[]).map(r=>{const c=reqC(r.status);return{txt:this.planNm(r.plan)+' · '+(t.subPerName[r.period]||r.period)+' · '+money(r.amount)+' · '+String(r.created_at||'').slice(0,10),st:t.subReqSt[r.status]||r.status,bg:c[0],fg:c[1],hasReply:!!r.reply,reply:r.reply||''};}),
+      hasPays:(sbS.pays||[]).length>0,pays:(sbS.pays||[]).map(p=>({txt:money(p.amount)+' · '+p.paid_at+(p.period_to?' → '+p.period_to:'')+(p.reference?' · '+p.reference:'')}))};
+    const pfr={hasTr:(s.pfTr||[]).length>0,tr:(s.pfTr||[]).map(x=>({co:x.company_name,who:x.contact_name+' · '+String(x.created_at||'').slice(0,16).replace('T',' '),contact:[x.email,x.contact].filter(Boolean).join(' · '),st:t.pfTrSt[x.status]||x.status,isNew:x.status==='new',
+        wa:this.waLink(x.contact,x.company_name),hasWa:!!this.waLink(x.contact,x.company_name),canQ:!!x.email,
+        code:(s.pfTrCode||{})[x.id]!=null?s.pfTrCode[x.id]:this.trCode(x),onCode:e=>this.setState({pfTrCode:Object.assign({},s.pfTrCode||{},{[x.id]:e.target.value})}),quick:()=>this.pfTrQuick(x),
+        hasDup:!!(x.dup_user||x.dup_req>0||x.dup_company),dup:[x.dup_user?t.pfDupUser:'',x.dup_req>0?t.pfDupReq(x.dup_req):'',x.dup_company?t.pfDupCo:''].filter(Boolean).join(' · '),
+        hasShow:!!(s.pfTrShow||{})[x.id],show:(s.pfTrShow||{})[x.id]||'',
+        bg:x.status==='new'?'#ffe1d6':'#f4f1ea',fg:x.status==='new'?'#b23c1d':'#5f5a52',make:()=>this.pfTrMake(x),done:()=>this.pfTrial(x,'done'),no:()=>this.pfTrial(x,'rejected')})),
+      hasPr:(s.pfPr||[]).length>0,pr:(s.pfPr||[]).map(x=>{const c=reqC(x.status);return{co:x.company_name+' ('+x.company_code+')',what:this.planNm(x.plan)+' · '+(t.subPerName[x.period]||x.period)+' · '+money(x.amount),
+        ref:[x.reference,x.note,String(x.created_at||'').slice(0,10)].filter(Boolean).join(' · '),st:t.subReqSt[x.status]||x.status,bg:c[0],fg:c[1],isNew:x.status==='pending',hasRc:!!x.receipt_path,rc:()=>this.pfReceipt(x),
+        reply:(s.pfRep||{})[x.id]||'',onReply:e=>this.setState({pfRep:Object.assign({},s.pfRep||{},{[x.id]:e.target.value})}),ok:()=>this.pfPayDecide(x,true),no:()=>this.pfPayDecide(x,false)};})};
+    const lockV={show:!!lockK&&!skel,title:lockK?t.featName[lockK]:'',help:lockK?(isAdm?t.lockHelpAdm:t.lockHelp)(this.planNm(FEAT_PLAN[lockK])):'',canUp:!!isAdm&&!!(s.co&&s.co.code),
+      go:()=>{this.setState({sbE:{plan:FEAT_PLAN[lockK],period:'month'}});setTab('sub')();}};
+    const mf=s.mfa||{},mfNew=mf.step==='enroll';
+    const mfaV={gate:pfOnly&&!(s.co&&s.co.platform_admin),ok:!(pfOnly&&!(s.co&&s.co.platform_admin)),title:mfNew?t.mfaTitleNew:t.mfaTitle,help:mf.step==='wait'?t.wait:mfNew?t.mfaHelpNew:t.mfaHelp,
+      hasQr:mfNew&&!!mf.qr,qr:mf.qr||'',secret:mf.secret||'',code:mf.code||'',onCode:e=>this.setState({mfa:Object.assign({},this.state.mfa||{},{code:e.target.value,err:''})}),
+      hasErr:!!mf.err,err:mf.err||'',btn:mf.busy?t.wait:mfNew?t.mfaBtnNew:t.mfaBtn,verify:()=>this.mfaVerify()};
+    const cp=s.cpw||{},cpSet=o=>this.setState({cpw:Object.assign({},this.state.cpw||{},o,{err:''})});
+    const cpwV={open:!!cp.open,caret:cp.open?'▴':'▾',toggle:()=>this.setState({cpw:{open:!cp.open}}),cur:cp.cur||'',nw:cp.nw||'',nw2:cp.nw2||'',
+      onCur:e=>cpSet({cur:e.target.value}),onNw:e=>cpSet({nw:e.target.value}),onNw2:e=>cpSet({nw2:e.target.value}),hasErr:!!cp.err,err:cp.err||'',btn:cp.busy?t.wait:t.cpwSave,save:()=>this.chgPw()};
+    const mp=s.mustPw||{},mpw={on:live&&!!mp.on,nw:mp.nw||'',nw2:mp.nw2||'',onNw:e=>this.setState({mustPw:Object.assign({},this.state.mustPw||{},{nw:e.target.value})}),onNw2:e=>this.setState({mustPw:Object.assign({},this.state.mustPw||{},{nw2:e.target.value})}),hasErr:!!mp.err,err:mp.err||'',save:()=>this.mustPwSave(),btn:mp.busy?t.wait:t.mpwSave};
+    const liveVals={mpw,coBar,sbV,pfr,lockV,p6On:this.feat('p6'),p6Lock:!this.feat('p6'),p6LockTx:t.p6Lock(this.planNm('pro')),pfm:pfV,mfa:mfaV,cpw:cpwV,isDemo:!live,isLive:live,wide:s.wide,notWide:!s.wide,showRoleBar:this.canSwitch()&&!s.wide,showSideRoles:this.canSwitch(),
       showLogin:live&&s.auth!=='ready',authChecking:live&&s.auth==='checking',authForm:live&&s.auth==='signedOut',
       loginEmail:s.loginEmail,loginPw:s.loginPw,onLoginEmail:e=>this.setState({loginEmail:e.target.value}),onLoginPw:e=>this.setState({loginPw:e.target.value}),
       signIn:()=>this.signIn(),signUp:()=>this.signUp(),openDemo:()=>this.openDemo(),hasLoginErr:!!s.loginErr,loginErr:s.loginErr,signInLbl:s.loginBusy?t.wait:t.signIn,
       host,liveBar:t.liveBar(host,s.syncing?t.syncing:(s.lastSync?t.syncedAt(s.lastSync.slice(11)):'')),pwVal:s.pwVal,onPwVal:e=>this.setState({pwVal:e.target.value}),pwBtn:s.pwBusy?t.wait:t.pwSave,offBar:{show:live&&s.auth==='ready'&&(s.offline||s.obN>0),bg:s.offline?'#3d3933':'#ffe1d6',fg:s.offline?'#fff':'#5b4614',txt:s.offline?t.offBar(s.obN):t.offWait(s.obN),canSend:!s.offline&&s.obN>0,send:()=>this.flushOutbox()},hasLoadErr:live&&!!s.loadErr,loadErr:s.loadErr,
-      userLine:prof&&s.user?(s.user.email+' · '+t['prole_'+prof.role]+(prof.discipline?' · '+person(prof.discipline):'')):t.demoUser,
+      userLine:prof&&s.user?((s.co&&s.co.name?s.co.name+' · ':'')+s.user.email+' · '+t['prole_'+prof.role]+(prof.discipline?' · '+person(prof.discipline):'')):t.demoUser,
       connStatus:live?t.connLive(host):t.connDemo,connUrl:s.connUrl,connKey:s.connKey,onConnUrl:e=>this.setState({connUrl:e.target.value}),onConnKey:e=>this.setState({connKey:e.target.value}),
       connEditable:!connCfg().fromFile,connFromFile:!!connCfg().fromFile,connect:()=>this.connect(),disconnect:()=>this.disconnect(),signOut:()=>this.signOut(),isSignedIn:live&&s.auth==='ready',
       isAdmin:!!(live&&prof&&prof.role==='admin'),loadDemoDb:()=>this.loadDemoToDb(),removeDemoDb:()=>this.removeDemoFromDb(),
@@ -3864,10 +4315,10 @@ class Component extends DCLogic {
         canMic:!!(typeof window!=='undefined'&&(window.SpeechRecognition||window.webkitSpeechRecognition)),micOn:!!s.botMic,micBg:s.botMic?'#e85d3c':'#3a4260',micFg:s.botMic?'#fff':'#e8e9f1',micIcon:ico('mic',s.botMic?'#ffffff':'#e8e9f1'),mic:()=>this.botListen(ask),ph:s.botMic?t.botListening:t.botPh,
         onTxt:e=>this.setState({botTxt:e.target.value}),send:()=>ask(s.botTxt),onKey:e=>{if(e.key==='Enter'){e.preventDefault();ask(e.target.value);}},
         open:()=>{this.aiWarm();this.setState({botOpen:true,chatOpen:false,notifOpen:false,settings:false},()=>setTimeout(scr,30));},close:()=>{try{window.speechSynthesis&&window.speechSynthesis.cancel();}catch(e){}this.ttsStop();if(this._rec)try{this._rec.abort();}catch(e){}this.setState({botOpen:false});},clear:()=>this.setState({botMsgs:[]}),
-        fab:!s.botOpen&&!s.chatOpen&&!s.report&&!s.notifOpen,fabB:s.wide?'22px':'84px',icon:ico('bot','#ffffff')};
+        fab:!s.botOpen&&!s.chatOpen&&!s.report&&!s.notifOpen&&!this.pfOnly()&&this.feat('assistant'),fabB:s.wide?'22px':'84px',icon:ico('bot','#ffffff')};
     }
     return{bot,...liveVals,qcV,qcIcon:ico('qc','#0f3d3e'),canPw,usersList,uTree,uViews,uTreeOn:show.users&&s.uView==='tree',uListOn:s.uView!=='tree'&&s.uView!=='proj',uProjOn:show.users&&s.uView==='proj',uProj,uNoTeam,uNoTeamOn:show.users&&uNoTeam.length>0,uNoTeamTxt:t.uNoTeam(uNoTeam.length),uNoTeamCodes:uNoTeam.join(', '),uNoTeamGo:()=>this.setState({uView:'proj'}),edV,usersEmpty:show.users&&!usersList.length,uStats,uq:s.uq,onUq:e=>this.setState({uq:e.target.value}),nuOpen:s.nuOpen,nuBtn:s.nuOpen?t.nuClose:t.nuOpen,toggleNu:()=>this.setState({nuOpen:!s.nuOpen}),nuV,permHead,permCells,
-      db,ch,chatOpen:s.chatOpen,chatUnread,chatHasUnread:chatUnread>0,openChat:()=>{this.setState({chatOpen:true,settings:false});if(this.live())this.reloadChat();},
+      db,ch,chatBtnOn:!this.pfOnly(),chatOpen:s.chatOpen,chatUnread,chatHasUnread:chatUnread>0,openChat:()=>{this.setState({chatOpen:true,settings:false});if(this.live())this.reloadChat();},
       photoNote:live?t.photoNoteLive:t.photoNote,retTitle:d.retBy?t.returnedBy(d.retBy):t.returnedNote,importJson:e=>this.importJson(e),t,dir:L==='ar'?'rtl':'ltr',lang:L,today:TODAY,roles,tabs,show,toast:s.toast,hasToast:!!s.toast,
       showPushAsk:live&&s.auth==='ready'&&s.push==='off'&&!s.pushAskHidden&&!s.settings,pushIsOn:s.push==='on',pushIsIOS:s.push==='ios',pushCanOn:s.push==='off'||s.push==='',
       pushStatus:({on:t.pushStOn,off:t.pushStOff,busy:t.pushStBusy,denied:t.pushStDenied,unsupported:t.pushStUnsup,ios:t.pushStIOS})[s.push]||t.pushStOff,
@@ -3875,7 +4326,7 @@ class Component extends DCLogic {
       pushEnable:()=>this.pushEnable(),pushDisable:()=>this.pushDisable(),pushTest:()=>this.pushTest(),pushDismiss:()=>this.pushDismiss(),
       settingsOpen:s.settings,openSettings:()=>{this.setState({settings:true,resetArm:false});this.pushCheck();},closeSettings:()=>this.setState({settings:false}),
       toggleLang:()=>this.set({lang:L==='en'?'ar':'en'}),refresh:()=>window.location.reload(),langChips:[chip('English',L==='en',()=>this.set({lang:'en'})),chip('العربية',L==='ar',()=>this.set({lang:'ar'}))],
-      engChips,q:s.q,onSearch:e=>this.setState({q:e.target.value}),sProjChips,tiles,myRem,hasRem:myRem.length>0,noRem:!myRem.length,remN:myRem.length>9?'9+':String(myRem.length),hasBell:role==='site',notifOpen:!!s.notifOpen&&role==='site',bellBg:s.notifOpen?'rgba(255,122,89,.25)':'transparent',bellBd:myRem.length?'#ff7a59':'#4f8a8b',toggleNotif:()=>this.setState({notifOpen:!s.notifOpen,chatOpen:false,settings:false}),closeNotif:()=>this.setState({notifOpen:false}),dismissAll:()=>this.dismissReminders(remIds),filterOn:s.sFilter!=='all',clearFilter:()=>this.setState({sFilter:'all'}),
+      engChips,q:s.q,onSearch:e=>this.setState({q:e.target.value}),sProjChips,tiles,myRem,hasRem:myRem.length>0,noRem:!myRem.length,remN:myRem.length>9?'9+':String(myRem.length),hasBell:role==='site'&&!pfOnly,notifOpen:!!s.notifOpen&&role==='site',bellBg:s.notifOpen?'rgba(255,122,89,.25)':'transparent',bellBd:myRem.length?'#ff7a59':'#4f8a8b',toggleNotif:()=>this.setState({notifOpen:!s.notifOpen,chatOpen:false,settings:false}),closeNotif:()=>this.setState({notifOpen:false}),dismissAll:()=>this.dismissReminders(remIds),filterOn:s.sFilter!=='all',clearFilter:()=>this.setState({sFilter:'all'}),
       siteCountTxt:t.siteCount(siteList.length,mine.length),siteSecs:(()=>{// no separate "this week" section (Ahmed 2026-10-31: execution priority can change) — everything goes under WBS
         const wkL=[],rest=siteList,cw=a=>Object.assign(card(a,s.bulk),{hasWk:true,wkTxt:a.updW?t.wkDone:'⏳ '+t.wkTodo,wkC:a.updW?C.green:C.red});
         const H={ind:'16px',gap:'8px',mg:'4px 16px 0',pd:'10px 12px',fs:'15px',caret:'',cur:'default',toggle:()=>{}};

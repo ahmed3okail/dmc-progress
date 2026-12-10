@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>باقات إنجاز</title>
+<link rel="icon" href="injaz-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f1ea;font-family:'Cairo',system-ui,sans-serif;color:#1b1a17}
+a{color:#145457}
+header{background:#0f3d3e;color:#fff;padding:14px 20px;display:flex;align-items:center;gap:12px}
+header .brand{display:flex;align-items:center;gap:10px;flex:1;font-weight:800;font-size:20px}
+header a.login{color:#fff;text-decoration:none;font-weight:600;padding:10px 16px;border:1px solid rgba(255,255,255,.35);border-radius:10px}
+main{max-width:1120px;margin:0 auto;padding:36px 16px 56px;display:flex;flex-direction:column;gap:26px}
+h1{margin:0;font-size:clamp(26px,5vw,38px);font-weight:800;color:#0f3d3e;text-align:center}
+.lead{margin:6px 0 0;font-size:16px;color:#5f5a52;text-align:center}
+.toggle{align-self:center;display:flex;gap:4px;background:#fff;border:1px solid #e2ded6;border-radius:999px;padding:4px}
+.toggle button{min-height:44px;padding:0 20px;border-radius:999px;border:none;font:inherit;font-weight:700;background:transparent;color:#1b1a17;cursor:pointer}
+.toggle button[aria-pressed="true"]{background:#145457;color:#fff}
+.toggle .save{font-size:12px;background:#ffe1d6;color:#b23c1d;border-radius:999px;padding:2px 8px;margin-inline-start:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;align-items:stretch}
+.card{background:#fff;border:1px solid #e2ded6;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px;position:relative}
+.card.hot{background:#0f3d3e;color:#fff;border:none;box-shadow:0 14px 32px rgba(15,61,62,.25)}
+.card .badge{position:absolute;top:-13px;inset-inline-start:22px;background:#ff7a59;color:#1b1a17;font-weight:700;font-size:13px;border-radius:999px;padding:4px 12px}
+.card h2{margin:0;font-size:20px;font-weight:800}
+.card .sub{font-size:14px;color:#5f5a52}.card.hot .sub{color:#cde3e3}
+.price b{font-size:32px;font-weight:800;color:#0f3d3e}.card.hot .price b{color:#fff}
+.price span{color:#5f5a52;font-size:14px}.card.hot .price span{color:#cde3e3}
+.btn{min-height:46px;display:grid;place-items:center;border-radius:12px;border:1.5px solid #145457;color:#145457;font-weight:700;text-decoration:none;background:#fff;font:inherit;font-weight:700;cursor:pointer}
+.card.hot .btn{background:#ff7a59;border-color:#ff7a59;color:#1b1a17;font-weight:800}
+.btn.trial{background:#145457;color:#fff}
+.note{font-size:13px;margin-top:-4px;color:#5f5a52}.card.hot .note{color:#cde3e3}.note.ok{color:#1e6b34}
+ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px;font-size:15px}
+section.box{background:#fff;border:1px solid #e2ded6;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px}
+section.box h2{margin:0;font-size:22px;font-weight:800}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:620px}
+th,td{padding:11px;text-align:center}thead tr{background:#f4f1ea}tbody tr{border-top:1px solid #ece7dc}
+th[scope=row],thead th:first-child{text-align:start}
+.no{color:#8f887c}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;align-items:end}
+label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
+input{min-height:46px;border:1px solid #cfc9bf;border-radius:10px;padding:0 12px;font:inherit;background:#fff}
+#msg{grid-column:1/-1;font-size:14.5px;min-height:1.2em}
+.vat{font-size:13px;color:#5f5a52;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="injaz-mark.svg" alt="" width="34" height="34"> إنجاز</div>
+  <a class="login" href="injaz.dc.html">تسجيل الدخول</a>
+</header>
+<main>
+  <div>
+    <h1>اختار الباقة اللي تناسب شركتك</h1>
+    <p class="lead">جرّب الباقة الأساسية مجاناً ١٤ يوم، من غير بطاقة. والباقات الأعلى تقدر تشترك فيها في أي وقت.</p>
+  </div>
+  <div class="toggle" role="group" aria-label="مدة الاشتراك">
+    <button type="button" id="bm" aria-pressed="true">شهري</button>
+    <button type="button" id="by" aria-pressed="false">سنوي <span class="save">شهرين مجاناً</span></button>
+  </div>
+  <div class="grid" id="cards"></div>
+  <div class="vat">الأسعار بالجنيه المصري وقبل ضريبة القيمة المضافة ١٤٪.</div>
+  <section class="box">
+    <h2>قارن بين الباقات</h2>
+    <div style="overflow-x:auto"><table id="cmp"></table></div>
+  </section>
+  <section class="box" id="trial">
+    <div><h2>اطلب تجربة مجانية</h2><p style="margin:4px 0 0;color:#5f5a52;font-size:14.5px">تجربة الباقة الأساسية ١٤ يوم. هنراجع الطلب ونبعتلك بيانات الدخول على الإيميل في نفس اليوم.</p></div>
+    <form id="f" novalidate>
+      <label>اسم الشركة<input name="co" required maxlength="120" autocomplete="organization"></label>
+      <label>اسم المسؤول<input name="nm" required maxlength="120" autocomplete="name"></label>
+      <label>الإيميل (هيوصلك عليه اسم المستخدم وكلمة السر)<input name="em" type="email" required maxlength="160" dir="ltr" autocomplete="email"></label>
+      <label>الموبايل أو واتساب (اختياري)<input name="ph" type="tel" maxlength="40" dir="ltr" autocomplete="tel"></label>
+      <button class="btn trial" type="submit" id="send">ابعت الطلب</button>
+      <div id="msg" role="status" aria-live="polite"></div>
+    </form>
+  </section>
+</main>
+<script>
+(function(){
+  var cfg=window.DMC_CONFIG||{};
+  // fallback = the prices agreed on 2026-12-09 (db/40); replaced by the plans table when it loads
+  var PLANS=[
+    {code:'basic',name_ar:'أساسية',price_month:3500,price_year:35000,max_users:5,max_projects:1,max_activities:2000,features:{report:false,p6:false,qc:false}},
+    {code:'advanced',name_ar:'متقدمة',price_month:8500,price_year:85000,max_users:25,max_projects:3,max_activities:10000,features:{report:true,p6:false,qc:false}},
+    {code:'pro',name_ar:'احترافية',price_month:18000,price_year:180000,max_users:100,max_projects:15,max_activities:50000,features:{report:true,p6:true,qc:true}},
+    {code:'enterprise',name_ar:'مؤسسات',price_month:35000,price_year:350000,price_from:true,max_users:null,max_projects:null,max_activities:null,features:{report:true,p6:true,qc:true}}];
+  var SUB={basic:'أقل باقة: لمكتب صغير أو مشروع واحد.',advanced:'لشركة بتتابع أكتر من مشروع بفريق كامل.',pro:'لشركة عندها كذا مشروع شغالين مع بعض.',enterprise:'للشركات الكبيرة اللي محتاجة كل حاجة مفتوحة.'};
+  var yearly=false;
+  var n=function(x){return Number(x).toLocaleString('ar-EG');};
+  var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+  function feats(p){var f=p.features||{},o=[];
+    o.push(p.max_users==null?'مستخدمين من غير حد':'حتى '+n(p.max_users)+' مستخدم');
+    o.push(p.max_projects==null?'مشاريع من غير حد':p.max_projects===1?'مشروع واحد':'حتى '+n(p.max_projects)+' مشاريع');
+    o.push(p.max_activities==null?'أنشطة من غير حد':'حتى '+n(p.max_activities)+' نشاط');
+    o.push('دورة التحديث والاعتماد كاملة');o.push('لوحة المتابعة ومنحنى S');
+    if(f.report)o.push('التقرير الأسبوعي PDF');if(f.p6)o.push('استيراد وتصدير ملفات P6');if(f.qc)o.push('الجودة والاستلامات QC');
+    if(p.code==='enterprise'){o.push('تدريب للفريق');o.push('دعم مباشر');}return o;}
+  function render(){
+    var h='';PLANS.forEach(function(p){var hot=p.code==='pro',pr=yearly?(p.price_year!=null?p.price_year:p.price_month*10):p.price_month;
+      h+='<div class="card'+(hot?' hot':'')+'">'+(hot?'<div class="badge">الأكثر طلباً</div>':'')+'<h2>'+esc(p.name_ar||p.code)+'</h2><div class="sub">'+esc(SUB[p.code]||'')+'</div>'
+        +'<div class="price">'+(p.price_from?'<span>تبدأ من</span> ':'')+'<b>'+(pr==null?'—':n(pr)+' ج')+'</b> <span>'+(yearly?'/ سنة':'/ شهر')+'</span></div>'
+        +(p.code==='basic'?'<a class="btn trial" href="#trial">ابدأ التجربة المجانية</a><div class="note ok">✓ ١٤ يوم مجاناً، من غير بطاقة.</div>'
+          :'<a class="btn" href="injaz.dc.html">'+(p.code==='enterprise'?'كلّمنا':'اشترك الآن')+'</a><div class="note">🔒 مميزاتها بتظهر في التجربة مقفولة، وتتفتح لما تشترك.</div>')
+        +'<ul>'+feats(p).map(function(x){return '<li>✓ '+esc(x)+'</li>';}).join('')+'</ul></div>';});
+    document.getElementById('cards').innerHTML=h;
+    var rows=[['المستخدمين',function(p){return p.max_users==null?'من غير حد':n(p.max_users);}],['المشاريع',function(p){return p.max_projects==null?'من غير حد':n(p.max_projects);}],
+      ['الأنشطة',function(p){return p.max_activities==null?'من غير حد':n(p.max_activities);}],['التقرير الأسبوعي PDF','report'],['ملفات P6','p6'],['الجودة QC','qc']];
+    var t='<thead><tr><th scope="col">الميزة</th>'+PLANS.map(function(p){return '<th scope="col">'+esc(p.name_ar||p.code)+'</th>';}).join('')+'</tr></thead><tbody>';
+    rows.forEach(function(r){t+='<tr><th scope="row">'+r[0]+'</th>'+PLANS.map(function(p){if(typeof r[1]==='function')return '<td>'+r[1](p)+'</td>';
+      return (p.features||{})[r[1]]?'<td>✓</td>':'<td class="no">—</td>';}).join('')+'</tr>';});
+    document.getElementById('cmp').innerHTML=t+'</tbody>';
+  }
+  function setY(v){yearly=v;document.getElementById('bm').setAttribute('aria-pressed',String(!v));document.getElementById('by').setAttribute('aria-pressed',String(v));render();}
+  document.getElementById('bm').onclick=function(){setY(false);};document.getElementById('by').onclick=function(){setY(true);};
+  render();
+  var H={apikey:cfg.SUPABASE_ANON_KEY,'Content-Type':'application/json'};
+  if(cfg.SUPABASE_URL&&cfg.SUPABASE_ANON_KEY){
+    fetch(cfg.SUPABASE_URL+'/rest/v1/plans?select=*&active=eq.true&order=sort',{headers:H}).then(function(r){return r.ok?r.json():null;})
+      .then(function(d){if(Array.isArray(d)&&d.length&&d.every(function(p){return p.price_month!=null;})){PLANS=d;render();}}).catch(function(){});
+  }
+  var f=document.getElementById('f'),msg=document.getElementById('msg'),btn=document.getElementById('send');
+  f.onsubmit=function(e){e.preventDefault();var co=f.co.value.trim(),nm=f.nm.value.trim(),em=f.em.value.trim(),ph=f.ph.value.trim();
+    if(co.length<2||nm.length<2||!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(em)){msg.style.color='#a32020';msg.textContent='اكتب اسم الشركة واسمك وإيميل صحيح.';return;}
+    if(ph&&ph.replace(/[^0-9]/g,'').length<8){msg.style.color='#a32020';msg.textContent='رقم الموبايل شكله ناقص.';return;}
+    if(!cfg.SUPABASE_URL){msg.style.color='#a32020';msg.textContent='الطلبات مش متاحة دلوقتي.';return;}
+    btn.disabled=true;msg.style.color='#5f5a52';msg.textContent='بنبعت…';
+    fetch(cfg.SUPABASE_URL+'/rest/v1/rpc/request_trial',{method:'POST',headers:H,body:JSON.stringify({p_company:co,p_name:nm,p_email:em,p_phone:ph||null})})
+      .then(function(r){return r.text().then(function(x){return {ok:r.ok,x:x};});})
+      .then(function(r){btn.disabled=false;if(r.ok){f.reset();msg.style.color='#1e6b34';msg.textContent='✓ وصلنا طلبك. بيانات الدخول هتوصلك على الإيميل في نفس اليوم.';}
+        else{msg.style.color='#a32020';msg.textContent=/TRIAL_BUSY/.test(r.x)?'طلبات كتير النهارده. جرّب بكرة.':'حصل خطأ. جرّب تاني.';}})
+      .catch(function(){btn.disabled=false;msg.style.color='#a32020';msg.textContent='مفيش اتصال. جرّب تاني.';});};
+})();
+</script>
+</body>
+</html>
