@@ -1,4 +1,8 @@
-# CLAUDE.md — DME Progress Tracker (was DMC SiteTrack; DME = DMC + CURVE; file still named DMC Progress ERP.dc.html)
+# CLAUDE.md — Injaz (was DME Progress Tracker)
+
+> **2026-12-12 (Ahmed): Injaz is now the main product.** Branch `v2` = Injaz production (https://injaz.blueprintegypt.com, Vercel project `dmc-progress-c4k7`, Supabase project `kgqashsqpmacwxyolfjs` renamed "Injaz" — no longer a test DB). Branch `main` = the old DMC tracker (live DB `ainajecdyktkdhfzgsgd`, Vercel project `dmc-progress`): **frozen, never change it and never merge v2 into it.** Notes below that say "test DB" / "v2 test" mean the Injaz production DB.
+
+# Older context — DME Progress Tracker (was DMC SiteTrack; DME = DMC + CURVE; file still named DMC Progress ERP.dc.html)
 
 Read this whole file before doing anything. It is the full project context.
 
