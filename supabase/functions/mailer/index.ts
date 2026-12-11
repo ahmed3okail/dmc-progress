@@ -8,6 +8,7 @@
 //     pw_reset {to,token,name,login,lang} (db/42, link = APP_URL#reset=<token>)
 //     db/43: new_ticket {no,subject,body,urgent,company} / new_change {no,what,details,cur,new,company} → ADMIN_EMAIL
 //            ticket_reply {to,no,subject,body,closed,company} · change_reply {to,no,what,status,reply,price,company}
+//     db/44: user_help {to,what,name,login,note,company} → company contact e-mail
 // Reply: { ok: true } | { error }
 // Secrets (set by Ahmed in Supabase › Edge Functions › Secrets, never in chat):
 //   SMTP_HOST (e.g. smtp.gmail.com), SMTP_PORT (465), SMTP_USER, SMTP_PASS (Gmail: an App Password),
@@ -110,6 +111,12 @@ function hookMail(b: Record<string, string>, app: string) {
     inner = P(`فيه تحديث على طلب التغيير بتاع <b>${esc(b.company)}</b>:`) +
       table(true, [["النوع", CHG[b.what] || b.what], ["الحالة", CHS[b.status] || b.status], ["السعر", b.price], ["الرد", b.reply]]);
     btn = "افتح اشتراكي";
+  } else if (b.kind === "user_help") {
+    subject = b.what === "no_project" ? `${b.name || b.login} محتاج تضيفه على مشروع` : `رسالة من ${b.name || b.login} على إنجاز`;
+    inner = P(b.what === "no_project" ? "الحساب ده دخل إنجاز ولسه مش متضاف على أي مشروع، فبيشوف صفحة فاضية:" : "وصلتك رسالة من حد في فريقك على إنجاز:") +
+      table(true, [["الاسم", b.name], ["اسم المستخدم", b.login], ["الرسالة", b.note]]) +
+      P(b.what === "no_project" ? "<br>من تبويب «المستخدمين» اختار «حسب المشروع» وضيفه على المشروع المناسب." : "<br>تقدر تشوف الرسائل من تبويب «المستخدمين».");
+    btn = "افتح إنجاز";
   } else return null;
   const html = shell(ar, inner, link, btn);
   return { subject, html, text: text(inner) + "\n" + link };
