@@ -51,7 +51,7 @@ input{min-height:46px;border:1px solid #cfc9bf;border-radius:10px;padding:0 12px
 <body>
 <header>
   <div class="brand"><img src="injaz-mark.svg" alt="" width="34" height="34"> إنجاز</div>
-  <a class="login" href="injaz.dc.html">تسجيل الدخول</a>
+  <a class="login" href="/login">تسجيل الدخول</a>
 </header>
 <main>
   <div>
@@ -105,7 +105,7 @@ input{min-height:46px;border:1px solid #cfc9bf;border-radius:10px;padding:0 12px
       h+='<div class="card'+(hot?' hot':'')+'">'+(hot?'<div class="badge">الأكثر طلباً</div>':'')+'<h2>'+esc(p.name_ar||p.code)+'</h2><div class="sub">'+esc(SUB[p.code]||'')+'</div>'
         +'<div class="price">'+(p.price_from?'<span>تبدأ من</span> ':'')+'<b>'+(pr==null?'—':n(pr)+' ج')+'</b> <span>'+(yearly?'/ سنة':'/ شهر')+'</span></div>'
         +(p.code==='basic'?'<a class="btn trial" href="#trial">ابدأ التجربة المجانية</a><div class="note ok">✓ ١٤ يوم مجاناً، من غير بطاقة.</div>'
-          :'<a class="btn" href="injaz.dc.html">'+(p.code==='enterprise'?'كلّمنا':'اشترك الآن')+'</a><div class="note">🔒 مميزاتها بتظهر في التجربة مقفولة، وتتفتح لما تشترك.</div>')
+          :'<a class="btn" href="/login">'+(p.code==='enterprise'?'كلّمنا':'اشترك الآن')+'</a><div class="note">🔒 مميزاتها بتظهر في التجربة مقفولة، وتتفتح لما تشترك.</div>')
         +'<ul>'+feats(p).map(function(x){return '<li>✓ '+esc(x)+'</li>';}).join('')+'</ul></div>';});
     document.getElementById('cards').innerHTML=h;
     var rows=[['المستخدمين',function(p){return p.max_users==null?'من غير حد':n(p.max_users);}],['المشاريع',function(p){return p.max_projects==null?'من غير حد':n(p.max_projects);}],

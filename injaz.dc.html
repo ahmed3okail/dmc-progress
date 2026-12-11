@@ -1788,7 +1788,7 @@ button{transition:transform .08s ease,background-color .15s ease}button:active{t
         <sc-if value="{{ hasLoginErr }}" hint-placeholder-val="{{ false }}"><div style="background:oklch(0.95 0.035 28);color:oklch(0.42 0.16 28);border-radius:8px;padding:9px 11px;font-size:13.5px;font-weight:600">{{ loginErr }}</div></sc-if>
         <button onClick="{{ signIn }}" style="min-height:52px;border:none;background:#145457;color:#fff;border-radius:10px;font-weight:700;font-size:15px">{{ signInLbl }}</button>
         <div style="text-align:center;font-size:12.5px;color:#5f5a52;line-height:1.5">{{ t.signUpNote }}</div>
-        <a href="pricing.html" style="text-align:center;font-size:13.5px;font-weight:700;color:#145457">{{ t.seePricing }}</a>
+        <a href="/pricing" style="text-align:center;font-size:13.5px;font-weight:700;color:#145457">{{ t.seePricing }}</a>
       </sc-if>
       <div style="text-align:center;font-size:11.5px;color:#5f5a52;border-top:1px solid #e4e0d8;padding-top:10px">© 2026 {{ t.copyright }} <span style="direction:ltr;unicode-bidi:isolate;font-weight:700">Ahmed A.Okail</span></div>
     </div>
@@ -1946,6 +1946,8 @@ const ICO={sub:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h
 };
 const _icoC={};
 function ico(n,c){c=String(c).replace(OKLCH_RE,oklchRgb);const k=n+'|'+c;if(_icoC[k])return _icoC[k];const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="'+c+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(ICO[n]||ICO.acts)+'</svg>';return _icoC[k]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);}
+const TAB_SLUG={week:'my-week',acts:'activities',hist:'history',qc:'inspections',lookahead:'look-ahead',review:'review',progress:'progress',dash:'dashboard',bldg:'buildings',report:'reports',import:'import',portfolio:'portfolio',trends:'s-curve',delays:'delays',users:'users',sub:'subscription',pf:'platform'};
+const SLUG_TAB=Object.keys(TAB_SLUG).reduce((o,k)=>{o[TAB_SLUG[k]]=k;return o;},{});
 const TAB_ICON={week:'🎯',qc:'🛡️',acts:'📋',hist:'📤',lookahead:'📅',review:'✅',progress:'📈',import:'📥',dash:'📊',bldg:'🏢',report:'📄',portfolio:'💼',trends:'📉',delays:'⏱️',users:'👥',pf:'🏢',sub:'💳'};
 const PARTIES=['contractor','subcon','supplier','owner','consultant','other'];
 const DPARTY={material:'contractor',manpower:'contractor',equipment:'contractor',weather:'other',design:'consultant',client:'owner',subcon:'subcon',permit:'owner',other:'other'};
@@ -2347,7 +2349,7 @@ function makeUpdate(ups,f,status,eng){const ts=stamp(),ev=status==='submitted'?'
   id=uid('U');return{id,ups:ups.concat([Object.assign({id,actId:f.actId,by:eng},vals,{status,created:ts,submitted:status==='submitted'?ts:'',reviewed:'',reviewer:'',comment:'',prevId:f.prevId||'',src:'user',log:[{at:ts,ev,by:eng}]})])};}
 function warnsOf(u,a,t){const w=[];if(u.pct>0&&a.seqOpen&&a.seqOpen.length)w.push(t.w_seq(a.seqOpen.map(x=>x.code+' ('+Math.round(x.actual)+'%)').join(', ')));const imp=a.qty?Math.round(u.qty/a.qty*100):0;if(Math.abs(imp-u.pct)>10)w.push(t.w_qty(imp,u.pct));if(u.pct-a.actual>30)w.push(t.w_jump(u.pct-a.actual));if(u.pct-a.planned>15)w.push(t.w_ahead(Math.round(u.pct-a.planned)));if(u.pct<a.actual)w.push(t.w_lower(a.actual));return w;}
 // QR codes per building: link opens the app on that building (#b=<project id>|<building>)
-const qrLink=(pid,b)=>location.origin+location.pathname+'#b='+encodeURIComponent(pid+'|'+b);
+const qrLink=(pid,b)=>location.origin+'/login#b='+encodeURIComponent(pid+'|'+b);
 let _qrLib=null;function loadQR(){if(window.qrcode)return Promise.resolve(window.qrcode);if(_qrLib)return _qrLib;
   _qrLib=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='vendor/qrcode-generator-1.4.4.js';sc.onload=()=>res(window.qrcode);sc.onerror=()=>{_qrLib=null;rej(new Error('qr lib'));};document.head.appendChild(sc);});return _qrLib;}
 async function qrCanvas(text,title,size){const qr=(await loadQR())(0,'M');qr.addData(text);qr.make();const n=qr.getModuleCount(),cell=Math.floor(size/(n+8)),q=cell*(n+8),pad=cell*4,lab=title?Math.round(size*0.16):0;
@@ -2747,6 +2749,14 @@ class Component extends DCLogic {
     {const m=/^#b=(.+)$/.exec(location.hash||'');if(m){try{const v=decodeURIComponent(m[1]),i=v.indexOf('|');if(i>0)this._goBldg={pid:v.slice(0,i),b:v.slice(i+1)};}catch(e){}try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}}
     window.addEventListener('hashchange',()=>{const m=/^#b=(.+)$/.exec(location.hash||'');if(!m)return;try{const v=decodeURIComponent(m[1]),i=v.indexOf('|');if(i>0){this._goBldg={pid:v.slice(0,i),b:v.slice(i+1)};this.applyGoBldg();}}catch(e){}try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}});
     if(location.hash==='#chat'){this._openChatAfterLogin=true;try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}}
+  // clean page addresses (Ahmed 2026-12-11): /login, /dashboard, /activities… (vercel.json rewrites them all to this file)
+  syncPath(slug,keys){if(!/^https?:$/.test(location.protocol)||/\.html?$/.test(location.pathname)&&!/injaz\.dc\.html$/.test(location.pathname))return;
+    if(this._wantTab===undefined){const k=SLUG_TAB[location.pathname.replace(/^\/+|\/+$/g,'')];this._wantTab=k||null;}
+    if(slug)this._lastSlug=slug;
+    if(slug&&slug!=='login'&&this._wantTab&&keys){const w=this._wantTab;if(!this._wantT0)this._wantT0=Date.now();
+      if(keys.indexOf(w)>=0){this._wantTab=null;if(w!==this._curTab){setTimeout(()=>{const s=this.state;if(w==='pf')this.pfLoad();if(w==='sub')this.subLoad();this.setState({tab:Object.assign({},s.tab,{[s.role]:w})});},0);return;}}
+      else if(Date.now()-this._wantT0<8000){if(!this._wantTm)this._wantTm=setTimeout(()=>{this._wantTab=null;this.syncPath(this._lastSlug,null);},8100);return;}else this._wantTab=null;}
+    if(!slug)return;const want='/'+slug;if(location.pathname!==want)try{history.replaceState(null,'',want+location.search+location.hash);}catch(e){}}
   componentWillUnmount(){document.removeEventListener('visibilitychange',this._onVis);if(this._wake)try{this._wake.abort();}catch(e){}window.removeEventListener('resize',this._onResize);if(this._ch&&this._sb)try{this._sb.removeChannel(this._ch);}catch(e){}}
   async initConn(){const c=connCfg();if(!c.url||!c.key){this.setState({mode:'demo',auth:'none'},()=>this.applyGoBldg());return;}
     this.setState({mode:'live',auth:'checking',connUrl:c.url,connKey:c.key,data:{projects:[],activities:[],updates:[],reminders:[],irs:[]},detail:null,review:null});
@@ -4138,6 +4148,7 @@ class Component extends DCLogic {
     const cpwV={open:!!cp.open,caret:cp.open?'▴':'▾',toggle:()=>this.setState({cpw:{open:!cp.open}}),cur:cp.cur||'',nw:cp.nw||'',nw2:cp.nw2||'',
       onCur:e=>cpSet({cur:e.target.value}),onNw:e=>cpSet({nw:e.target.value}),onNw2:e=>cpSet({nw2:e.target.value}),hasErr:!!cp.err,err:cp.err||'',btn:cp.busy?t.wait:t.cpwSave,save:()=>this.chgPw()};
     const mp=s.mustPw||{},mpw={on:live&&!!mp.on,nw:mp.nw||'',nw2:mp.nw2||'',onNw:e=>this.setState({mustPw:Object.assign({},this.state.mustPw||{},{nw:e.target.value})}),onNw2:e=>this.setState({mustPw:Object.assign({},this.state.mustPw||{},{nw2:e.target.value})}),hasErr:!!mp.err,err:mp.err||'',save:()=>this.mustPwSave(),btn:mp.busy?t.wait:t.mpwSave};
+    {const isA=live&&s.profile&&s.profile.role==='admin';const keys=pfOnly?['pf']:(TABS[role]||TABS.site).concat(isA?['users']:[]).concat(isA&&s.co&&s.co.code&&s.co.code!=='injaz'?['sub']:[]);this._curTab=tab;const sl=live&&s.auth!=='ready'?(s.auth==='signedOut'?'login':null):(TAB_SLUG[tab]||tab);setTimeout(()=>this.syncPath(sl,keys),0);}
     const liveVals={mpw,coBar,sbV,pfr,lockV,p6On:this.feat('p6'),p6Lock:!this.feat('p6'),p6LockTx:t.p6Lock(this.planNm('pro')),pfm:pfV,mfa:mfaV,cpw:cpwV,isDemo:!live,isLive:live,wide:s.wide,notWide:!s.wide,showRoleBar:this.canSwitch()&&!s.wide,showSideRoles:this.canSwitch(),
       showLogin:live&&s.auth!=='ready',authChecking:live&&s.auth==='checking',authForm:live&&s.auth==='signedOut',
       loginEmail:s.loginEmail,loginPw:s.loginPw,onLoginEmail:e=>this.setState({loginEmail:e.target.value}),onLoginPw:e=>this.setState({loginPw:e.target.value}),

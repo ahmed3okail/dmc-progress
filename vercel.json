@@ -61,5 +61,22 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/(login|my-week|activities|history|inspections|look-ahead|review|progress|dashboard|buildings|reports|import|portfolio|s-curve|delays|users|subscription|platform)",
+      "destination": "/injaz.dc.html"
+    },
+    {
+      "source": "/pricing",
+      "destination": "/pricing.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/login",
+      "permanent": false
+    }
   ]
 }
