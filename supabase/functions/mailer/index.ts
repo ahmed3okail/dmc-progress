@@ -12,7 +12,7 @@
 // Reply: { ok: true } | { error }
 // Secrets (set by Ahmed in Supabase › Edge Functions › Secrets, never in chat):
 //   SMTP_HOST (e.g. smtp.gmail.com), SMTP_PORT (465), SMTP_USER, SMTP_PASS (Gmail: an App Password),
-//   MAIL_FROM (e.g. "Injaz <no-reply@blueprintegypt.com>"), MAIL_REPLY_TO (optional, e.g. sales@blueprintegypt.com), APP_URL (e.g. https://injaz.blueprintegypt.com/login),
+//   MAIL_FROM (e.g. "Injaz <no-reply@blueprintegypt.com>"), MAIL_REPLY_TO (optional), MAIL_FROM_NOREPLY (optional; default no-reply@<MAIL_FROM domain>, used for user_help = team → their own admin), APP_URL (e.g. https://injaz.blueprintegypt.com/login),
 //   ADMIN_EMAIL (where new trial requests are announced). Zoho: smtp.zoho.com / ZeptoMail: smtp.zeptomail.com
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 import nodemailer from "npm:nodemailer@6.9.16";
@@ -161,9 +161,14 @@ Deno.serve(async (req) => {
     const from = Deno.env.get("MAIL_FROM") || `Injaz <${user}>`;
     const replyTo = (Deno.env.get("MAIL_REPLY_TO") || "").trim() || undefined; // e.g. sales@ when MAIL_FROM is no-reply@
     const app = Deno.env.get("APP_URL") || "https://injaz.blueprintegypt.com/login";
+    // Messages inside a customer's company (a user writing to their own admin) never carry the Injaz sales address.
+    const dom = (from.match(/@([^>\s]+)/) || [])[1] || "blueprintegypt.com";
+    const fromNoReply = Deno.env.get("MAIL_FROM_NOREPLY") || `Injaz <no-reply@${dom}>`;
+    const INTERNAL = new Set(["user_help"]);
     const send = async (to: string, m: { subject: string; html: string; text: string }) => {
       const tr = nodemailer.createTransport({ host, port, secure: port === 465, auth: { user, pass } });
-      await tr.sendMail({ from, to, ...(replyTo ? { replyTo } : {}), subject: m.subject, html: m.html, text: m.text });
+      const inside = INTERNAL.has(String(b.kind));
+      await tr.sendMail({ from: inside ? fromNoReply : from, to, ...(!inside && replyTo ? { replyTo } : {}), subject: m.subject, html: m.html, text: m.text });
       console.log("mail", b.kind, "sent", to.replace(/^(.).*@/, "$1***@"));
     };
     if (hook) {
