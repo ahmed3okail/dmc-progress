@@ -6,6 +6,8 @@
 //     new_trial {company,name,email,phone} → ADMIN_EMAIL · trial_end {to,company,days,ends}
 //     pay_ok {to,company,plan,plan_ar,amount,period,ends,reply} · pay_rejected {to,company,plan,plan_ar,amount,reply}
 //     pw_reset {to,token,name,login,lang} (db/42, link = APP_URL#reset=<token>)
+//     db/43: new_ticket {no,subject,body,urgent,company} / new_change {no,what,details,cur,new,company} → ADMIN_EMAIL
+//            ticket_reply {to,no,subject,body,closed,company} · change_reply {to,no,what,status,reply,price,company}
 // Reply: { ok: true } | { error }
 // Secrets (set by Ahmed in Supabase › Edge Functions › Secrets, never in chat):
 //   SMTP_HOST (e.g. smtp.gmail.com), SMTP_PORT (465), SMTP_USER, SMTP_PASS (Gmail: an App Password),
@@ -38,6 +40,9 @@ function table(ar: boolean, rows: [string, unknown][]) {
   return `<table style="width:100%;border-collapse:collapse;background:#f4f1ea;border-radius:10px">${rows.filter((r) => r[1] != null && r[1] !== "")
     .map(([k, v]) => `<tr><td style="padding:8px 12px;color:#5f5a52">${esc(k)}</td><td style="padding:8px 12px;font-weight:700;direction:ltr;text-align:${ar ? "right" : "left"}">${esc(v)}</td></tr>`).join("")}</table>`;
 }
+const CHG: Record<string, string> = { users: "زيادة مستخدمين", projects: "زيادة مشاريع", activities: "زيادة أنشطة", upgrade: "ترقية الباقة",
+  feature: "ميزة جديدة", quote: "عرض سعر لباقة المؤسسات", other: "طلب آخر" };
+const CHS: Record<string, string> = { new: "جديد", review: "بنراجعه", wait_pay: "مستني الدفع", done: "اتنفذ", rejected: "اترفض" };
 const money = (n: unknown) => Number(n || 0).toLocaleString("en-US") + " EGP";
 
 function hookMail(b: Record<string, string>, app: string) {
@@ -81,6 +86,30 @@ function hookMail(b: Record<string, string>, app: string) {
       table(ar, ar ? [["اسم المستخدم", b.login]] : [["Username", b.login]]) +
       P(ar ? "<br>لو مش إنت اللي طلبت، تجاهل الرسالة وكلمة السر القديمة هتفضل زي ما هي." : "<br>If this wasn't you, ignore this e-mail; your password stays the same.");
     btn = ar ? "اختار كلمة سر جديدة" : "Choose a new password";
+  } else if (b.kind === "new_ticket") {
+    subject = `${b.urgent === "true" || (b.urgent as unknown) === true ? "🔴 عاجل: " : ""}تذكرة دعم جديدة ${b.no} من ${b.company}`;
+    inner = P("وصلت تذكرة دعم جديدة على إنجاز:") +
+      table(true, [["الشركة", b.company], ["رقم التذكرة", b.no], ["الموضوع", b.subject]]) +
+      `<div style="white-space:pre-wrap;background:#f4f1ea;border-radius:10px;padding:12px;margin-top:12px;font-size:14px;line-height:1.7">${esc(b.body)}</div>` +
+      P("<br>رد عليها من حساب المنصة، قسم: الدعم الفني.");
+    btn = "افتح المنصة";
+  } else if (b.kind === "new_change") {
+    subject = `طلب تغيير جديد ${b.no} من ${b.company}`;
+    inner = P("وصل طلب تغيير جديد على إنجاز:") +
+      table(true, [["الشركة", b.company], ["رقم الطلب", b.no], ["النوع", CHG[b.what] || b.what], ["الحالي", b.cur], ["المطلوب", b.new], ["التفاصيل", b.details]]);
+    btn = "افتح المنصة";
+  } else if (b.kind === "ticket_reply") {
+    subject = `رد على تذكرتك ${b.no}: ${b.subject}`;
+    inner = P(`فريق إنجاز رد على تذكرة الدعم بتاعة <b>${esc(b.company)}</b>:`) +
+      `<div style="white-space:pre-wrap;background:#f4f1ea;border-radius:10px;padding:12px;font-size:14px;line-height:1.7">${esc(b.body)}</div>` +
+      P(String(b.closed) === "true" ? "<br>التذكرة اتقفلت. لو المشكلة لسه موجودة رد عليها من التطبيق وهتتفتح تاني." :
+        "<br>تقدر ترد من التطبيق: تبويب «اشتراكي»، ثم «الدعم الفني».");
+    btn = "افتح إنجاز";
+  } else if (b.kind === "change_reply") {
+    subject = `تحديث على طلبك ${b.no}`;
+    inner = P(`فيه تحديث على طلب التغيير بتاع <b>${esc(b.company)}</b>:`) +
+      table(true, [["النوع", CHG[b.what] || b.what], ["الحالة", CHS[b.status] || b.status], ["السعر", b.price], ["الرد", b.reply]]);
+    btn = "افتح اشتراكي";
   } else return null;
   const html = shell(ar, inner, link, btn);
   return { subject, html, text: text(inner) + "\n" + link };
@@ -134,7 +163,7 @@ Deno.serve(async (req) => {
       const ok = await svc.rpc("mail_hook_ok", { p_secret: hook });
       if (ok.error || ok.data !== true) return json({ error: "forbidden" }, 403);
       if (!host || !user || !pass) { console.log("mail", b.kind, "skipped: not_configured"); return json({ error: "not_configured" }); }
-      const to = b.kind === "new_trial" ? (Deno.env.get("ADMIN_EMAIL") || "") : String(b.to || "").trim();
+      const to = (b.kind === "new_trial" || b.kind === "new_ticket" || b.kind === "new_change") ? (Deno.env.get("ADMIN_EMAIL") || "") : String(b.to || "").trim();
       if (!EMAIL.test(to)) return json({ error: "bad_to" }, 400);
       const m = hookMail(b, app);
       if (!m) return json({ error: "kind" }, 400);
