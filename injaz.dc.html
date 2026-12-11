@@ -2161,18 +2161,6 @@ button{transition:transform .08s ease,background-color .15s ease}button:active{t
           <sc-if value="{{ pushIsOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ pushTest }}" style="min-height:48px;padding:0 16px;border-radius:10px;font-weight:700;font-size:14px;border:none;background:#145457;color:#fff">{{ t.pushTestBtn }}</button><button onClick="{{ pushDisable }}" style="min-height:48px;padding:0 16px;border-radius:10px;font-weight:600;font-size:14px;border:1px solid #cfc9bf;background:#fff;color:#1d1b18">{{ t.pushOff }}</button></sc-if>
         </div>
       </div></sc-if>
-      <div style="background:#fff;border:1px solid #e2ded6;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.5">
-        <div style="font-weight:700;font-size:16px">{{ t.storageTitle }}</div>
-        <div style="display:inline-flex;align-self:flex-start;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:{{ stor.bg }};color:{{ stor.fg }}">{{ stor.badge }}</div>
-        <div>{{ stor.l1 }}</div>
-        <div>{{ stor.l2 }}</div>
-        <div>{{ stor.l3 }}</div>
-      </div>
-      <div style="background:#fff;border:1px solid #e2ded6;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.5">
-        <div style="font-weight:700;font-size:16px">{{ t.legendTitle }}</div>
-        <div>{{ t.legend }}</div>
-        <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5f5a52">{{ stats }}</div>
-      </div>
       <sc-if value="{{ isDemo }}" hint-placeholder-val="{{ true }}"><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
         <button onClick="{{ exportJson }}" style="min-height:52px;border:1px solid #1d1b18;background:#fff;border-radius:10px;font-weight:600;font-size:14px">{{ t.exportJson }}</button>
         <label style="min-height:52px;border:1px solid #1d1b18;background:#fff;border-radius:10px;font-weight:600;font-size:14px;display:grid;place-items:center;cursor:pointer;text-align:center;padding:0 8px">{{ t.importJson }}<input type="file" accept=".json,application/json" onChange="{{ importJson }}" style="display:none"></label>
