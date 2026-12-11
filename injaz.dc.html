@@ -1480,6 +1480,10 @@ button{transition:transform .08s ease,background-color .15s ease}button:active{t
                 <button onClick="{{ pfm.pay }}" style="min-height:44px;padding:0 14px;border-radius:10px;font-weight:700;font-size:13.5px;border:none;background:#145457;color:#fff;align-self:flex-start">{{ t.pfPayBtn }}</button>
                 <div style="border-top:1px dashed #d8d2c6;padding-top:10px;font-weight:700;font-size:13px">{{ t.pfCoSt }}</div>
                 <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ pfm.coSts }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="flex:0 0 auto;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:13px;white-space:nowrap">{{ c.label }}</button></sc-for></div>
+                <div style="border-top:1px dashed #d8d2c6;padding-top:10px;font-weight:700;font-size:13px">{{ t.pfRstT }}</div>
+                <div style="font-size:12.5px;color:#5f5a52;line-height:1.5">{{ pfm.rHelp }}</div>
+                <sc-if value="{{ pfm.hasRShow }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;background:#fff4d6;border-radius:8px;padding:8px 10px">{{ t.pfPwShow }} <b data-nobidi="1" style="font-family:monospace;user-select:all;direction:ltr">{{ pfm.rShow }}</b></div></sc-if>
+                <button onClick="{{ pfm.resetAdm }}" style="min-height:44px;padding:0 14px;border-radius:10px;font-weight:700;font-size:13.5px;border:1px solid #145457;background:#fff;color:#145457;align-self:flex-start">🔑 {{ pfm.rLbl }}</button>
                 <div style="border-top:1px dashed #d8d2c6;padding-top:10px;font-weight:700;font-size:13px">{{ t.pfAdmT }}</div>
                 <div style="font-size:12.5px;color:#5f5a52">{{ t.pfAdmHelp }}</div>
                 <input type="text" autocapitalize="none" spellcheck="false" value="{{ pfm.aUser }}" onChange="{{ pfm.onAUser }}" placeholder="{{ t.pfAdmUser }}" style="min-height:44px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:14px;min-width:0">
@@ -1503,8 +1507,43 @@ button{transition:transform .08s ease,background-color .15s ease}button:active{t
 
 <sc-if value="{{ show.users }}" hint-placeholder-val="{{ false }}">
   <div style="display:flex;flex-direction:column;gap:12px;padding:16px;max-width:980px;margin:0 auto;width:100%">
-    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div style="font-size:22px;font-weight:700;flex:1">{{ t.usersTitle }}</div><button onClick="{{ toggleNu }}" style="min-height:46px;padding:0 16px;border:none;background:#145457;color:#fff;border-radius:10px;font-weight:700;font-size:14px">{{ nuBtn }}</button></div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div style="font-size:22px;font-weight:700;flex:1">{{ t.usersTitle }}</div><button onClick="{{ tm.toggle }}" style="min-height:46px;padding:0 14px;border:1px solid #145457;background:#fff;color:#145457;border-radius:10px;font-weight:700;font-size:14px">📥 {{ t.tmBtn }}</button><button onClick="{{ toggleNu }}" style="min-height:46px;padding:0 16px;border:none;background:#145457;color:#fff;border-radius:10px;font-weight:700;font-size:14px">{{ nuBtn }}</button></div>
     <div style="font-size:13.5px;color:#5f5a52;line-height:1.5">{{ t.usersHelp }}</div>
+    <sc-if value="{{ tm.open }}" hint-placeholder-val="{{ false }}">
+      <div style="background:#fff;border:1.5px solid #145457;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px">
+        <div style="font-weight:700;font-size:17px">{{ t.tmTitle }}</div>
+        <div style="font-size:13px;color:#5f5a52;line-height:1.6">{{ t.tmHelp }}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button onClick="{{ tm.tpl }}" style="min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #145457;background:#fff;color:#145457;font-weight:700;font-size:13.5px">⬇ {{ t.tmTpl }}</button>
+          <label style="min-height:44px;padding:0 14px;border-radius:10px;border:none;background:#145457;color:#fff;font-weight:700;font-size:13.5px;display:flex;align-items:center;cursor:pointer">⬆ {{ t.tmPick }}<input type="file" accept=".xlsx,.xls,.csv" onChange="{{ tm.onFile }}" style="display:none"></label>
+        </div>
+        <sc-if value="{{ tm.hasRows }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:13.5px;font-weight:700"><span style="color:#1e6b34">✓ {{ tm.okN }}</span><sc-if value="{{ tm.hasBad }}" hint-placeholder-val="{{ false }}"><span style="color:#a32020">✕ {{ tm.badN }}</span></sc-if></div>
+          <div style="display:flex;flex-direction:column;gap:6px;max-height:420px;overflow-y:auto">
+            <sc-for list="{{ tm.rows }}" as="r" hint-placeholder-count="3"><div style="border:1px solid {{ r.bd }};border-radius:10px;padding:8px 10px;display:flex;gap:10px;align-items:flex-start">
+              <b style="color:{{ r.icC }};font-size:15px">{{ r.ic }}</b>
+              <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:13px">
+                <div><b>{{ r.full }}</b> · <span data-nobidi="1" style="direction:ltr;unicode-bidi:isolate;font-family:monospace">{{ r.user }}</span></div>
+                <div style="color:#5f5a52">{{ r.role }} <span data-nobidi="1">{{ r.disc }}</span> · <span data-nobidi="1">{{ r.projs }}</span></div>
+                <sc-if value="{{ r.hasMsg }}" hint-placeholder-val="{{ false }}"><div style="color:{{ r.mc }};font-weight:600">{{ r.msg }}</div></sc-if>
+              </div></div></sc-for>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button onClick="{{ tm.create }}" disabled="{{ tm.busy }}" style="min-height:48px;padding:0 18px;border:none;background:oklch(0.48 0.12 150);color:#fff;border-radius:10px;font-weight:700;font-size:14.5px">{{ tm.createLbl }}</button>
+            <button onClick="{{ tm.clear }}" style="min-height:48px;padding:0 14px;border:1px solid #cfc9bf;background:#fff;border-radius:10px;font-weight:600;font-size:13.5px">{{ t.tmClear }}</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ tm.hasRes }}" hint-placeholder-val="{{ false }}">
+          <div style="font-weight:700;font-size:15px;color:#1e6b34">✓ {{ tm.resT }}</div>
+          <div style="font-size:13px;background:#fff4d6;border-radius:8px;padding:8px 10px;line-height:1.5">{{ t.tmKeep }}</div>
+          <button onClick="{{ tm.sheet }}" style="min-height:46px;padding:0 16px;border:none;background:#145457;color:#fff;border-radius:10px;font-weight:700;font-size:14px;align-self:flex-start">⬇ {{ t.tmSheet }}</button>
+          <div style="display:flex;flex-direction:column;gap:4px;max-height:360px;overflow-y:auto;font-size:13px">
+            <sc-for list="{{ tm.res }}" as="r" hint-placeholder-count="3"><div style="display:flex;gap:10px;flex-wrap:wrap;border-bottom:1px solid #eee;padding:5px 0"><b style="flex:1 1 140px">{{ r.full }}</b><span data-nobidi="1" style="font-family:monospace;direction:ltr;user-select:all">{{ r.login }}</span><span data-nobidi="1" style="font-family:monospace;direction:ltr;user-select:all;background:#f4f1ea;padding:0 6px;border-radius:4px">{{ r.pw }}</span><sc-if value="{{ r.hasNote }}" hint-placeholder-val="{{ false }}"><span style="color:#a32020;font-weight:600">{{ r.note }}</span></sc-if></div></sc-for>
+          </div>
+          <button onClick="{{ tm.clear }}" style="min-height:42px;padding:0 14px;border:1px solid #cfc9bf;background:#fff;border-radius:10px;font-weight:600;font-size:13px;align-self:flex-start">{{ t.tmClear }}</button>
+        </sc-if>
+      </div>
+    </sc-if>
     <sc-if value="{{ nuOpen }}" hint-placeholder-val="{{ false }}">
       <div style="background:#fff;border:1.5px solid #1d1b18;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px">
         <div style="font-weight:700;font-size:17px">{{ t.nuTitle }}</div>
@@ -1664,6 +1703,20 @@ button{transition:transform .08s ease,background-color .15s ease}button:active{t
 <div style="border-top:2px solid #0f3d3e;padding-top:6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:9.5px;color:#5f5a52"><span>{{ rp.footer }}</span><span style="direction:ltr;unicode-bidi:isolate">{{ rp.no }} · Injaz · © Ahmed A. Okail</span></div>
 </div></div></sc-if>
 
+<sc-if value="{{ gs.pill }}" hint-placeholder-val="{{ false }}"><button data-noprint="1" data-keepcolor="1" onClick="{{ gs.toggle }}" style="position:fixed;z-index:40;bottom:{{ gs.pillB }};inset-inline-start:16px;height:48px;padding:0 16px;border-radius:24px;border:none;background:#ff7a59;color:#1b1a17;font-weight:800;font-size:14px;box-shadow:0 8px 22px rgba(10,12,20,.3)">🚀 {{ gs.pillTx }}</button></sc-if>
+<sc-if value="{{ gs.open }}" hint-placeholder-val="{{ false }}">
+  <div data-noprint="1" onClick="{{ gs.close }}" style="position:fixed;inset:0;z-index:60;background:rgba(15,20,25,.45)"></div>
+  <div data-noprint="1" style="position:fixed;z-index:61;inset-inline:0;margin:0 auto;top:8vh;width:min(94vw,520px);max-height:84vh;overflow-y:auto;background:#f7f5f1;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px;border-top:4px solid #ff7a59;box-shadow:0 24px 60px rgba(0,0,0,.35)">
+    <div style="display:flex;align-items:center;gap:10px"><b style="font-size:19px;flex:1">🚀 {{ t.gsTitle }}</b><button onClick="{{ gs.close }}" aria-label="{{ t.gsClose }}" style="width:40px;height:40px;border-radius:50%;border:1px solid #cfc9bf;background:#fff;font-size:16px">✕</button></div>
+    <div style="font-size:13.5px;color:#5f5a52;line-height:1.5">{{ t.gsHelp }}</div>
+    <sc-for list="{{ gs.steps }}" as="st" hint-placeholder-count="4"><div style="display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #e2ded6;border-radius:12px;padding:12px;opacity:{{ st.op }}">
+      <span style="flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:{{ st.nBg }};color:#fff;display:grid;place-items:center;font-weight:800">{{ st.n }}</span>
+      <span style="flex:1;font-size:14px;line-height:1.5">{{ st.tx }}</span>
+      <button onClick="{{ st.onClick }}" style="flex:0 0 auto;min-height:40px;padding:0 14px;border-radius:10px;border:none;background:#145457;color:#fff;font-weight:700;font-size:13px">{{ st.btn }}</button>
+    </div></sc-for>
+    <button onClick="{{ gs.hide }}" style="align-self:center;border:none;background:transparent;color:#5f5a52;font-size:12.5px;text-decoration:underline;min-height:34px">{{ t.gsHide }}</button>
+  </div>
+</sc-if>
 <sc-if value="{{ bot.fab }}" hint-placeholder-val="{{ true }}"><button data-noprint="1" data-keepcolor="1" onClick="{{ bot.open }}" title="{{ t.botBtn }}" aria-label="{{ t.botBtn }}" style="position:fixed;z-index:40;bottom:{{ bot.fabB }};inset-inline-end:16px;height:52px;padding:0 16px 0 10px;border-radius:26px;border:none;background:#2a3042;color:#fff;font-weight:700;font-size:14.5px;border:1px solid #3a4157;display:flex;align-items:center;gap:8px;box-shadow:0 8px 22px rgba(10,12,20,.45)"><span style="width:34px;height:34px;border-radius:50%;background:#ff7a59;display:grid;place-items:center"><img src="{{ bot.icon }}" alt="" style="width:22px;height:22px;display:block"></span><span>{{ t.botBtn }}</span><sc-if value="{{ bot.wakeOn }}" hint-placeholder-val="{{ false }}"><span title="{{ t.wakeHelp }}" style="width:9px;height:9px;border-radius:50%;background:#ffd166;box-shadow:0 0 0 3px rgba(255,209,102,.35)"></span></sc-if></button></sc-if>
 <sc-if value="{{ bot.on }}" hint-placeholder-val="{{ false }}">
   <sc-if value="{{ bot.wideP }}" hint-placeholder-val="{{ false }}"><div data-noprint="1" onClick="{{ bot.close }}" style="position:fixed;inset:0;z-index:56;background:rgba(8,10,18,.45)"></div></sc-if>
@@ -1775,6 +1828,26 @@ button{transition:transform .08s ease,background-color .15s ease}button:active{t
   </div>
 </sc-if>
 
+<sc-if value="{{ rst.on }}" hint-placeholder-val="{{ false }}">
+  <div data-noprint="1" style="position:fixed;inset:0;z-index:95;background:rgba(8,37,38,.85);display:grid;place-items:center;padding:20px 16px;overflow-y:auto">
+    <div style="width:100%;max-width:400px;background:#f7f5f1;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px;border-top:4px solid #ff7a59">
+      <img src="injaz-mark.svg" alt="Injaz" style="height:56px;width:56px;border-radius:14px;align-self:center">
+      <sc-if value="{{ rst.form }}" hint-placeholder-val="{{ true }}">
+        <b style="font-size:18px;text-align:center">{{ t.rstTitle }}</b><div style="font-size:13px;color:#5f5a52;text-align:center">{{ t.rstHelp }}</div>
+        <label style="font-size:13px;font-weight:600">{{ t.rstPw }}</label><input type="password" autocomplete="new-password" value="{{ rst.pw }}" onChange="{{ rst.onPw }}" style="min-height:50px;padding:0 14px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:16px;direction:ltr">
+        <label style="font-size:13px;font-weight:600">{{ t.rstPw2 }}</label><input type="password" autocomplete="new-password" value="{{ rst.pw2 }}" onChange="{{ rst.onPw2 }}" style="min-height:50px;padding:0 14px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:16px;direction:ltr">
+        <sc-if value="{{ rst.hasErr }}" hint-placeholder-val="{{ false }}"><div style="background:oklch(0.95 0.035 28);color:oklch(0.42 0.16 28);border-radius:8px;padding:9px 11px;font-size:13.5px;font-weight:600">{{ rst.err }}</div></sc-if>
+        <button onClick="{{ rst.save }}" style="min-height:52px;border:none;background:#145457;color:#fff;border-radius:10px;font-weight:700;font-size:15px">{{ rst.saveLbl }}</button>
+        <button onClick="{{ rst.go }}" style="border:none;background:transparent;color:#5f5a52;font-size:13px;text-decoration:underline;min-height:34px">{{ t.fpBack }}</button>
+      </sc-if>
+      <sc-if value="{{ rst.done }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#e5f4e4;color:#1e6b34;border-radius:10px;padding:12px;font-size:14.5px;font-weight:600;line-height:1.6;text-align:center">✓ {{ rst.doneTx }}</div>
+        <button onClick="{{ rst.go }}" style="min-height:52px;border:none;background:#145457;color:#fff;border-radius:10px;font-weight:700;font-size:15px">{{ t.rstGo }}</button>
+      </sc-if>
+    </div>
+  </div>
+</sc-if>
+
 <sc-if value="{{ showLogin }}" hint-placeholder-val="{{ false }}">
   <div data-noprint="1" data-keepcolor="1" style="position:fixed;inset:0;z-index:70;background:url(login-bg.jpg) center/cover no-repeat,url(login-art.svg) center bottom/auto 46% repeat-x,radial-gradient(ellipse at 70% 15%,#1f7a7a 0%,#0f3d3e 55%,#082526 100%);background-color:#0f3d3e;display:grid;place-items:center;padding:24px 16px 40px;overflow-y:auto">
     <div style="width:100%;max-width:410px;background:#f7f5f1;border-radius:20px;padding:26px 24px 20px;display:flex;flex-direction:column;gap:14px;box-shadow:0 24px 60px rgba(0,0,0,.35);border-top:4px solid #ff7a59">
@@ -1787,6 +1860,13 @@ button{transition:transform .08s ease,background-color .15s ease}button:active{t
         <input type="password" autocomplete="current-password" value="{{ loginPw }}" onChange="{{ onLoginPw }}" style="min-height:50px;padding:0 14px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:16px;direction:ltr">
         <sc-if value="{{ hasLoginErr }}" hint-placeholder-val="{{ false }}"><div style="background:oklch(0.95 0.035 28);color:oklch(0.42 0.16 28);border-radius:8px;padding:9px 11px;font-size:13.5px;font-weight:600">{{ loginErr }}</div></sc-if>
         <button onClick="{{ signIn }}" style="min-height:52px;border:none;background:#145457;color:#fff;border-radius:10px;font-weight:700;font-size:15px">{{ signInLbl }}</button>
+        <button onClick="{{ fp.toggle }}" style="align-self:center;border:none;background:transparent;color:#145457;font-size:13.5px;font-weight:600;text-decoration:underline;min-height:36px">{{ t.fpLink }}</button>
+        <sc-if value="{{ fp.open }}" hint-placeholder-val="{{ false }}"><div style="background:#fff;border:1px solid #e2ded6;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px">
+          <b style="font-size:14.5px">{{ t.fpTitle }}</b><div style="font-size:12.5px;color:#5f5a52;line-height:1.5">{{ t.fpHelp }}</div>
+          <input type="text" autocapitalize="none" spellcheck="false" value="{{ fp.login }}" onChange="{{ fp.onLogin }}" style="min-height:46px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:16px;direction:ltr">
+          <button onClick="{{ fp.send }}" style="min-height:46px;border:none;background:#145457;color:#fff;border-radius:10px;font-weight:700;font-size:14px">{{ fp.sendLbl }}</button>
+        </div></sc-if>
+        <sc-if value="{{ fp.sent }}" hint-placeholder-val="{{ false }}"><div style="background:#e5f4e4;color:#1e6b34;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.55;display:flex;flex-direction:column;gap:6px"><span>{{ t.fpSent }}</span><button onClick="{{ fp.back }}" style="align-self:flex-start;border:none;background:transparent;color:#145457;font-weight:700;text-decoration:underline;padding:0">{{ t.fpBack }}</button></div></sc-if>
         <div style="text-align:center;font-size:12.5px;color:#5f5a52;line-height:1.5">{{ t.signUpNote }}</div>
         <a href="/pricing" style="text-align:center;font-size:13.5px;font-weight:700;color:#145457">{{ t.seePricing }}</a>
       </sc-if>
@@ -2126,7 +2206,7 @@ signUpNote:'No account? The administrator creates accounts — ask them for your
 noProfile:'No profile found for this account. Ask the administrator.',inactive:'Your account is disabled.',openDemo:'Open demo mode instead',connecting:'Connecting…',
 liveBar:(h,s)=>'LIVE · Shared database'+(s?' · '+s:''),syncing:'Saving…',syncedAt:x=>'synced '+x,syncErr:'Not saved:',planLimit:(k,n)=>'Your subscription plan allows '+n+' '+({projects:'projects',activities:'activities',users:'users with access'}[k]||k)+'. Ask Injaz to upgrade the plan.',coRO:'Your company subscription has ended — the app is read-only until it is renewed.',coROBar:'⛔ Subscription ended — read-only. You can view and download reports; contact Injaz to renew.',coTrial:n=>n>0?'Trial: '+n+' day(s) left':'Trial ends today',coEnds:n=>'Subscription ends in '+n+' day(s) — contact Injaz to renew',coGrace:n=>'Subscription ended — '+Math.max(0,n)+' day(s) of grace left before read-only',
 pfTitle:'Companies & subscriptions',pfHelp:'Platform admin only. Each company sees only its own data. Users of a company sign in as name@code (DME keeps plain names).',pfNew:'New company (starts a 14-day trial on Basic)',pfCode:'Code: lowercase letters / numbers, e.g. acme',pfName:'Company name',pfNameAr:'Arabic name (optional)',pfCreate:'Create company',pfNeed:'Enter a code (2–30 lowercase letters, numbers or -) and a name',pfCreated:c=>'Company '+c+' created — 14-day trial',pfUse:(u,p,a)=>u+' users · '+p+' projects · '+a+' activities',pfLim:(u,p,a)=>(u==null?'∞':u)+' users · '+(p==null?'∞':p)+' proj · '+(a==null?'∞':a)+' act',pfSt:{trial:'Trial',active:'Active',past_due:'Payment due',cancelled:'Cancelled'},pfOpenEnd:'open-ended',pfEndsL:'until',pfAdminL:'admin:',pfNoAdmin:'none yet',pfLogin:c=>c==='dmc'?'Sign-in: plain username':'Sign-in: username@'+c,
-pfPlan:'Plan',pfStatus:'Subscription status',pfEnds:'Ends on (empty = open-ended)',pfNote:'Note (optional)',pfSaveSub:'Save subscription',pfPayT:'Record a payment',pfAmt:'Amount (EGP)',pfTo:'Paid until',pfMeth:{bank:'Bank transfer',cash:'Cash',cheque:'Cheque'},pfRef:'Reference / invoice no. (optional)',pfPayBtn:'Record payment',pfPayNeed:'Enter the amount and the date it is paid until',pfPayOk:'Payment recorded — subscription extended',pfCoSt:'Company access',pfCoActive:'Active',pfCoSusp:'Suspended',pfAdmT:'Company administrator',pfAdmHelp:'Creates the company\'s first admin. They then add their own users from the Users tab.',pfAdmUser:'Username (e.g. ahmed)',pfAdmName:'Full name',pfAdmPw:'Password (at least 10 characters)',pfAdmBtn:'Create admin account',pfAdmOk:l=>'Admin created — sign-in: '+l,bvFloors:'Floors — tap a floor to see its activities',loadingData:'Loading data…',al_pw:n=>'Set a new password for '+n,pwNew:'New password',pwPh:'At least 8 characters',pwSave:'Save password',pwShort:'Password must be at least 10 characters',soUnsent:n=>n+' update(s) on this device have not been sent yet. If you sign out now they will be deleted. Sign out anyway?',pwDemo:'Only in the live app',pwDone:n=>'Password changed for '+n+' — send it to them privately',planAt:d=>'as of cut-off '+d,offSaved:'No connection — saved on this device. It will be sent automatically when the internet is back.',offOpened:x=>`No internet — showing the data saved on this phone (${x}). Your updates are kept here and sent when the internet is back.`,offRelogin:'Please sign in again. Your saved updates are still on this phone and will be sent after you sign in.',offSent:n=>n+' saved update(s) sent',offBar:n=>'📶 Offline'+(n?' · '+n+' update(s) saved on this device, waiting to send':' · showing the last loaded data'),offWait:n=>'⏳ '+n+' update(s) waiting to send',offSendNow:'Send now',loadErrTxt:'Could not load data',
+pfPlan:'Plan',pfStatus:'Subscription status',pfEnds:'Ends on (empty = open-ended)',pfNote:'Note (optional)',pfSaveSub:'Save subscription',pfPayT:'Record a payment',pfAmt:'Amount (EGP)',pfTo:'Paid until',pfMeth:{bank:'Bank transfer',cash:'Cash',cheque:'Cheque'},pfRef:'Reference / invoice no. (optional)',pfPayBtn:'Record payment',pfPayNeed:'Enter the amount and the date it is paid until',pfPayOk:'Payment recorded — subscription extended',pfCoSt:'Company access',pfCoActive:'Active',pfCoSusp:'Suspended',pfAdmT:'Company administrator',pfAdmHelp:'Creates the company\'s first admin. They then add their own users from the Users tab.',pfAdmUser:'Username (e.g. ahmed)',pfAdmName:'Full name',pfAdmPw:'Password (at least 10 characters)',pfAdmBtn:'Create admin account',pfAdmOk:l=>'Admin created — sign-in: '+l,bvFloors:'Floors — tap a floor to see its activities',loadingData:'Loading data…',al_pw:n=>'Set a new password for '+n,pwNew:'New password',pwPh:'At least 8 characters',pwSave:'Save password',pwShort:'Password must be at least 10 characters',soUnsent:n=>n+' update(s) on this device have not been sent yet. If you sign out now they will be deleted. Sign out anyway?',pwDemo:'Only in the live app',pwDone:n=>'Temporary password set for '+n+' — send it to them privately; they choose their own at the next sign-in',planAt:d=>'as of cut-off '+d,offSaved:'No connection — saved on this device. It will be sent automatically when the internet is back.',offOpened:x=>`No internet — showing the data saved on this phone (${x}). Your updates are kept here and sent when the internet is back.`,offRelogin:'Please sign in again. Your saved updates are still on this phone and will be sent after you sign in.',offSent:n=>n+' saved update(s) sent',offBar:n=>'📶 Offline'+(n?' · '+n+' update(s) saved on this device, waiting to send':' · showing the last loaded data'),offWait:n=>'⏳ '+n+' update(s) waiting to send',offSendNow:'Send now',loadErrTxt:'Could not load data',
 adminTools:'Administrator tools',adminHelp:'Demo rows are marked is_demo and can be removed at any time without touching real data.',demoLoading:'Loading sample data… keep this page open',loadDemoDb:'Load demo data into database',removeDemoDb:'Remove demo data',demoLoaded:'Demo data loaded',demoRemoved:'Demo data removed',
 storageBadgeLive:'Shared · Supabase PostgreSQL · real-time',storageLive1:'Data is stored in a shared PostgreSQL database (Supabase). Every signed-in user sees the same data, and changes appear for others within seconds.',
 storageLive2:'Workflow rules (CM → Planning approval, approved updates locked, roles per discipline) are enforced by the database itself, not only by this screen. Every change is written to an audit log.',
@@ -2139,7 +2219,7 @@ signUpNote:'معندكش حساب؟ الحسابات بيعملها الأدمن
 noProfile:'لا يوجد ملف لهذا الحساب. تواصل مع المسؤول.',inactive:'حسابك موقوف.',openDemo:'فتح الوضع التجريبي بدلاً من ذلك',connecting:'جارٍ الاتصال…',
 liveBar:(h,s)=>'مباشر · قاعدة بيانات مشتركة'+(s?' · '+s:''),syncing:'جارٍ الحفظ…',syncedAt:x=>'آخر مزامنة '+x,syncErr:'لم يُحفظ:',planLimit:(k,n)=>'باقة الاشتراك بتسمح بـ '+n+' '+({projects:'مشروع',activities:'نشاط',users:'مستخدم شغال'}[k]||k)+' بس. كلّم إنجاز علشان تكبّر الباقة.',coRO:'اشتراك شركتك انتهى — التطبيق للقراءة بس لحد ما يتجدد.',coROBar:'⛔ الاشتراك انتهى — قراءة بس. تقدر تشوف وتنزّل التقارير؛ كلّم إنجاز للتجديد.',coTrial:n=>n>0?'فترة تجربة: باقي '+n+' يوم':'فترة التجربة بتخلص النهارده',coEnds:n=>'الاشتراك بيخلص بعد '+n+' يوم — كلّم إنجاز للتجديد',coGrace:n=>'الاشتراك خلص — باقي '+Math.max(0,n)+' يوم سماح قبل ما يبقى قراءة بس',
 pfTitle:'الشركات والاشتراكات',pfHelp:'لأدمن المنصة بس. كل شركة بتشوف بياناتها بس. مستخدمين أي شركة بيدخلوا بالاسم@كود الشركة، وDME بالاسم بس زي ما هو.',pfNew:'شركة جديدة (تبدأ بتجربة 14 يوم على الأساسية)',pfCode:'كود الشركة: حروف إنجليزي صغيرة أو أرقام',pfName:'اسم الشركة',pfNameAr:'الاسم بالعربي (اختياري)',pfCreate:'إنشاء الشركة',pfNeed:'اكتب كود (من 2 لـ 30 حرف إنجليزي صغير أو رقم) واسم الشركة',pfCreated:c=>'اتعملت الشركة '+c+' — تجربة 14 يوم',pfUse:(u,p,a)=>u+' مستخدم · '+p+' مشروع · '+a+' نشاط',pfLim:(u,p,a)=>(u==null?'∞':u)+' مستخدم · '+(p==null?'∞':p)+' مشروع · '+(a==null?'∞':a)+' نشاط',pfSt:{trial:'تجربة',active:'شغال',past_due:'متأخر في الدفع',cancelled:'ملغي'},pfOpenEnd:'مفتوح',pfEndsL:'لحد',pfAdminL:'الأدمن:',pfNoAdmin:'لسه مفيش',pfLogin:c=>c==='dmc'?'الدخول: باسم المستخدم بس':'الدخول: اسم المستخدم@'+c,
-pfPlan:'الباقة',pfStatus:'حالة الاشتراك',pfEnds:'تاريخ النهاية (فاضي = مفتوح)',pfNote:'ملاحظة (اختياري)',pfSaveSub:'حفظ الاشتراك',pfPayT:'تسجيل دفعة',pfAmt:'المبلغ (جنيه)',pfTo:'مدفوع لحد',pfMeth:{bank:'تحويل بنكي',cash:'كاش',cheque:'شيك'},pfRef:'رقم المرجع أو الفاتورة (اختياري)',pfPayBtn:'تسجيل الدفعة',pfPayNeed:'اكتب المبلغ والتاريخ اللي الدفعة مغطياه',pfPayOk:'الدفعة اتسجلت والاشتراك اتمد',pfCoSt:'دخول الشركة',pfCoActive:'شغالة',pfCoSusp:'موقوفة',pfAdmT:'أدمن الشركة',pfAdmHelp:'بيعمل أول أدمن للشركة، وبعدين هو يضيف مستخدمينه من تبويب المستخدمين.',pfAdmUser:'اسم المستخدم (مثلاً ahmed)',pfAdmName:'الاسم بالكامل',pfAdmPw:'كلمة المرور (10 حروف على الأقل)',pfAdmBtn:'إنشاء حساب الأدمن',pfAdmOk:l=>'الأدمن اتعمل — الدخول: '+l,bvFloors:'الأدوار — اضغط على أي دور لعرض أنشطته',loadingData:'جارٍ تحميل البيانات…',al_pw:n=>'عمل كلمة مرور جديدة لـ '+n,pwNew:'كلمة مرور جديدة',pwPh:'8 حروف على الأقل',pwSave:'حفظ كلمة المرور',pwShort:'كلمة المرور لازم 10 حروف على الأقل',soUnsent:n=>'فيه '+n+' تحديث على الجهاز ده لسه ما اتبعتش. لو خرجت دلوقتي هيتمسحوا. تخرج برضه؟',pwDemo:'متاح في النسخة المباشرة فقط',pwDone:n=>'تم تغيير كلمة مرور '+n+' — ابعتها له في رسالة خاصة',planAt:d=>'حتى يوم القطع '+d,offSaved:'لا يوجد اتصال — تم الحفظ على هذا الجهاز وسيُرسل تلقائياً عند عودة الإنترنت.',offOpened:x=>`مفيش نت — بنعرض البيانات المحفوظة على الموبايل (${x}). تحديثاتك بتتحفظ هنا وتتبعت لما النت يرجع.`,offRelogin:'سجّل الدخول تاني. تحديثاتك المحفوظة لسه على الموبايل وهتتبعت بعد ما تدخل.',offSent:n=>'تم إرسال '+n+' تحديث محفوظ',offBar:n=>'📶 بدون إنترنت'+(n?' · '+n+' تحديث محفوظ على الجهاز في انتظار الإرسال':' · يتم عرض آخر بيانات محمّلة'),offWait:n=>'⏳ '+n+' تحديث في انتظار الإرسال',offSendNow:'إرسال الآن',loadErrTxt:'تعذر تحميل البيانات',
+pfPlan:'الباقة',pfStatus:'حالة الاشتراك',pfEnds:'تاريخ النهاية (فاضي = مفتوح)',pfNote:'ملاحظة (اختياري)',pfSaveSub:'حفظ الاشتراك',pfPayT:'تسجيل دفعة',pfAmt:'المبلغ (جنيه)',pfTo:'مدفوع لحد',pfMeth:{bank:'تحويل بنكي',cash:'كاش',cheque:'شيك'},pfRef:'رقم المرجع أو الفاتورة (اختياري)',pfPayBtn:'تسجيل الدفعة',pfPayNeed:'اكتب المبلغ والتاريخ اللي الدفعة مغطياه',pfPayOk:'الدفعة اتسجلت والاشتراك اتمد',pfCoSt:'دخول الشركة',pfCoActive:'شغالة',pfCoSusp:'موقوفة',pfAdmT:'أدمن الشركة',pfAdmHelp:'بيعمل أول أدمن للشركة، وبعدين هو يضيف مستخدمينه من تبويب المستخدمين.',pfAdmUser:'اسم المستخدم (مثلاً ahmed)',pfAdmName:'الاسم بالكامل',pfAdmPw:'كلمة المرور (10 حروف على الأقل)',pfAdmBtn:'إنشاء حساب الأدمن',pfAdmOk:l=>'الأدمن اتعمل — الدخول: '+l,bvFloors:'الأدوار — اضغط على أي دور لعرض أنشطته',loadingData:'جارٍ تحميل البيانات…',al_pw:n=>'عمل كلمة مرور جديدة لـ '+n,pwNew:'كلمة مرور جديدة',pwPh:'8 حروف على الأقل',pwSave:'حفظ كلمة المرور',pwShort:'كلمة المرور لازم 10 حروف على الأقل',soUnsent:n=>'فيه '+n+' تحديث على الجهاز ده لسه ما اتبعتش. لو خرجت دلوقتي هيتمسحوا. تخرج برضه؟',pwDemo:'متاح في النسخة المباشرة فقط',pwDone:n=>'اتعملت كلمة سر مؤقتة لـ '+n+' — ابعتهاله في رسالة خاصة، وهيختار واحدة بتاعته أول ما يدخل',planAt:d=>'حتى يوم القطع '+d,offSaved:'لا يوجد اتصال — تم الحفظ على هذا الجهاز وسيُرسل تلقائياً عند عودة الإنترنت.',offOpened:x=>`مفيش نت — بنعرض البيانات المحفوظة على الموبايل (${x}). تحديثاتك بتتحفظ هنا وتتبعت لما النت يرجع.`,offRelogin:'سجّل الدخول تاني. تحديثاتك المحفوظة لسه على الموبايل وهتتبعت بعد ما تدخل.',offSent:n=>'تم إرسال '+n+' تحديث محفوظ',offBar:n=>'📶 بدون إنترنت'+(n?' · '+n+' تحديث محفوظ على الجهاز في انتظار الإرسال':' · يتم عرض آخر بيانات محمّلة'),offWait:n=>'⏳ '+n+' تحديث في انتظار الإرسال',offSendNow:'إرسال الآن',loadErrTxt:'تعذر تحميل البيانات',
 adminTools:'أدوات المسؤول',adminHelp:'الصفوف التجريبية معلّمة is_demo ويمكن حذفها في أي وقت دون المساس بالبيانات الحقيقية.',demoLoading:'جارٍ تحميل البيانات التجريبية… لا تغلق الصفحة',loadDemoDb:'تحميل بيانات تجريبية في القاعدة',removeDemoDb:'حذف البيانات التجريبية',demoLoaded:'تم تحميل البيانات التجريبية',demoRemoved:'تم حذف البيانات التجريبية',
 storageBadgeLive:'مشترك · Supabase PostgreSQL · لحظي',storageLive1:'البيانات محفوظة في قاعدة بيانات PostgreSQL مشتركة (Supabase). كل المستخدمين المسجلين يرون نفس البيانات، والتغييرات تظهر للآخرين خلال ثوانٍ.',
 storageLive2:'قواعد سير العمل (موافقة مدير الإنشاءات ثم التخطيط، قفل التحديثات المعتمدة، الصلاحيات حسب التخصص) تفرضها قاعدة البيانات نفسها وليس الشاشة فقط. كل تغيير يُسجَّل في سجل تدقيق.',
@@ -2170,7 +2250,7 @@ p_scurve:'S-curve — planned vs approved actual',p_weekly:'Weekly progress gain
 fl_draft:'Drafts (not submitted)',fl_cm:'Awaiting Construction Manager',fl_pl:'Awaiting Planning Engineer',fl_ret:'Returned for correction',fl_appr:'Approved in the last 7 days',
 la_startsN:n=>`${n} activities planned to start`,la_finishesN:n=>`${n} activities planned to finish`,la_riskN:n=>`${n} finishing activities at risk`,discLine:(n,d,m)=>`${n} act. · ${d} delayed · ${m} missing`,
 nuOpen:'+ Add user',nuClose:'Close',nuTitle:'New user',nuName:'E-mail or username',nuFull:'Full name',nuFullPh:'e.g. Mohamed Ali',uTitle:'Job title',uTitlePh:'e.g. Senior Site Engineer',uReports:'Reports to',uNoMgr:'— nobody',uTeamN:n=>`${n} report${n===1?'s':''} to them`,uEdit:'Edit',uSave:'Save',uViewList:'List',uViewTree:'Team structure',uViewProj:'By project',nuProj:'Projects (they see only these)',uProjHelp:'A new project starts with no engineers. Tap a name to put them on the project (✓) or take them off. No account yet? Tap + New account.',uProjN:n=>`${n} on the team`,uProjNone:'No team yet — site engineers and CM can’t see it',uProjNoAcc:'No account for this role yet',uProjNew:'+ New account',uNoTeam:n=>`${n} project${n===1?'':'s'} with no engineers yet:`,uNoTeamBtn:'Assign the team',impNewProj:c=>`New project ${c}: nobody on site can see it until the administrator assigns the team (Users › By project).`,treeHelp:'Who reports to whom. Change it from the list: “Reports to” on each user.',nuPw:'Password (at least 8 characters)',nuRole:'Role',nuDisc:'Discipline',nuCreate:'Create user',nuBusy:'Creating…',
-nuNote:'The colleague signs in straight away with this e-mail (or username) and password — no confirmation e-mail is needed. Send them the password separately and ask them to keep it private.',nuOk:'User created',nuOkConfirm:'User created — but Supabase still requires email confirmation. Turn off “Confirm email” so they can sign in.',
+nuNote:'The colleague signs in straight away with this username and password — no confirmation e-mail is needed. The password is temporary: they choose their own at the first sign-in. Send it to them privately.',nuOk:'User created',nuOkConfirm:'User created — but Supabase still requires email confirmation. Turn off “Confirm email” so they can sign in.',
 uAll:'All',uPendingL:'Waiting for access',uDisabledL:'Disabled',uSearch:'Search by name, e-mail or job title',uPending:'Needs discipline or project',
 permTitle:'What each role can do',perm_scope:'Projects visible',perm_update:'Enter & submit progress',perm_cm:'Check, adjust & approve (step 1)',perm_pl:'Final approval (step 2)',perm_import:'Import P6 schedule (CSV)',perm_reports:'Dashboard, S-curve & reports',perm_users:'Manage users & permissions',perm_chat:'Team chat',permAssigned:'Assigned',permAll:'All',
 chatBtn:'Chat',chatTitle:'Chats',chatNew:'New chat',chatSearch:'Search chats',chatPh:'Type a message',chatGeneral:'Project team',chatGeneralSub:'Everyone',chatProjSub:'Project group',chatEmpty:'Select a chat to start messaging',chatNoMsgs:'No messages yet — say hello.',chatPeople:'Start a chat with',chatYesterday:'Yesterday',chatToday:'Today',chatYou:'You',chatPhoto:'Photo',chatClose:'Close',chatBack:'←',
@@ -2191,7 +2271,7 @@ p_scurve:'منحنى S — المخطط مقابل الفعلي المعتمد',
 fl_draft:'مسودات (لم تُرسل)',fl_cm:'بانتظار مدير الإنشاءات',fl_pl:'بانتظار مهندس التخطيط',fl_ret:'مُعادة للتصحيح',fl_appr:'معتمدة في آخر 7 أيام',
 la_startsN:n=>`${n} نشاط مخطط بدؤه`,la_finishesN:n=>`${n} نشاط مخطط انتهاؤه`,la_riskN:n=>`${n} نشاط ينتهي ومعرّض للخطر`,discLine:(n,d,m)=>`${n} نشاط · ${d} متأخر · ${m} بدون تحديث`,
 nuOpen:'+ إضافة مستخدم',nuClose:'إغلاق',nuTitle:'مستخدم جديد',nuName:'الإيميل أو اسم المستخدم',nuFull:'الاسم بالكامل',nuFullPh:'مثلاً: محمد علي',uTitle:'المسمى الوظيفي',uTitlePh:'مثلاً: مهندس موقع أول',uReports:'تابع لـ',uNoMgr:'— محدش',uTeamN:n=>`${n} تابعين له`,uEdit:'تعديل',uSave:'حفظ',uViewList:'القايمة',uViewTree:'هيكل الفريق',uViewProj:'حسب المشروع',nuProj:'المشاريع (هيشوف دول بس)',uProjHelp:'المشروع الجديد بيبدأ من غير مهندسين. دوس على الاسم عشان تحطه على المشروع (✓) أو تشيله. لو مالوش حساب دوس + حساب جديد.',uProjN:n=>`${n} في فريق المشروع`,uProjNone:'مفيش فريق لسه — مهندسين الموقع ومدير الإنشاءات مش شايفينه',uProjNoAcc:'مفيش حساب للدور ده لسه',uProjNew:'+ حساب جديد',uNoTeam:n=>`${n} مشروع لسه مفيش عليهم مهندسين:`,uNoTeamBtn:'وزّع الفريق',impNewProj:c=>`مشروع جديد ${c}: محدش في الموقع هيشوفه غير لما الأدمن يوزّع الفريق (المستخدمين › حسب المشروع).`,treeHelp:'مين تابع لمين. غيّرها من القايمة: «تابع لـ» عند كل مستخدم.',nuPw:'كلمة المرور (8 أحرف على الأقل)',nuRole:'الدور',nuDisc:'التخصص',nuCreate:'إنشاء المستخدم',nuBusy:'جارٍ الإنشاء…',
-nuNote:'الزميل يقدر يدخل علطول بالإيميل (أو اسم المستخدم) والباسورد، من غير إيميل تأكيد. ابعتله الباسورد في رسالة لوحدها.',nuOk:'تم إنشاء المستخدم',nuOkConfirm:'تم إنشاء المستخدم — لكن Supabase لسه طالب تأكيد البريد. اقفل «تأكيد البريد» عشان يقدر يدخل.',
+nuNote:'الزميل يقدر يدخل علطول باسم المستخدم والباسورد، من غير إيميل تأكيد. الباسورد مؤقت: أول ما يدخل هيختار واحد بتاعه. ابعتهوله في رسالة لوحدها.',nuOk:'تم إنشاء المستخدم',nuOkConfirm:'تم إنشاء المستخدم — لكن Supabase لسه طالب تأكيد البريد. اقفل «تأكيد البريد» عشان يقدر يدخل.',
 uAll:'الكل',uPendingL:'بانتظار الصلاحيات',uDisabledL:'موقوف',uSearch:'ابحث بالاسم أو الإيميل أو المسمى',uPending:'محتاج تخصص أو مشروع',
 permTitle:'صلاحيات كل دور',perm_scope:'المشاريع الظاهرة',perm_update:'إدخال وإرسال التقدم',perm_cm:'المراجعة والتعديل والموافقة (الخطوة 1)',perm_pl:'الاعتماد النهائي (الخطوة 2)',perm_import:'استيراد جدول P6 (CSV)',perm_reports:'لوحة المتابعة ومنحنى S والتقارير',perm_users:'إدارة المستخدمين والصلاحيات',perm_chat:'محادثة الفريق',permAssigned:'المسندة',permAll:'الكل',
 chatBtn:'المحادثات',chatTitle:'المحادثات',chatNew:'محادثة جديدة',chatSearch:'ابحث في المحادثات',chatPh:'اكتب رسالة',chatGeneral:'فريق العمل',chatGeneralSub:'كل المستخدمين',chatProjSub:'مجموعة المشروع',chatEmpty:'اختر محادثة لبدء المراسلة',chatNoMsgs:'لا توجد رسائل بعد — ابدأ المحادثة.',chatPeople:'ابدأ محادثة مع',chatYesterday:'أمس',chatToday:'اليوم',chatYou:'أنت',chatPhoto:'صورة',chatClose:'إغلاق',chatBack:'→',
@@ -2655,6 +2735,40 @@ eTrial:'اكتب اسم الشركة واسمك ورقم موبايل أو إي�
 // bank transfer details shown on "My subscription" (empty = "the Injaz team will send them")
 const PAY_INFO={en:[],ar:[]};
 const FEAT_PLAN={report:'advanced',p6:'pro',qc:'pro'};
+Object.assign(I18N.en,{
+pfRstT:'Admin forgot the password',pfRstHelp:u=>'Gives the company admin ('+u+') a new temporary password and e-mails it to the company contact e-mail. They choose their own at sign-in.',pfRstBtn:'New password for the admin',
+pfRstConf:n=>'Give the admin of "'+n+'" a new temporary password? The old one stops working now.',pfRstOk:u=>'new temporary password for '+u,pfRstNoMail:'no contact e-mail for this company — give them the password yourself',eNoAdmin:'This company has no admin account yet.',
+fpLink:'Forgot your password?',fpTitle:'Reset your password',fpHelp:'Type your username (like admin@yourcompany). If the account has an e-mail on file we send it a link.',fpSend:'Send me a link',
+fpSent:'If this account has an e-mail on file, a link is on its way (check spam too; it works for 30 minutes). No e-mail? Ask your company administrator to give you a new password.',fpBack:'Back to sign in',
+rstTitle:'Choose a new password',rstHelp:'At least 10 characters. You will use it with your usual username.',rstPw:'New password',rstPw2:'Type it again',rstSave:'Save the new password',rstMismatch:'The two passwords are not the same.',
+rstBad:'This link is wrong, used or older than 30 minutes. Ask for a new one from the sign-in screen.',rstDone:u=>'Done. Sign in with your username '+u+' and the new password.',rstGo:'Go to sign in',
+tmBtn:'Add team from Excel',tmTitle:'Add your team from an Excel file',tmHelp:'1) Download the template. 2) Write one person per row (name, username, role, discipline, projects). 3) Upload it, check the list, then create the accounts. Each person gets a temporary password that they change at the first sign-in.',
+tmTpl:'Download the template',tmPick:'Upload the filled file',tmOkN:n=>n+' ready',tmBadN:n=>n+' need a fix (not created)',tmCreate:n=>'Create '+n+' accounts',tmClear:'Start again',
+tmProg:(i,n)=>'Creating '+i+' of '+n+'…',tmWait:'The server asks us to slow down — waiting a minute, then continuing…',tmDoneT:n=>n+' accounts created',tmSheet:'Download the sign-in list (Excel)',tmKeep:'Passwords are shown only now. Download the list and send each person their own line privately.',
+tmE_name:'name is empty',tmE_user:'username: English letters, numbers, dot or dash',tmE_dup:'username repeated in the file',tmE_exists:'username already exists',tmE_role:'unknown role',tmE_disc:'site engineer needs a discipline (CIV, ARC, LND, MEC, ELE)',tmW_proj:p=>'project not found: '+p,tmStop:'stopped — the plan user limit is reached',
+tmCols:['full_name','username','role','discipline','job_title','projects'],tmEx:[['Ahmed Ali','ahmed.ali','site','CIV','Site engineer','PX-1'],['Mona Samir','mona.samir','cm','CIV','Construction manager','PX-1'],['Omar Hassan','omar.h','planner','','Planning engineer','']],
+tmGuide:[['Column','What to write'],['full_name','Full name (required)'],['username','English, no spaces (required) — they sign in with it, like ahmed.ali@yourcompany'],['role','site / cm / planner / pm / qc / admin'],['discipline','for site engineers: CIV, ARC, LND, MEC, ELE'],['job_title','optional'],['projects','project codes separated by ; (optional)']],
+tmLogins:['Name','Username','Temporary password','Note'],
+gsPill:(a,b)=>'Getting started '+a+'/'+b,gsTitle:'Getting started with Injaz',gsHelp:'Four steps and your team is working. Tap a step to go there.',gsHide:'Hide this guide',gsClose:'Close',gsDone:'Done',gsGo:'Go',
+gsSteps:['Upload your schedule (Primavera P6 file or Excel). This creates the project and its activities.','Add your team: one by one, or all at once from an Excel file.','Put each engineer on their project.','Send each person their username and password. When the first update arrives, you are live.']
+});
+Object.assign(I18N.ar,{
+pfRstT:'الأدمن نسي كلمة السر',pfRstHelp:u=>'بيعمل لأدمن الشركة ('+u+') كلمة سر مؤقتة جديدة ويبعتها على إيميل الشركة. وهو بيختار واحدة بتاعته أول ما يدخل.',pfRstBtn:'كلمة سر جديدة للأدمن',
+pfRstConf:n=>'نعمل كلمة سر مؤقتة جديدة لأدمن "'+n+'"؟ القديمة هتبطل تشتغل دلوقتي.',pfRstOk:u=>'كلمة سر مؤقتة جديدة لـ '+u,pfRstNoMail:'الشركة دي ملهاش إيميل — اديله كلمة السر بنفسك',eNoAdmin:'الشركة دي لسه ملهاش حساب أدمن.',
+fpLink:'نسيت كلمة السر؟',fpTitle:'تغيير كلمة السر',fpHelp:'اكتب اسم المستخدم بتاعك (زي admin@شركتك). لو الحساب عليه إيميل مسجّل هنبعتله لينك.',fpSend:'ابعتلي لينك',
+fpSent:'لو الحساب ده عليه إيميل مسجّل، اللينك في الطريق (بص في الرسائل المزعجة كمان، وشغال ٣٠ دقيقة). مفيش إيميل؟ كلّم أدمن شركتك يعملك كلمة سر جديدة.',fpBack:'رجوع لتسجيل الدخول',
+rstTitle:'اختار كلمة سر جديدة',rstHelp:'١٠ حروف أو أكتر. هتدخل بيها مع اسم المستخدم بتاعك.',rstPw:'كلمة السر الجديدة',rstPw2:'اكتبها تاني',rstSave:'احفظ كلمة السر',rstMismatch:'الكلمتين مش زي بعض.',
+rstBad:'اللينك ده غلط، أو اتستخدم، أو عدّى عليه أكتر من ٣٠ دقيقة. اطلب لينك جديد من شاشة الدخول.',rstDone:u=>'تمام. ادخل باسم المستخدم '+u+' وكلمة السر الجديدة.',rstGo:'روح لتسجيل الدخول',
+tmBtn:'إضافة الفريق من إكسل',tmTitle:'ضيف فريقك من ملف إكسل',tmHelp:'١) نزّل النموذج. ٢) اكتب كل شخص في سطر (الاسم، اسم المستخدم، الدور، التخصص، المشاريع). ٣) ارفعه، راجع القايمة، واعمل الحسابات. كل واحد بياخد كلمة سر مؤقتة ويغيّرها أول ما يدخل.',
+tmTpl:'نزّل النموذج',tmPick:'ارفع الملف بعد ما تملاه',tmOkN:n=>n+' جاهزين',tmBadN:n=>n+' محتاجين تصليح (مش هيتعملوا)',tmCreate:n=>'اعمل '+n+' حساب',tmClear:'ابدأ من الأول',
+tmProg:(i,n)=>'بنعمل '+i+' من '+n+'…',tmWait:'السيرفر طالب نهدّى شوية — هنستنى دقيقة ونكمل…',tmDoneT:n=>'اتعمل '+n+' حساب',tmSheet:'نزّل قايمة الدخول (إكسل)',tmKeep:'كلمات السر بتظهر دلوقتي بس. نزّل القايمة وابعت لكل واحد السطر بتاعه في رسالة خاصة.',
+tmE_name:'الاسم فاضي',tmE_user:'اسم المستخدم: حروف إنجليزي أو أرقام أو نقطة أو شرطة',tmE_dup:'اسم المستخدم متكرر في الملف',tmE_exists:'اسم المستخدم موجود قبل كده',tmE_role:'الدور مش معروف',tmE_disc:'مهندس الموقع لازم له تخصص (CIV, ARC, LND, MEC, ELE)',tmW_proj:p=>'مشروع مش موجود: '+p,tmStop:'وقفنا — وصلت لعدد المستخدمين في باقتك',
+tmCols:['full_name','username','role','discipline','job_title','projects'],tmEx:[['أحمد علي','ahmed.ali','site','CIV','مهندس موقع','PX-1'],['منى سمير','mona.samir','cm','CIV','مدير تنفيذ','PX-1'],['عمر حسن','omar.h','planner','','مهندس تخطيط','']],
+tmGuide:[['العمود','تكتب فيه إيه'],['full_name','الاسم بالكامل (لازم)'],['username','بالإنجليزي من غير مسافات (لازم) — بيدخل بيه، زي ahmed.ali@شركتك'],['role','site مهندس موقع / cm مدير تنفيذ / planner تخطيط / pm مدير مشروع / qc جودة / admin أدمن'],['discipline','لمهندس الموقع: CIV مدني، ARC معماري، LND لاندسكيب، MEC ميكانيكا، ELE كهرباء'],['job_title','اختياري'],['projects','أكواد المشاريع بينها ; (اختياري)']],
+tmLogins:['الاسم','اسم المستخدم','كلمة السر المؤقتة','ملاحظة'],
+gsPill:(a,b)=>'ابدأ هنا '+a+'/'+b,gsTitle:'ابدأ مع إنجاز',gsHelp:'أربع خطوات وفريقك يشتغل. اضغط على أي خطوة تروح لها.',gsHide:'اخفي الدليل ده',gsClose:'قفل',gsDone:'خلصت',gsGo:'روح',
+gsSteps:['ارفع البرنامج الزمني (ملف بريمافيرا أو إكسل). ده بيعمل المشروع وأنشطته.','ضيف فريقك: واحد واحد، أو كلهم مرة واحدة من ملف إكسل.','حط كل مهندس على مشروعه.','ابعت لكل واحد اسم المستخدم وكلمة السر. أول ما يوصل أول تحديث، تبقى شغال.']
+});
 class Component extends DCLogic {
   state=(()=>{const s=load();return{data:s?s.data:seed(),lang:(s&&s.prefs&&s.prefs.lang)||'en',role:(s&&s.prefs&&s.prefs.role)||'site',eng:(s&&s.prefs&&ENG.indexOf(s.prefs.eng)>=0&&s.prefs.eng)||'CIV',
     tab:{site:'week',cm:'review',planner:'review',pm:'dash',qc:'qc'},offline:false,obN:0,pwFor:null,pwVal:'',pwBusy:false,bvFl:'',repMode:'ext',repNotes:null,repGhost:false,pdfBusy:false,wrList:[],wrOpen:false,wrTo:{cm:true,pm:true,consultant:false},wrNote:'',wrBusy:false,cutDow:(()=>{try{const v=localStorage.getItem('dmc-erp:cutDow');return v==null?4:Number(v);}catch(e){return 4;}})(),push:'',pushAskHidden:(()=>{try{return localStorage.getItem('dmc-erp:pushAsk')==='no';}catch(e){return false;}})(),detail:null,review:null,form:null,errors:[],q:'',sProj:'all',sFilter:'all',plProj:'P1',plFilter:'all',mode:'demo',auth:'none',user:null,profile:null,syncing:false,lastSync:'',loadErr:'',settingsDb:{},loginEmail:'',loginPw:'',loginErr:'',loginBusy:false,connUrl:connCfg().url,connKey:connCfg().key,wide:false,liveArm:'',pmProj:'all',dlProj:'all',
@@ -2746,6 +2860,7 @@ class Component extends DCLogic {
     let n=0;const go=()=>{if(window.DMC_CONFIG===undefined&&n++<15){setTimeout(go,100);return;}this.initConn();};go();
     if(/^https?:$/.test(location.protocol)&&'serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});setTimeout(()=>warmCache(),8000);
       navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.type==='dmc-push-open'&&e.data.url==='#chat')this.setState({chatOpen:true,settings:false});});}
+    {const m=/^#reset=([0-9a-f]{48})$/.exec(location.hash||'');if(m){this._rstTok=m[1];this.setState({rst:{on:true,pw:'',pw2:''}});try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}}
     {const m=/^#b=(.+)$/.exec(location.hash||'');if(m){try{const v=decodeURIComponent(m[1]),i=v.indexOf('|');if(i>0)this._goBldg={pid:v.slice(0,i),b:v.slice(i+1)};}catch(e){}try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}}
     window.addEventListener('hashchange',()=>{const m=/^#b=(.+)$/.exec(location.hash||'');if(!m)return;try{const v=decodeURIComponent(m[1]),i=v.indexOf('|');if(i>0){this._goBldg={pid:v.slice(0,i),b:v.slice(i+1)};this.applyGoBldg();}}catch(e){}try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}});
     if(location.hash==='#chat'){this._openChatAfterLogin=true;try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}}
@@ -2995,18 +3110,89 @@ class Component extends DCLogic {
   async removeDemoFromDb(){const sb=this._sb,t=this.T();if(this._demoBusy||this.state.syncing)return;if(this.state.liveArm!=='remove'){this.setState({liveArm:'remove'});return;}this.setState({liveArm:'',syncing:true});
     try{let r=await sb.from('notifications').delete().like('id','R_seed%');if(r.error)throw r.error;r=await sb.from('projects').delete().eq('is_demo',true);if(r.error)throw r.error;this.toast(t.demoRemoved);}
     catch(e){this.toast(t.syncErr+' '+(e.message||e));}this.setState({syncing:false});await this.reloadLive();}
+  // one account in the admin's company; f = {name (username), pw, full, role, disc, title, mgr, projs}; temporary password (db/42)
+  async mkUser(f){const name=(f.name||'').trim(),email=this.mkEmail(name,this.coDom());const c=connCfg(),m=await sbLib();
+    // separate client without a stored session, so the administrator stays signed in
+    const tmp=m.createClient(c.url,c.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'dmc-erp-newuser'}});
+    const full=(f.full||'').trim()||name;const al=await this._sb.rpc('admin_allow_signup',{p_email:email});if(al.error)throw al.error;
+    const r=await tmp.auth.signUp({email,password:f.pw,options:{data:{full_name:full,temp_pw:true}}});if(r.error)throw r.error;
+    const id=r.data&&r.data.user&&r.data.user.id;
+    if(id){const u=await this._sb.from('profiles').update({role:f.role,discipline:f.disc||null,full_name:full,email,job_title:(f.title||'').trim()||null,reports_to:f.mgr||null,active:true}).eq('id',id);if(u.error)throw u.error;const cf=await this._sb.rpc('admin_confirm_user',{p_user:id});if(cf.error)console.warn(cf.error);
+      const pj=(f.projs||[]).map(pid=>({project_id:pid,user_id:id}));if(pj.length){const pm=await this._sb.from('project_members').insert(pj);if(pm.error)throw pm.error;}}
+    return {id,email,login:this.loginOf(email)};}
+  loginOf(email){const m=/^(.*)@([a-z0-9-]+)\.local$/i.exec(email||'');return m?(m[2].toLowerCase()==='dmc'?m[1]:m[1]+'@'+m[2].toLowerCase()):(email||'');}
   async createUser(){const s=this.state,t=this.T(),f=s.nu,name=(f.name||'').trim();if(!name||(f.pw||'').length<10){this.toast(t.signUpNeed);return;}
-    const email=this.mkEmail(name,this.coDom());this.setState({nuBusy:true});
-    try{const c=connCfg(),m=await sbLib();
-      // separate client without a stored session, so the administrator stays signed in
-      const tmp=m.createClient(c.url,c.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'dmc-erp-newuser'}});
-      const full=(f.full||'').trim()||name;const al=await this._sb.rpc('admin_allow_signup',{p_email:email});if(al.error)throw al.error;const r=await tmp.auth.signUp({email,password:f.pw,options:{data:{full_name:full}}});if(r.error)throw r.error;
-      const id=r.data&&r.data.user&&r.data.user.id;
-      if(id){const u=await this._sb.from('profiles').update({role:f.role,discipline:f.disc||null,full_name:full,email,job_title:(f.title||'').trim()||null,reports_to:f.mgr||null,active:true}).eq('id',id);if(u.error)throw u.error;const cf=await this._sb.rpc('admin_confirm_user',{p_user:id});if(cf.error)console.warn(cf.error);
-        const pj=(f.projs||[]).map(pid=>({project_id:pid,user_id:id}));if(pj.length){const pm=await this._sb.from('project_members').insert(pj);if(pm.error)throw pm.error;}}
+    this.setState({nuBusy:true});
+    try{await this.mkUser(f);
       this.setState({nu:{name:'',pw:'',role:'site',disc:'CIV',full:'',title:'',mgr:null,projs:[]},nuOpen:false});this.toast(t.nuOk);}
     catch(e){this.toast(t.syncErr+' '+(e.message||e));}
     this.setState({nuBusy:false});await this.loadAdmin();}
+  // team from Excel (db/42 wizard)
+  async tmTemplate(){const t=this.T();let X;try{X=await loadXLSX();}catch(e){this.toast(t.qrErr);return;}
+    const wb=X.utils.book_new(),ws=X.utils.aoa_to_sheet([t.tmCols].concat(t.tmEx));ws['!cols']=t.tmCols.map((c,i)=>({wch:i===4?24:18}));
+    t.tmCols.forEach((c,i)=>{const a=X.utils.encode_cell({r:0,c:i});if(ws[a])ws[a].s={font:{bold:true,color:{rgb:'FFFFFF'}},fill:{fgColor:{rgb:'145457'}}};});
+    X.utils.book_append_sheet(wb,ws,'Team');const g=X.utils.aoa_to_sheet(t.tmGuide);g['!cols']=[{wch:14},{wch:80}];X.utils.book_append_sheet(wb,g,'Guide');
+    X.writeFile(wb,'Injaz_team_template.xlsx');}
+  async tmFile(e){const file=e.target.files&&e.target.files[0];e.target.value='';if(!file)return;const t=this.T();let X;try{X=await loadXLSX();}catch(x){this.toast(t.qrErr);return;}
+    try{const wb=/\.csv$/i.test(file.name)?X.read(await file.text(),{type:'string'}):X.read(await file.arrayBuffer(),{type:'array'}),ws=wb.Sheets[wb.SheetNames.indexOf('Team')>=0?'Team':wb.SheetNames[0]];
+      const rows=X.utils.sheet_to_json(ws,{header:1,defval:'',raw:false,blankrows:false});this.setState({tmRows:this.tmParse(rows),tmRes:null});}
+    catch(x){this.toast(t.syncErr+' '+(x.message||x));}}
+  tmParse(rows){const t=this.T(),D=this.D();if(!rows||!rows.length)return [];
+    const norm=v=>String(v==null?'':v).trim(),low=v=>norm(v).toLowerCase(),AR=v=>low(v).replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ');
+    const HK={full:['full_name','name','full name','الاسم','الاسم بالكامل'],user:['username','user','user name','اسم المستخدم'],role:['role','الدور'],disc:['discipline','التخصص'],title:['job_title','title','job title','المسمي الوظيفي','الوظيفه'],projs:['projects','project','المشاريع','المشروع']};
+    const head=rows[0].map(AR),col={};Object.keys(HK).forEach(k=>{col[k]=head.findIndex(h=>HK[k].map(AR).indexOf(h)>=0);});
+    const body=col.full<0&&col.user<0?rows:rows.slice(1);if(col.full<0&&col.user<0){['full','user','role','disc','title','projs'].forEach((k,i)=>{col[k]=i;});}
+    const RA={site:['site','site engineer','engineer','مهندس موقع','موقع','مهندس'],cm:['cm','construction manager','مدير تنفيذ','مدير موقع','مدير الموقع'],planner:['planner','planning','planning engineer','تخطيط','مهندس تخطيط'],pm:['pm','project manager','planning manager','مدير مشروع','مدير المشروع','مدير تخطيط'],qc:['qc','quality','مهندس جوده','جوده'],admin:['admin','administrator','ادمن','مدير النظام']};
+    const DA={CIV:['civ','civil','st','مدني','انشائي'],ARC:['arc','arch','architectural','ar','معماري','تشطيبات'],LND:['lnd','landscape','لاندسكيب','زراعه'],MEC:['mec','mech','mechanical','me','ميكانيكا','ميكانيكي'],ELE:['ele','elec','electrical','el','كهرباء']};
+    const pick=(A,v)=>{const x=AR(v);return Object.keys(A).find(k=>A[k].map(AR).indexOf(x)>=0)||null;};
+    const taken=new Set((this.state.users||[]).map(u=>String(u.email||'').toLowerCase())),seen={};const projs=(D&&D.projects||[]).filter(p=>p.src!=='demo');
+    return body.map((r,i)=>{const g=k=>col[k]>=0?norm(r[col[k]]):'';const full=g('full');let user=low(g('user')).replace(/\s+/g,'.');
+      if(!user&&/^[a-z .'-]+$/i.test(full))user=full.toLowerCase().trim().replace(/\s+/g,'.').replace(/[^a-z0-9._-]/g,'');
+      const role=pick(RA,g('role')||'site'),disc=pick(DA,g('disc')),errs=[],warns=[],pids=[];
+      if(!full&&!user)return null;
+      if(!full)errs.push(t.tmE_name);if(!/^[a-z0-9][a-z0-9._-]{1,39}$/.test(user))errs.push(t.tmE_user);
+      else{const em=this.mkEmail(user,this.coDom());if(taken.has(em))errs.push(t.tmE_exists);if(seen[user])errs.push(t.tmE_dup);seen[user]=1;}
+      if(!role)errs.push(t.tmE_role);if(role==='site'&&!disc)errs.push(t.tmE_disc);
+      g('projs').split(/[;,|،]+/).map(x=>x.trim()).filter(Boolean).forEach(c=>{const p=projs.find(p=>low(p.code)===c.toLowerCase()||low(pShort(p))===c.toLowerCase());if(p){if(pids.indexOf(p.id)<0)pids.push(p.id);}else warns.push(t.tmW_proj(c));});
+      return {n:i+1,full,user,role,disc:(role==='site'||role==='cm')?disc:null,title:g('title'),pids,errs,warns};}).filter(Boolean);}
+  async tmCreate(){const s=this.state,t=this.T();if(s.tmBusy||!this.live())return;const list=(s.tmRows||[]).filter(r=>!r.errs.length);if(!list.length)return;
+    this.setState({tmBusy:true,tmProg:t.tmProg(1,list.length)});const res=[];let stop=false;
+    for(let i=0;i<list.length;i++){const r=list[i];if(stop){res.push({full:r.full,login:'',pw:'',note:t.tmStop});continue;}
+      this.setState({tmProg:t.tmProg(i+1,list.length)});const pw=this.genPw();let done=false,tries=0;
+      while(!done){try{const u=await this.mkUser({name:r.user,pw,full:r.full,role:r.role,disc:r.disc,title:r.title,projs:r.pids});res.push({full:r.full,login:u.login,pw,note:''});done=true;}
+        catch(e){const m=String(e&&e.message||e);
+          if((/rate limit|too many|429/i.test(m)||(e&&e.status===429))&&tries<3){tries++;this.setState({tmProg:t.tmWait});await new Promise(ok=>setTimeout(ok,62000));continue;}
+          if(/PLAN_LIMIT/.test(m))stop=true;res.push({full:r.full,login:'',pw:'',note:this.errTx(m)});done=true;}}}
+    this.setState({tmBusy:false,tmProg:'',tmRes:res,tmRows:null});await this.loadAdmin();}
+  async tmSheet(){const t=this.T(),res=this.state.tmRes||[];let X;try{X=await loadXLSX();}catch(e){this.toast(t.qrErr);return;}
+    const url=(typeof location!=='undefined'?location.origin:'')+'/login';
+    const ws=X.utils.aoa_to_sheet([t.tmLogins].concat(res.map(r=>[r.full,r.login,r.pw,r.note||url])));ws['!cols']=[{wch:24},{wch:24},{wch:18},{wch:40}];
+    const wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,'Logins');X.writeFile(wb,'Injaz_team_logins.xlsx');}
+  // platform: the company admin forgot the password (db/42)
+  async pfResetAdmin(){const s=this.state,t=this.T(),c=this.pfCur();if(!c||s.pfBusy)return;
+    if(typeof window!=='undefined'&&window.confirm&&!window.confirm(t.pfRstConf(c.name)))return;
+    this.setState({pfBusy:true});const pw=this.genPw();
+    try{const r=await this._sb.rpc('platform_reset_admin',{p_company:c.id,p_password:pw});if(r.error)throw r.error;const d=r.data||{},login=this.loginOf(d.email);let sent='',ok=false;
+      if(d.to){try{const x=await this._sb.functions.invoke('mailer',{body:{kind:'reset_pw',to:d.to,company:d.company||c.name,login,password:pw,name:d.name||'',lang:s.lang==='en'?'en':'ar'}});
+        const m=x.data||{};ok=!!m.ok;sent=m.ok?t.pfMailOk(d.to):t.pfMailFail(m.error==='not_configured'?t.pfMailNoCfg:(m.error||(x.error&&x.error.message)||''));}catch(err){sent=t.pfMailFail(err.message||'');}}
+      else sent=t.pfRstNoMail;
+      this.setState({pfE:Object.assign({},this.state.pfE||{},{rShow:ok?'':login+'  ·  '+pw})});this.toast(t.pfRstOk(login)+' · '+sent);}
+    catch(err){const m=String(err.message||err);this.toast(/NO_ADMIN/.test(m)?t.eNoAdmin:t.syncErr+' '+this.errTx(m));}
+    this.setState({pfBusy:false});}
+  // sign-in screen: forgot password + the reset link from the e-mail (db/42)
+  async fpSend(){const s=this.state,f=s.fp||{},v=(f.login!=null?f.login:s.loginEmail||'').trim();if(!v||f.busy)return;
+    this.setState({fp:Object.assign({},f,{busy:true})});
+    try{const sb=this._sb||await getSB(connCfg());await sb.rpc('request_password_reset',{p_login:v,p_lang:s.lang==='en'?'en':'ar'});}catch(e){}
+    this.setState({fp:Object.assign({},this.state.fp||{},{busy:false,sent:true})});}
+  async rstSave(){const s=this.state,t=this.T(),r=s.rst||{};if(r.busy)return;
+    if((r.pw||'').length<10){this.setState({rst:Object.assign({},r,{err:t.pwShort})});return;}
+    if(r.pw!==r.pw2){this.setState({rst:Object.assign({},r,{err:t.rstMismatch})});return;}
+    this.setState({rst:Object.assign({},r,{busy:true,err:''})});
+    try{const sb=this._sb||await getSB(connCfg());const x=await sb.rpc('reset_password_token',{p_token:this._rstTok||'',p_password:r.pw});
+      if(x.error)throw x.error;this._rstTok=null;this.setState({rst:{on:true,done:String(x.data||'')},loginEmail:String(x.data||'')});}
+    catch(e){const m=String(e.message||e);this.setState({rst:Object.assign({},this.state.rst||{},{busy:false,pw:'',pw2:'',err:/RESET_BAD/.test(m)?t.rstBad:m})});}}
+  // getting-started guide for a company admin
+  gsKey(){const c=this.state.co;return 'dmc-erp:gs:'+((c&&c.id)||'x');}
   importJson(e){const file=e.target.files&&e.target.files[0];e.target.value='';if(!file)return;const t=this.T(),r=new FileReader();
     r.onload=()=>{try{const j=JSON.parse(String(r.result)),d=j&&j.data;if(!d||!Array.isArray(d.projects)||!Array.isArray(d.activities)||!Array.isArray(d.updates))throw 0;
       this.set({data:normalize(d),settings:false,detail:null,review:null,form:null},()=>this.toast(t.t_imported));}catch(x){this.toast(t.t_badJson);}};r.readAsText(file);}
@@ -4101,7 +4287,7 @@ class Component extends DCLogic {
       amt:pfE.amt||'',onAmt:e=>this.pfSet('amt',e.target.value),to:pfE.to||'',onTo:e=>this.pfSet('to',e.target.value),ref:pfE.ref||'',onRef:e=>this.pfSet('ref',e.target.value),
       meths:[['bank',t.pfMeth.bank],['cash',t.pfMeth.cash],['cheque',t.pfMeth.cheque]].map(([k,l])=>chip(l,(pfE.method||'bank')===k,()=>this.pfSet('method',k))),pay:()=>this.pfPay(),
       aUser:pfE.aUser||'',onAUser:e=>this.pfSet('aUser',e.target.value),aName:pfE.aName||'',onAName:e=>this.pfSet('aName',e.target.value),
-      aPw:pfE.aPw||'',onAPw:e=>this.pfSet('aPw',e.target.value),mkAdmin:()=>this.pfAdmin(),aMail:pfE.aMail||'',onAMail:e=>this.pfSet('aMail',e.target.value),genPw:()=>this.pfSet('aPw',this.genPw()),hasShow:!!pfE.aShow,aShow:pfE.aShow||''};
+      aPw:pfE.aPw||'',onAPw:e=>this.pfSet('aPw',e.target.value),mkAdmin:()=>this.pfAdmin(),aMail:pfE.aMail||'',onAMail:e=>this.pfSet('aMail',e.target.value),genPw:()=>this.pfSet('aPw',this.genPw()),hasShow:!!pfE.aShow,aShow:pfE.aShow||'',rHelp:t.pfRstHelp(pfC&&pfC.owner_email?this.loginOf(pfC.owner_email):t.pfNoAdmin),hasRShow:!!pfE.rShow,rShow:pfE.rShow||'',resetAdm:()=>this.pfResetAdmin(),rLbl:s.pfBusy?t.wait:t.pfRstBtn};
     // subscription (db/40): my plan, usage, locked features, plans, pay by transfer; platform: trial + payment requests
     const isArS=s.lang==='ar',fmtN=n=>Number(n||0).toLocaleString(isArS?'ar-EG':'en-US'),money=n=>n==null?'—':fmtN(n)+(isArS?' ج':' EGP');
     const sbS=s.sub||{},sbE=s.sbE||{},sbPer=sbE.period||'month',coS=s.co||{},sbPlans=sbS.plans||[];
@@ -4328,7 +4514,38 @@ class Component extends DCLogic {
         open:()=>{this.aiWarm();this.setState({botOpen:true,chatOpen:false,notifOpen:false,settings:false},()=>setTimeout(scr,30));},close:()=>{try{window.speechSynthesis&&window.speechSynthesis.cancel();}catch(e){}this.ttsStop();if(this._rec)try{this._rec.abort();}catch(e){}this.setState({botOpen:false});},clear:()=>this.setState({botMsgs:[]}),
         fab:!s.botOpen&&!s.chatOpen&&!s.report&&!s.notifOpen&&!this.pfOnly()&&this.feat('assistant'),fabB:s.wide?'22px':'84px',icon:ico('bot','#ffffff')};
     }
-    return{bot,...liveVals,qcV,qcIcon:ico('qc','#0f3d3e'),canPw,usersList,uTree,uViews,uTreeOn:show.users&&s.uView==='tree',uListOn:s.uView!=='tree'&&s.uView!=='proj',uProjOn:show.users&&s.uView==='proj',uProj,uNoTeam,uNoTeamOn:show.users&&uNoTeam.length>0,uNoTeamTxt:t.uNoTeam(uNoTeam.length),uNoTeamCodes:uNoTeam.join(', '),uNoTeamGo:()=>this.setState({uView:'proj'}),edV,usersEmpty:show.users&&!usersList.length,uStats,uq:s.uq,onUq:e=>this.setState({uq:e.target.value}),nuOpen:s.nuOpen,nuBtn:s.nuOpen?t.nuClose:t.nuOpen,toggleNu:()=>this.setState({nuOpen:!s.nuOpen}),nuV,permHead,permCells,
+    // db/42: forgot password, reset link, team from Excel, getting-started guide
+    const fpS=s.fp||{},fpV={open:!!fpS.open&&!fpS.sent,sent:!!fpS.sent,login:fpS.login!=null?fpS.login:(s.loginEmail||''),onLogin:e=>this.setState({fp:Object.assign({},s.fp||{},{login:e.target.value})}),
+      toggle:()=>this.setState({fp:{open:!fpS.open,login:s.loginEmail||''}}),send:()=>this.fpSend(),sendLbl:fpS.busy?t.wait:t.fpSend,back:()=>this.setState({fp:{}})};
+    const rsS=s.rst||{},rstV={on:!!rsS.on,form:!!rsS.on&&!rsS.done,done:!!rsS.done,doneTx:t.rstDone(rsS.done||''),pw:rsS.pw||'',pw2:rsS.pw2||'',err:rsS.err||'',hasErr:!!rsS.err,
+      onPw:e=>this.setState({rst:Object.assign({},this.state.rst||{},{pw:e.target.value})}),onPw2:e=>this.setState({rst:Object.assign({},this.state.rst||{},{pw2:e.target.value})}),
+      save:()=>this.rstSave(),saveLbl:rsS.busy?t.wait:t.rstSave,go:()=>this.setState({rst:null})};
+    const tmRows=s.tmRows||null,tmOk=tmRows?tmRows.filter(r=>!r.errs.length):[],tmBad=tmRows?tmRows.filter(r=>r.errs.length):[];
+    const tmV={open:!!s.tmOpen,toggle:()=>this.setState({tmOpen:!s.tmOpen,nuOpen:false}),tpl:()=>this.tmTemplate(),onFile:e=>this.tmFile(e),
+      hasRows:!!(tmRows&&tmRows.length),okN:t.tmOkN(tmOk.length),badN:t.tmBadN(tmBad.length),hasBad:tmBad.length>0,
+      rows:(tmRows||[]).slice().sort((a,b)=>(b.errs.length?1:0)-(a.errs.length?1:0)).map(r=>({key:'tm'+r.n,n:r.n,full:r.full||'—',user:r.user?this.loginOf(this.mkEmail(r.user,this.coDom())):'—',
+        role:t['prole_'+r.role]||r.role||'—',disc:r.disc||'',projs:r.pids.map(id=>{const p=(D.projMap||{})[id];return p?pShort(p):id;}).join(', '),
+        msg:r.errs.concat(r.warns).join(' · '),hasMsg:!!(r.errs.length||r.warns.length),bd:r.errs.length?'#e85d3c':'#e2ded6',mc:r.errs.length?'#a32020':'#a8650a',ic:r.errs.length?'✕':'✓',icC:r.errs.length?'#a32020':'#1e6b34'})),
+      canCreate:tmOk.length>0&&!s.tmBusy,create:()=>this.tmCreate(),createLbl:s.tmBusy?(s.tmProg||t.wait):t.tmCreate(tmOk.length),busy:!!s.tmBusy,clear:()=>this.setState({tmRows:null,tmRes:null}),
+      hasRes:!!(s.tmRes&&s.tmRes.length),resT:t.tmDoneT((s.tmRes||[]).filter(r=>r.login).length),res:(s.tmRes||[]).map((r,i)=>({key:'tr'+i,full:r.full,login:r.login||'—',pw:r.pw||'',note:r.note||'',hasNote:!!r.note})),sheet:()=>this.tmSheet()};
+    const gsAdm=this.live()&&!pfOnly&&s.profile&&s.profile.role==='admin'&&s.co&&s.co.id&&s.co.code!=='dmc'&&s.co.code!=='injaz'&&s.lastSync;
+    let gsV={pill:false,open:false};
+    if(gsAdm){let off=false;try{off=localStorage.getItem(this.gsKey())==='off';}catch(e){}
+      const realP=D.projects.filter(p=>p.src!=='demo'),realA=D.acts.filter(a=>a.src!=='demo');
+      const team=(s.users||[]).filter(u=>u.active!==false&&u.role!=='admin');
+      const memS=new Set((s.members||[]).map(m=>m.project_id));
+      const upd=(s.data.updates||[]).some(u=>u.src!=='demo'&&u.src!=='opening');
+      const done=[realP.length>0&&realA.length>0,team.length>0,realP.length>0&&realP.every(p=>memS.has(p.id)),upd];
+      const go=[()=>{this.set({role:'planner',tab:Object.assign({},s.tab,{planner:'import'}),gsOpen:false,detail:null});this.top();},
+        ()=>{this.setState({tab:Object.assign({},s.tab,{[role]:'users'}),tmOpen:true,uView:'list',gsOpen:false,detail:null});this.loadAdmin();this.top();},
+        ()=>{this.setState({tab:Object.assign({},s.tab,{[role]:'users'}),uView:'proj',gsOpen:false,detail:null});this.loadAdmin();this.top();},
+        ()=>{this.setState({tab:Object.assign({},s.tab,{[role]:'users'}),uView:'list',gsOpen:false,detail:null});this.loadAdmin();this.top();}];
+      const nDone=done.filter(Boolean).length,all=nDone===done.length;
+      if(!off&&!all&&!this._gsAuto&&nDone===0){this._gsAuto=true;let seen=false;try{seen=localStorage.getItem(this.gsKey()+':seen')==='1';localStorage.setItem(this.gsKey()+':seen','1');}catch(e){}if(!seen)setTimeout(()=>this.setState({gsOpen:true}),0);}
+      gsV={pill:!off&&!all&&!s.gsOpen,open:!!s.gsOpen,pillTx:t.gsPill(nDone,done.length),pillB:s.wide?'22px':'84px',toggle:()=>this.setState({gsOpen:!s.gsOpen}),close:()=>this.setState({gsOpen:false}),
+        hide:()=>{try{localStorage.setItem(this.gsKey(),'off');}catch(e){}this.setState({gsOpen:false});},
+        steps:t.gsSteps.map((x,i)=>({key:'gs'+i,n:done[i]?'✓':String(i+1),tx:x,nBg:done[i]?'#1e6b34':'#145457',op:done[i]?'0.65':'1',btn:done[i]?t.gsDone:t.gsGo,onClick:go[i]}))};}
+    return{gs:gsV,tm:tmV,fp:fpV,rst:rstV,bot,...liveVals,qcV,qcIcon:ico('qc','#0f3d3e'),canPw,usersList,uTree,uViews,uTreeOn:show.users&&s.uView==='tree',uListOn:s.uView!=='tree'&&s.uView!=='proj',uProjOn:show.users&&s.uView==='proj',uProj,uNoTeam,uNoTeamOn:show.users&&uNoTeam.length>0,uNoTeamTxt:t.uNoTeam(uNoTeam.length),uNoTeamCodes:uNoTeam.join(', '),uNoTeamGo:()=>this.setState({uView:'proj'}),edV,usersEmpty:show.users&&!usersList.length,uStats,uq:s.uq,onUq:e=>this.setState({uq:e.target.value}),nuOpen:s.nuOpen,nuBtn:s.nuOpen?t.nuClose:t.nuOpen,toggleNu:()=>this.setState({nuOpen:!s.nuOpen}),nuV,permHead,permCells,
       db,ch,chatBtnOn:!this.pfOnly(),chatOpen:s.chatOpen,chatUnread,chatHasUnread:chatUnread>0,openChat:()=>{this.setState({chatOpen:true,settings:false});if(this.live())this.reloadChat();},
       photoNote:live?t.photoNoteLive:t.photoNote,retTitle:d.retBy?t.returnedBy(d.retBy):t.returnedNote,importJson:e=>this.importJson(e),t,dir:L==='ar'?'rtl':'ltr',lang:L,today:TODAY,roles,tabs,show,toast:s.toast,hasToast:!!s.toast,
       showPushAsk:live&&s.auth==='ready'&&s.push==='off'&&!s.pushAskHidden&&!s.settings,pushIsOn:s.push==='on',pushIsIOS:s.push==='ios',pushCanOn:s.push==='off'||s.push==='',

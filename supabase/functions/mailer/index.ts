@@ -1,10 +1,11 @@
 // Edge Function `mailer` (deploy with verify_jwt OFF — it checks callers itself).
 // Two callers:
 //  1. The app, as the platform owner (my_company().platform_admin = injaz account with the 2FA code):
-//     { kind: "welcome", to, company, login, password, name?, lang? }
+//     { kind: "welcome" | "reset_pw", to, company, login, password, name?, lang? }
 //  2. The database (db/41 mail_send via pg_net) with header x-mail-secret, checked by RPC mail_hook_ok:
 //     new_trial {company,name,email,phone} → ADMIN_EMAIL · trial_end {to,company,days,ends}
 //     pay_ok {to,company,plan,plan_ar,amount,period,ends,reply} · pay_rejected {to,company,plan,plan_ar,amount,reply}
+//     pw_reset {to,token,name,login,lang} (db/42, link = APP_URL#reset=<token>)
 // Reply: { ok: true } | { error }
 // Secrets (set by Ahmed in Supabase › Edge Functions › Secrets, never in chat):
 //   SMTP_HOST (e.g. smtp.gmail.com), SMTP_PORT (465), SMTP_USER, SMTP_PASS (Gmail: an App Password),
@@ -42,7 +43,7 @@ const money = (n: unknown) => Number(n || 0).toLocaleString("en-US") + " EGP";
 function hookMail(b: Record<string, string>, app: string) {
   const ar = b.lang !== "en";
   const text = (h: string) => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-  let subject = "", inner = "", btn = "";
+  let subject = "", inner = "", btn = "", link = app;
   if (b.kind === "new_trial") {
     subject = `طلب تجربة جديد: ${b.company}`;
     inner = P("وصل طلب تجربة مجانية جديد على إنجاز:") +
@@ -70,31 +71,44 @@ function hookMail(b: Record<string, string>, app: string) {
       table(ar, ar ? [["الباقة", b.plan_ar || b.plan], ["المبلغ", money(b.amount)], ["السبب", b.reply]] : [["Plan", b.plan], ["Amount", money(b.amount)], ["Reason", b.reply]]) +
       P(ar ? "<br>تقدر تبعت طلب جديد من تبويب «اشتراكي» بعد ما تراجع البيانات." : "<br>You can send a new request from “My subscription”.");
     btn = ar ? "افتح اشتراكي" : "Open my subscription";
+  } else if (b.kind === "pw_reset") {
+    if (!/^[0-9a-f]{48}$/.test(String(b.token || ""))) return null;
+    link = app.replace(/#.*$/, "") + "#reset=" + b.token;
+    subject = ar ? "تغيير كلمة السر في إنجاز" : "Reset your Injaz password";
+    inner = P((ar ? "أهلاً " : "Hello ") + esc(b.name || "") + (ar ? "،" : ",")) +
+      P(ar ? "حد طلب تغيير كلمة السر لحسابك على إنجاز. اضغط الزرار واختار كلمة سر جديدة. اللينك شغال ٣٠ دقيقة ومرة واحدة بس." :
+        "Someone asked to reset the password of your Injaz account. Press the button and choose a new password. The link works once, for 30 minutes.") +
+      table(ar, ar ? [["اسم المستخدم", b.login]] : [["Username", b.login]]) +
+      P(ar ? "<br>لو مش إنت اللي طلبت، تجاهل الرسالة وكلمة السر القديمة هتفضل زي ما هي." : "<br>If this wasn't you, ignore this e-mail; your password stays the same.");
+    btn = ar ? "اختار كلمة سر جديدة" : "Choose a new password";
   } else return null;
-  const html = shell(ar, inner, app, btn);
-  return { subject, html, text: text(inner) + "\n" + app };
+  const html = shell(ar, inner, link, btn);
+  return { subject, html, text: text(inner) + "\n" + link };
 }
 
 function welcome(b: Record<string, string>, app: string) {
-  const ar = b.lang !== "en";
+  const ar = b.lang !== "en", rs = b.kind === "reset_pw";
   const hi = b.name ? (ar ? "أهلاً " : "Hello ") + esc(b.name) : (ar ? "أهلاً بيك" : "Hello");
   const rows = (ar
     ? [["الشركة", b.company], ["اسم المستخدم", b.login], ["كلمة السر المؤقتة", b.password]]
     : [["Company", b.company], ["Username", b.login], ["Temporary password", b.password]])
     .map(([k, v]) => `<tr><td style="padding:8px 12px;color:#5f5a52">${esc(k)}</td><td style="padding:8px 12px;font-weight:700;direction:ltr;text-align:${ar ? "right" : "left"}">${esc(v)}</td></tr>`).join("");
-  const subject = ar ? "حسابك على إنجاز جاهز" : "Your Injaz account is ready";
+  const subject = rs ? (ar ? "كلمة سر جديدة لحسابك على إنجاز" : "A new password for your Injaz account") : (ar ? "حسابك على إنجاز جاهز" : "Your Injaz account is ready");
+  const intro = rs ? (ar ? "فريق إنجاز عمل لحسابك كلمة سر مؤقتة جديدة بناءً على طلبك. دي بيانات الدخول:" : "The Injaz team set a new temporary password for your account, as you asked. Your sign-in details:")
+    : (ar ? "حساب شركتك على إنجاز اتفتح، وعندك تجربة مجانية ١٤ يوم على الباقة الأساسية. دي بيانات الدخول:" : "Your company account on Injaz is open, with a 14-day free trial on the Basic plan. Your sign-in details:");
   const html = `<!doctype html><html lang="${ar ? "ar" : "en"}" dir="${ar ? "rtl" : "ltr"}"><body style="margin:0;background:#f4f1ea;font-family:Tahoma,Arial,sans-serif;color:#1b1a17">
 <div style="max-width:560px;margin:0 auto;padding:24px">
 <div style="background:#0f3d3e;color:#fff;border-radius:14px 14px 0 0;padding:18px 22px;font-size:22px;font-weight:700">${ar ? "إنجاز" : "Injaz"}</div>
 <div style="background:#fff;border:1px solid #e2ded6;border-top:none;border-radius:0 0 14px 14px;padding:22px">
 <p style="font-size:16px;margin:0 0 12px">${hi}،</p>
-<p style="font-size:15px;line-height:1.7;margin:0 0 14px">${ar ? "حساب شركتك على إنجاز اتفتح، وعندك تجربة مجانية ١٤ يوم على الباقة الأساسية. دي بيانات الدخول:" : "Your company account on Injaz is open, with a 14-day free trial on the Basic plan. Your sign-in details:"}</p>
+<p style="font-size:15px;line-height:1.7;margin:0 0 14px">${intro}</p>
 <table style="width:100%;border-collapse:collapse;background:#f4f1ea;border-radius:10px">${rows}</table>
 <p style="font-size:14px;line-height:1.7;color:#b23c1d;margin:14px 0">${ar ? "أول ما تدخل هيطلب منك تغيّر كلمة السر. كلمة السر المؤقتة دي مش هتشتغل بعد كده." : "You will be asked to change the password at your first sign-in. This temporary password will stop working after that."}</p>
 <p style="margin:18px 0"><a href="${esc(app)}" style="display:inline-block;background:#145457;color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px">${ar ? "ادخل على إنجاز" : "Open Injaz"}</a></p>
 <p style="font-size:13px;color:#5f5a52;margin:0">${ar ? "لو مطلبتش الحساب ده، تجاهل الرسالة." : "If you did not ask for this account, ignore this e-mail."}</p>
 </div></div></body></html>`;
-  const text = (ar
+  const text = rs ? (ar ? `${intro}\nاسم المستخدم: ${b.login}\nكلمة السر المؤقتة: ${b.password}\nأول ما تدخل هيطلب منك تغيّر كلمة السر.\n${app}`
+      : `${intro}\nUsername: ${b.login}\nTemporary password: ${b.password}\nYou will be asked to change it at sign-in.\n${app}`) : (ar
     ? `حساب شركتك على إنجاز جاهز.\nالشركة: ${b.company}\nاسم المستخدم: ${b.login}\nكلمة السر المؤقتة: ${b.password}\nأول ما تدخل هيطلب منك تغيّر كلمة السر.\n${app}`
     : `Your Injaz account is ready.\nCompany: ${b.company}\nUsername: ${b.login}\nTemporary password: ${b.password}\nYou will be asked to change it at first sign-in.\n${app}`);
   return { subject, html, text };
@@ -134,7 +148,7 @@ Deno.serve(async (req) => {
     const co = await sb.rpc("my_company");
     if (co.error || !co.data || co.data.platform_admin !== true) return json({ error: "forbidden" }, 403);
 
-    if (b.kind !== "welcome") return json({ error: "kind" }, 400);
+    if (b.kind !== "welcome" && b.kind !== "reset_pw") return json({ error: "kind" }, 400);
     const to = String(b.to || "").trim();
     if (!EMAIL.test(to) || to.length > 160) return json({ error: "bad_to" }, 400);
     for (const k of ["company", "login", "password"]) {
