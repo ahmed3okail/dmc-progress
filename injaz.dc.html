@@ -2165,16 +2165,12 @@ button{transition:transform .08s ease,background-color .15s ease}button:active{t
         <div style="display:flex;gap:8px"><sc-for list="{{ langChips }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="min-height:44px;padding:0 18px;border-radius:999px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px">{{ c.label }}</button></sc-for></div>
       </div>
       <div style="background:#fff;border:1px solid #e2ded6;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.5">
-        <div style="font-weight:700;font-size:16px">{{ t.connTitle }}</div>
-        <div style="font-weight:600">{{ connStatus }}</div>
-        <sc-if value="{{ isSignedIn }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:#5f5a52">{{ userLine }}</div></sc-if>
         <sc-if value="{{ connEditable }}" hint-placeholder-val="{{ true }}">
           <div style="font-size:12.5px;color:#5f5a52">{{ t.connHelp }}</div>
           <input value="{{ connUrl }}" onChange="{{ onConnUrl }}" placeholder="https://xxxx.supabase.co" style="min-height:48px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:14px;width:100%;direction:ltr;font-family:'IBM Plex Mono',monospace">
           <input value="{{ connKey }}" onChange="{{ onConnKey }}" placeholder="anon public key" style="min-height:48px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;background:#fff;font-size:14px;width:100%;direction:ltr;font-family:'IBM Plex Mono',monospace">
           <div style="display:flex;gap:8px;flex-wrap:wrap"><button onClick="{{ connect }}" style="min-height:48px;padding:0 14px;border-radius:10px;font-weight:700;font-size:14px;border:none;background:#145457;color:#fff">{{ t.connect }}</button><sc-if value="{{ isLive }}" hint-placeholder-val="{{ false }}"><button onClick="{{ disconnect }}" style="min-height:48px;padding:0 14px;border-radius:10px;font-weight:700;font-size:14px;border:1px solid #1d1b18;background:#fff">{{ t.disconnect }}</button></sc-if></div>
         </sc-if>
-        <sc-if value="{{ connFromFile }}" hint-placeholder-val="{{ false }}"><div style="font-size:12.5px;color:#5f5a52">{{ t.connFile }}</div></sc-if>
         <sc-if value="{{ isSignedIn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ signOut }}" style="min-height:48px;padding:0 14px;border-radius:10px;font-weight:700;font-size:14px;align-self:flex-start;border:1px solid #1d1b18;background:#fff">{{ t.signOut }}</button></sc-if>
         <sc-if value="{{ isAdmin }}" hint-placeholder-val="{{ false }}">
           <div style="border-top:1px dashed #e2ded6;padding-top:10px;display:flex;flex-direction:column;gap:8px"><div style="font-weight:700">{{ t.adminTools }}</div><div style="font-size:12.5px;color:#5f5a52">{{ t.adminHelp }}</div>
