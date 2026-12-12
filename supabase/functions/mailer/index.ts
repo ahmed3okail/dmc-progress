@@ -61,20 +61,20 @@ function hookMail(b: Record<string, string>, app: string) {
     const d = Number(b.days);
     subject = ar ? `تجربة إنجاز هتخلص خلال ${d === 1 ? "يوم" : d + " أيام"}` : `Your Injaz trial ends in ${d} day${d === 1 ? "" : "s"}`;
     inner = P(ar ? `التجربة المجانية لشركة <b>${esc(b.company)}</b> هتخلص يوم <b dir="ltr">${esc(b.ends)}</b>.` :
-      `The free trial of <b>${esc(b.company)}</b> ends on <b>${esc(b.ends)}</b>.`) +
+      `The free trial for <b>${esc(b.company)}</b> ends on <b>${esc(b.ends)}</b>.`) +
       P(ar ? "بعد كده الحساب هيبقى للقراءة بس لحد ما تختار باقة. بياناتك محفوظة ومش هتتمسح." :
         "After that the account becomes read-only until you pick a plan. Your data is kept.") +
       P(ar ? "عشان تكمل: ادخل على إنجاز، وافتح تبويب «اشتراكي»، واختار الباقة." : "To continue: open Injaz, go to “My subscription” and choose a plan.");
     btn = ar ? "اختار باقتك" : "Choose a plan";
   } else if (b.kind === "pay_ok") {
     subject = ar ? "تم تفعيل اشتراكك في إنجاز" : "Your Injaz subscription is active";
-    inner = P(ar ? `استلمنا الدفع وتم تفعيل اشتراك <b>${esc(b.company)}</b>. شكرًا ليك.` : `We received your payment and activated <b>${esc(b.company)}</b>. Thank you.`) +
+    inner = P(ar ? `استلمنا الدفع وتم تفعيل اشتراك <b>${esc(b.company)}</b>. شكرًا ليك.` : `We received your payment and activated the subscription for <b>${esc(b.company)}</b>. Thank you.`) +
       table(ar, ar ? [["الباقة", b.plan_ar || b.plan], ["المبلغ", money(b.amount)], ["المدة", b.period === "year" ? "سنة" : "شهر"], ["ساري لحد", b.ends], ["ملاحظة", b.reply]]
         : [["Plan", b.plan], ["Amount", money(b.amount)], ["Period", b.period === "year" ? "1 year" : "1 month"], ["Valid until", b.ends], ["Note", b.reply]]);
     btn = ar ? "ادخل على إنجاز" : "Open Injaz";
   } else if (b.kind === "pay_rejected") {
     subject = ar ? "طلب الدفع في إنجاز محتاج مراجعة" : "Your Injaz payment request needs attention";
-    inner = P(ar ? `مقدرناش نأكد طلب الدفع لشركة <b>${esc(b.company)}</b>.` : `We could not confirm the payment request of <b>${esc(b.company)}</b>.`) +
+    inner = P(ar ? `مقدرناش نأكد طلب الدفع لشركة <b>${esc(b.company)}</b>.` : `We could not confirm the payment request for <b>${esc(b.company)}</b>.`) +
       table(ar, ar ? [["الباقة", b.plan_ar || b.plan], ["المبلغ", money(b.amount)], ["السبب", b.reply]] : [["Plan", b.plan], ["Amount", money(b.amount)], ["Reason", b.reply]]) +
       P(ar ? "<br>تقدر تبعت طلب جديد من تبويب «اشتراكي» بعد ما تراجع البيانات." : "<br>You can send a new request from “My subscription”.");
     btn = ar ? "افتح اشتراكي" : "Open my subscription";
@@ -122,16 +122,16 @@ function hookMail(b: Record<string, string>, app: string) {
     const urg = String(b.urgent) === "true";
     subject = ar ? `استلمنا تذكرتك ${b.no}: ${b.subject}` : `We got your ticket ${b.no}: ${b.subject}`;
     inner = P(ar ? `شكرًا ليك، فريق إنجاز استلم تذكرة الدعم بتاعة <b>${esc(b.company)}</b>.` :
-      `Thank you, the Injaz team received the support ticket of <b>${esc(b.company)}</b>.`) +
+      `Thank you. The Injaz team has received the support ticket from <b>${esc(b.company)}</b>.`) +
       table(ar, ar ? [["رقم التذكرة", b.no], ["الموضوع", b.subject]] : [["Ticket", b.no], ["Subject", b.subject]]) +
       P(ar ? (urg ? "<br>التذكرة عاجلة، وهنرد عليك في أسرع وقت النهارده." : "<br>هنرد عليك خلال يوم عمل واحد. هيوصلك إيميل أول ما نرد.") :
-        (urg ? "<br>It is marked urgent; we will answer as soon as possible today." : "<br>We will answer within one working day and e-mail you when we do.")) +
+        (urg ? "<br>It is marked urgent, so we will answer today." : "<br>We will answer within one working day and e-mail you when we do.")) +
       P(ar ? "تقدر تتابعها أو تضيف تفاصيل من تبويب «اشتراكي»، ثم «الدعم الفني»." : "You can follow it or add details from “My subscription”, then “Support”.");
     btn = ar ? "افتح إنجاز" : "Open Injaz";
   } else if (b.kind === "trial_nudge") {
     subject = ar ? "خطوة واحدة وتشوف إنجاز شغال على مشروعك" : "One step to see Injaz on your project";
     inner = P(ar ? `أهلاً فريق <b>${esc(b.company)}</b>،` : `Hello <b>${esc(b.company)}</b> team,`) +
-      P(ar ? "لاحظنا إنكم لسه مرفعتوش جدول المشروع. أسهل بداية:" : "We noticed you haven't uploaded a schedule yet. The easiest start:") +
+      P(ar ? "لاحظنا إنكم لسه مرفعتوش جدول المشروع. أسهل بداية:" : "Your company has not uploaded a project schedule yet. To get started:") +
       `<ol style="font-size:15px;line-height:1.9;margin:0 0 14px;padding-${ar ? "right" : "left"}:22px">` +
       (ar ? "<li>افتح تبويب «استيراد» وارفع ملف بريمافيرا أو الإكسل.</li><li>أو جرّب المشروع التجريبي من دليل البداية في التطبيق.</li><li>ضيف فريقك من تبويب «المستخدمين».</li>"
         : "<li>Open the Import tab and upload your Primavera or Excel file.</li><li>Or load the sample project from the getting-started guide.</li><li>Add your team from the Users tab.</li>") +
