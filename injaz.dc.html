@@ -2826,9 +2826,14 @@ function applyDark(on){try{let st=document.getElementById('dmc-dark-css');
   const m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',on?'#09292a':'#0f3d3e');}catch(e){}}
 // Saved report HTML is shown again later (CM / PM download) — strip anything that could run code before it touches the page.
 function cleanHtml(h){try{const doc=new DOMParser().parseFromString('<body>'+String(h)+'</body>','text/html');
-  doc.querySelectorAll('script,iframe,object,embed,link,meta,base,form').forEach(e=>e.remove());
-  doc.querySelectorAll('*').forEach(e=>{[...e.attributes].forEach(at=>{const n=at.name.toLowerCase(),v=String(at.value).trim().toLowerCase();
-    if(n.startsWith('on')||((n==='href'||n==='src'||n==='xlink:href'||n==='action')&&(v.startsWith('javascript:')||(v.startsWith('data:')&&!v.startsWith('data:image/')))))e.removeAttribute(at.name);});});
+  doc.querySelectorAll('script,iframe,frame,frameset,object,embed,applet,link,meta,base,form,style,template,noscript,portal,animate,set,animateMotion,animateTransform').forEach(e=>e.remove());
+  // links only to web / mail / phone / same page; images may also be data:image (icons, charts). Spaces and control characters are removed before the check (java&#9;script: trick).
+  const URLA=/^(href|src|xlink:href|action|poster|background|ping|data|codebase|cite|lowsrc|dynsrc)$/;
+  const safe=(n,v)=>{const u=String(v).replace(/[\u0000-\u0020\u007f-\u00a0\u1680\u180e\u2000-\u200f\u2028-\u202f\u205f\u3000\ufeff]/g,'').toLowerCase();
+    if(!/^[a-z][a-z0-9+.-]*:/.test(u))return true;if(/^(https?|mailto|tel):/.test(u))return true;
+    return n!=='href'&&n!=='xlink:href'&&/^data:image\/(png|jpe?g|gif|webp|svg\+xml)[;,]/.test(u);};
+  doc.querySelectorAll('*').forEach(e=>{[...e.attributes].forEach(at=>{const n=at.name.toLowerCase();
+    if(n.startsWith('on')||n==='srcdoc'||n==='srcset'||n==='formaction'||(URLA.test(n)&&!safe(n,at.value)))e.removeAttribute(at.name);});});
   return doc.body.innerHTML;}catch(e){return '';}}
 const OKLCH_RE=/oklch\(\s*([\d.]+)(%?)\s+([\d.]+)\s+([\d.]+)\s*(?:\/\s*([\d.]+)(%?))?\s*\)/g;
 function oklchRgb(m,Ls,pc,Cs,Hs,As,ap){const L=pc?Number(Ls)/100:Number(Ls),C=Number(Cs),h=Number(Hs)*Math.PI/180,A=Math.cos(h)*C,B=Math.sin(h)*C;
@@ -3151,7 +3156,7 @@ class Component extends DCLogic {
       if(!window.html2pdf)await new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='vendor/html2pdf-0.10.1.bundle.min.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc);});
       box=document.createElement('div');box.id='dmc-pdfbox';box.setAttribute('dir',lang==='ar'?'rtl':'ltr');
       box.style.cssText="position:fixed;left:-10000px;top:0;width:760px;background:#fff;color:#1d1b18;font-family:'IBM Plex Sans','Cairo','IBM Plex Sans Arabic',system-ui,sans-serif";
-      box.innerHTML=cleanHtml('<style>#dmc-pdfbox [data-printonly]{display:block!important}#dmc-pdfbox [data-noprint],#dmc-pdfbox textarea{display:none!important}#dmc-pdfbox [data-sheet]{margin:0!important;padding:0!important;box-shadow:none!important;max-width:none!important}#dmc-pdfbox *{-webkit-print-color-adjust:exact;print-color-adjust:exact}</style>'+html).replace(OKLCH_RE,oklchRgb);
+      box.innerHTML=('<style>#dmc-pdfbox [data-printonly]{display:block!important}#dmc-pdfbox [data-noprint],#dmc-pdfbox textarea{display:none!important}#dmc-pdfbox [data-sheet]{margin:0!important;padding:0!important;box-shadow:none!important;max-width:none!important}#dmc-pdfbox *{-webkit-print-color-adjust:exact;print-color-adjust:exact}</style>'+cleanHtml(html)).replace(OKLCH_RE,oklchRgb);
       document.body.appendChild(box);
       box.querySelectorAll('[data-noprint],textarea').forEach(e=>e.remove());box.querySelectorAll('[data-printonly]').forEach(e=>{e.style.display='block';});
       const sh=box.querySelector('[data-sheet]');if(sh)Object.assign(sh.style,{margin:'0',padding:'0',boxShadow:'none',maxWidth:'none'});

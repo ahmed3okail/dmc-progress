@@ -18,7 +18,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com blob:"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://kgqashsqpmacwxyolfjs.supabase.co; media-src 'self' data: blob:; connect-src 'self' data: blob: https://kgqashsqpmacwxyolfjs.supabase.co wss://kgqashsqpmacwxyolfjs.supabase.co https://unpkg.com https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self' blob: data:; form-action 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
         },
         {
           "key": "Permissions-Policy",
