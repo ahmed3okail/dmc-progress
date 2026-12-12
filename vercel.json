@@ -71,12 +71,5 @@
       "source": "/pricing",
       "destination": "/pricing.html"
     }
-  ],
-  "redirects": [
-    {
-      "source": "/",
-      "destination": "/login",
-      "permanent": false
-    }
   ]
 }

@@ -1,4 +1,241 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><title>Injaz | إنجاز</title>
-<meta http-equiv="refresh" content="0;url=/login">
-</head><body><a href="/login">Open Injaz | إنجاز</a></body></html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إنجاز | متابعة تقدم مشاريع المقاولات</title>
+<meta name="description" content="إنجاز: نظام سحابي لمتابعة نسب تنفيذ مشاريع المقاولات من الموقع للإدارة، بالعربي والإنجليزي.">
+<meta name="theme-color" content="#0f3d3e">
+<script>
+// old links that pointed at the site root (password reset e-mails, building QR codes, chat push) still open the app
+if(/^#(reset=|b=|chat$)/.test(location.hash))location.replace('/login'+location.search+location.hash);
+</script>
+<link rel="icon" href="injaz-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;font-family:'Cairo',system-ui,sans-serif;color:#13262a}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+/* top bar */
+header{position:relative;z-index:5}
+.bar{display:flex;align-items:center;gap:28px;padding:26px 0 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-size:30px;color:#0f3d3e;letter-spacing:-.5px}
+.logo img{width:44px;height:44px}
+nav.links{display:flex;gap:34px;flex:1;justify-content:center}
+nav.links a{text-decoration:none;font-weight:700;font-size:17px;color:#0f3d3e;padding:10px 0}
+nav.links a:hover{color:#c4472a}
+.tools{display:flex;align-items:center;gap:18px}
+.icon-btn{width:44px;height:44px;display:grid;place-items:center;border:none;background:transparent;border-radius:10px;cursor:pointer;color:#0f3d3e;font:inherit;font-weight:700;font-size:13px}
+.icon-btn:hover{background:#eef5f4}
+.menu-btn{display:none}
+.login{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:16px;color:#13262a;min-height:44px}
+.cta-top{display:flex;flex-direction:column;align-items:center;gap:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:800;border-radius:6px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-teal{background:linear-gradient(180deg,#1b6a6d,#145457);color:#fff;min-height:54px;padding:0 34px;font-size:17px;box-shadow:0 6px 16px rgba(20,84,87,.25)}
+.small-note{font-size:13.5px;font-weight:600;color:#145457}
+/* mobile menu */
+.drawer{display:none;flex-direction:column;gap:4px;background:#fff;border:1px solid #e3ecea;border-radius:14px;padding:10px;margin-top:12px;box-shadow:0 14px 30px rgba(15,61,62,.12)}
+.drawer a{text-decoration:none;font-weight:700;padding:12px 14px;border-radius:10px;color:#0f3d3e}
+.drawer a:hover{background:#eef5f4}
+.drawer.open{display:flex}
+/* hero */
+.hero{position:relative;overflow:hidden;padding:110px 0 120px;text-align:center}
+.hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+h1{margin:0 auto;font-size:clamp(34px,6.2vw,76px);line-height:1.25;font-weight:900;color:#13262a;max-width:1100px}
+h1 em{font-style:normal;color:#145457;display:inline-block}
+.lead{margin:34px auto 0;max-width:1000px;font-size:clamp(16px,1.6vw,20px);line-height:1.9;color:#3d4b4d}
+.lead a{color:#145457;font-weight:700}
+.btn-big{margin-top:52px;width:min(760px,100%);min-height:96px;font-size:clamp(20px,2.2vw,26px);background:linear-gradient(180deg,#ff8a6b,#ff7a59);color:#13262a;border-radius:6px;box-shadow:0 10px 26px rgba(255,122,89,.35)}
+.trust{list-style:none;margin:30px auto 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:14px 44px;font-size:16.5px;color:#13262a}
+.trust li{display:flex;align-items:center;gap:8px}
+.star{width:20px;height:20px;flex:none}
+/* sections */
+section.part{padding:84px 0;border-top:1px solid #eef2f1}
+section.alt{background:#f6faf9}
+h2{margin:0 0 10px;font-size:clamp(26px,3.4vw,38px);font-weight:900;color:#0f3d3e;text-align:center}
+.sub{margin:0 auto 44px;max-width:720px;text-align:center;color:#4d5b5d;font-size:17px;line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media (max-width:900px){.grid{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}}
+.card{background:#fff;border:1px solid #e3ecea;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.card .ic{width:48px;height:48px;border-radius:12px;background:#eef5f4;display:grid;place-items:center}
+.card h3{margin:0;font-size:19px;font-weight:800;color:#0f3d3e}
+.card p{margin:0;color:#4d5b5d;line-height:1.8;font-size:15.5px}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.role{border-radius:16px;padding:24px;background:#0f3d3e;color:#fff;display:flex;flex-direction:column;gap:8px}
+.role b{font-size:19px;font-weight:800}
+.role span{color:#cde3e3;line-height:1.8;font-size:15.5px}
+.role .step{width:36px;height:36px;border-radius:50%;background:#ff7a59;color:#13262a;display:grid;place-items:center;font-weight:900}
+.end{text-align:center;padding:84px 0;background:linear-gradient(135deg,#0f3d3e,#145457);color:#fff}
+.end h2{color:#fff}
+.end p{color:#cde3e3;font-size:17px;margin:0 0 30px}
+.end .btn{background:#ff7a59;color:#13262a;min-height:58px;padding:0 40px;font-size:18px}
+footer{padding:26px 0;font-size:14px;color:#5f6b6d;border-top:1px solid #eef2f1}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;justify-content:space-between}
+footer nav{display:flex;gap:22px}
+footer a{text-decoration:none;font-weight:600;color:#145457}
+@media (max-width:980px){
+  nav.links{display:none}
+  .menu-btn{display:grid}
+  .bar{gap:12px}
+  .tools{margin-inline-start:auto;gap:6px}
+  .login span{display:none}
+  .cta-top .small-note{display:none}
+  .btn-teal{min-height:46px;padding:0 16px;font-size:15px}
+  .hero{padding:70px 0 80px}
+  .btn-big{min-height:72px}
+}
+@media (max-width:560px){
+  .logo{font-size:24px}.logo img{width:36px;height:36px}
+  .cta-top{display:none}
+  .trust{gap:10px 22px;font-size:15px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="bar">
+      <a class="logo" href="/" aria-label="Injaz"><img src="injaz-mark.svg" alt=""><span data-t="brand">إنجاز</span></a>
+      <nav class="links" aria-label="main">
+        <a href="#features" data-t="nFeat">المميزات</a>
+        <a href="#who" data-t="nWho">لمين إنجاز</a>
+        <a href="/pricing" data-t="nPrice">الأسعار</a>
+      </nav>
+      <div class="tools">
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="menu" aria-expanded="false">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <button class="icon-btn" id="langBtn" aria-label="English / عربي" title="English / عربي">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg>
+        </button>
+        <a class="login" href="/login">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 21h16M6 21V8l6-4 6 4v13M10 21v-5h4v5M9.5 10.5h.01M14.5 10.5h.01"/></svg>
+          <span data-t="login">تسجيل الدخول</span>
+        </a>
+        <div class="cta-top">
+          <a class="btn btn-teal" href="/pricing#trial" data-t="ctaTop">ابدأ تجربتك مجاناً</a>
+          <span class="small-note" data-t="noCard">من غير بطاقة ائتمان</span>
+        </div>
+      </div>
+    </div>
+    <nav class="drawer" id="drawer" aria-label="menu">
+      <a href="#features" data-t="nFeat">المميزات</a>
+      <a href="#who" data-t="nWho">لمين إنجاز</a>
+      <a href="/pricing" data-t="nPrice">الأسعار</a>
+      <a href="/pricing#trial" data-t="ctaTop">ابدأ تجربتك مجاناً</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <svg class="hero-bg" viewBox="0 0 1600 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <g fill="none" stroke="#0f3d3e" stroke-opacity=".07" stroke-width="2">
+        <path d="M60 760V420h120v340M80 450h80M80 490h80M80 530h80M80 570h80M80 610h80M80 650h80"/>
+        <path d="M200 760V300h150v460M220 330h110M220 370h110M220 410h110M220 450h110M220 490h110M220 530h110M220 570h110M275 300V240"/>
+        <path d="M380 760V520h110v240M380 520l55-50 55 50"/>
+        <path d="M1110 760V360h130v400M1130 390h90M1130 430h90M1130 470h90M1130 510h90M1130 550h90M1130 590h90"/>
+        <path d="M1260 760V220h160v540M1280 250h120M1280 290h120M1280 330h120M1280 370h120M1280 410h120M1280 450h120M1280 490h120M1280 530h120M1340 220V150"/>
+        <path d="M1440 760V470h110v290M1440 470l55-46 55 46"/>
+        <path d="M1500 140V40h6M1340 150h200M1500 40l-160 110M1530 40v60"/>
+        <path d="M120 120V40h6M126 40h220M126 40l130 80M300 40v70"/>
+      </g>
+      <g fill="none" stroke="#ff7a59" stroke-opacity=".10" stroke-width="2">
+        <path d="M0 700C260 690 420 640 640 560S1100 380 1600 300"/>
+      </g>
+    </svg>
+    <div class="wrap">
+      <h1 data-t="h1">تابع تقدّم مشاريعك <em>من الموقع للإدارة</em></h1>
+      <p class="lead" data-t="lead">إنجاز نظام سحابي لمتابعة تنفيذ مشاريع المقاولات. مهندس الموقع بيسجّل نسب التنفيذ من الموبايل، ومدير الإنشاءات بيراجع، والتخطيط بيعتمد، والإدارة بتشوف نسبة الإنجاز الموزونة ومنحنى الخطة والتقرير الأسبوعي في نفس اللحظة. استورد أنشطتك من ملفات بريمافيرا وابدأ في نفس اليوم.</p>
+      <a class="btn btn-big" href="/pricing#trial" data-t="ctaBig">ابدأ تجربتك المجانية</a>
+      <ul class="trust">
+        <li><svg class="star" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19" stroke="#145457" stroke-width="2.6" stroke-linecap="round"/></svg><span data-t="t1">تجربة مجانية 14 يوم</span></li>
+        <li><svg class="star" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19" stroke="#145457" stroke-width="2.6" stroke-linecap="round"/></svg><span data-t="t2">من غير بطاقة ائتمان</span></li>
+        <li><svg class="star" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19" stroke="#145457" stroke-width="2.6" stroke-linecap="round"/></svg><span data-t="t3">بيشتغل على الموبايل والكمبيوتر</span></li>
+        <li><svg class="star" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19" stroke="#145457" stroke-width="2.6" stroke-linecap="round"/></svg><span data-t="t4">عربي وإنجليزي</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="part alt" id="features">
+    <div class="wrap">
+      <h2 data-t="fH">كل اللي محتاجه عشان تعرف المشروع واقف فين</h2>
+      <p class="sub" data-t="fSub">من أول تحديث في الموقع لحد التقرير اللي بيوصل للإدارة، في مكان واحد.</p>
+      <div class="grid">
+        <div class="card"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#145457" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4M9 9l2 2 4-4"/></svg></div><h3 data-t="f1h">تحديث من الموقع</h3><p data-t="f1p">المهندس بيسجّل النسبة بالصور من الموبايل، حتى لو النت ضعيف.</p></div>
+        <div class="card"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#145457" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M4 12h10M4 18h6M16 16l2 2 4-4"/></svg></div><h3 data-t="f2h">مراجعة واعتماد</h3><p data-t="f2p">مدير الإنشاءات بيراجع والتخطيط بيعتمد. اللي بيتحسب بس هو المعتمد.</p></div>
+        <div class="card"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#145457" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M4 17c4-1 6-4 8-8s4-5 8-6"/><path d="M4 17c5 0 8-2 10-5s4-4 6-4" stroke-dasharray="2 3"/></svg></div><h3 data-t="f3h">إنجاز موزون ومنحنى الخطة</h3><p data-t="f3p">نسبة حقيقية حسب وزن كل نشاط، ومقارنة المخطط بالفعلي أسبوع بأسبوع.</p></div>
+        <div class="card"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#145457" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div><h3 data-t="f4h">التقرير الأسبوعي</h3><p data-t="f4p">تقرير جاهز بالأرقام والصور، تنزله ملف وتبعته في دقيقة.</p></div>
+        <div class="card"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#145457" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></div><h3 data-t="f5h">استيراد من بريمافيرا</h3><p data-t="f5p">ارفع ملف الأنشطة من بريمافيرا أو إكسل، والأوزان والمواعيد تدخل لوحدها.</p></div>
+        <div class="card"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#145457" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><h3 data-t="f6h">بيانات شركتك ليك لوحدك</h3><p data-t="f6p">كل شركة معزولة تماماً، وكل مستخدم بيشوف اللي يخصه بس.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="part" id="who">
+    <div class="wrap">
+      <h2 data-t="wH">كل واحد في الفريق ليه دور واضح</h2>
+      <p class="sub" data-t="wSub">دورة واحدة من الموقع لحد الإدارة، من غير إيميلات ولا شيتات متفرقة.</p>
+      <div class="roles">
+        <div class="role"><div class="step">1</div><b data-t="r1h">مهندس الموقع</b><span data-t="r1p">يسجّل التنفيذ والصور من الموقع.</span></div>
+        <div class="role"><div class="step">2</div><b data-t="r2h">مدير الإنشاءات</b><span data-t="r2p">يراجع ويعدّل بملاحظة أو يرجّع للمهندس.</span></div>
+        <div class="role"><div class="step">3</div><b data-t="r3h">التخطيط</b><span data-t="r3p">يتحقق ويعتمد، والرقم المعتمد ميتغيرش.</span></div>
+        <div class="role"><div class="step">4</div><b data-t="r4h">الإدارة</b><span data-t="r4p">تشوف كل المشاريع ولوحة المتابعة والتقرير.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="end">
+    <div class="wrap">
+      <h2 data-t="eH">جرّب إنجاز على مشروعك</h2>
+      <p data-t="eP">14 يوم مجاناً، وبيانات الدخول بتوصلك على الإيميل في نفس اليوم.</p>
+      <a class="btn" href="/pricing#trial" data-t="ctaBig">ابدأ تجربتك المجانية</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-t="foot">© 2026 إنجاز، من بلوبرينت</span>
+    <nav><a href="/pricing" data-t="nPrice">الأسعار</a><a href="/login" data-t="login">تسجيل الدخول</a></nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var EN={brand:'Injaz',nFeat:'Features',nWho:'Who it’s for',nPrice:'Pricing',login:'Log in',ctaTop:'Start your free trial',noCard:'No credit card needed',
+    h1:'Track your projects’ progress <em>from site to management</em>',
+    lead:'Injaz is a cloud system for tracking construction progress. Site engineers record progress from their phones, the construction manager reviews, planning approves, and management sees weighted progress, the S-curve and the weekly report the moment it happens. Import your activities from Primavera P6 files and start the same day.',
+    ctaBig:'Start your free trial',t1:'14-day free trial',t2:'No credit card',t3:'Works on phone and desktop',t4:'Arabic and English',
+    fH:'Everything you need to know where the project stands',fSub:'From the first site update to the report management reads, in one place.',
+    f1h:'Updates from site',f1p:'Engineers record progress with photos from their phone, even on a weak connection.',
+    f2h:'Review and approval',f2p:'The construction manager reviews and planning approves. Only approved progress counts.',
+    f3h:'Weighted progress and S-curve',f3p:'Real progress by activity weight, and planned vs actual week by week.',
+    f4h:'Weekly report',f4p:'A ready report with figures and photos, downloaded and sent in a minute.',
+    f5h:'Import from Primavera',f5p:'Upload your activities from P6 or Excel; weights and dates come in automatically.',
+    f6h:'Your company’s data stays yours',f6p:'Every company is fully isolated, and each user sees only what concerns them.',
+    wH:'Everyone on the team has a clear role',wSub:'One cycle from site to management, with no scattered e-mails or sheets.',
+    r1h:'Site engineer',r1p:'Records progress and photos on site.',r2h:'Construction manager',r2p:'Reviews, adjusts with a note, or returns it.',
+    r3h:'Planning',r3p:'Verifies and approves; approved figures are locked.',r4h:'Management',r4p:'Sees every project, the dashboard and the report.',
+    eH:'Try Injaz on your project',eP:'14 days free, and your login arrives by e-mail the same day.',foot:'© 2026 Injaz, by Blueprint'};
+  var nodes=[].slice.call(document.querySelectorAll('[data-t]')),AR={};
+  nodes.forEach(function(n){AR[n.getAttribute('data-t')]=n.innerHTML;});
+  function set(l){var d=l==='en'?EN:AR;document.documentElement.lang=l;document.documentElement.dir=l==='en'?'ltr':'rtl';
+    nodes.forEach(function(n){var k=n.getAttribute('data-t');if(d[k]!=null)n.innerHTML=d[k];});
+    document.title=l==='en'?'Injaz | Construction progress tracking':'إنجاز | متابعة تقدم مشاريع المقاولات';
+    try{localStorage.setItem('injaz-home-lang',l);}catch(e){}}
+  var cur='ar';try{cur=localStorage.getItem('injaz-home-lang')==='en'?'en':'ar';}catch(e){}
+  if(cur==='en')set('en');
+  document.getElementById('langBtn').onclick=function(){cur=cur==='en'?'ar':'en';set(cur);};
+  var mb=document.getElementById('menuBtn'),dr=document.getElementById('drawer');
+  mb.onclick=function(){var o=dr.classList.toggle('open');mb.setAttribute('aria-expanded',String(o));};
+  dr.onclick=function(e){if(e.target.tagName==='A'){dr.classList.remove('open');mb.setAttribute('aria-expanded','false');}};
+})();
+</script>
+</body>
+</html>
