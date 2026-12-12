@@ -3150,6 +3150,14 @@ class Component extends DCLogic {
   async wrDownload(id){const t=this.T();let rec=null;
     if(this.live()){const r=await this._sb.from('weekly_reports').select('report_no,lang,html').eq('id',id).maybeSingle();rec=r.data;}else rec=this.wrLocal().find(x=>x.id===id);
     if(!rec){this.toast(t.wrMissing);return;}await this.pdfSave(rec.html,rec.report_no,rec.lang);}
+  // Google fonts (Arabic + Latin only) as data URLs, fetched once, for the PDF renderer. Empty on failure (PDF then uses system fonts).
+  async pdfFonts(){if(this._pdfFontCss!=null)return this._pdfFontCss;let out='';
+    try{const l=[...document.querySelectorAll('link[rel=stylesheet]')].find(x=>/^https:\/\/fonts\.googleapis\.com\//.test(x.href));
+      if(l){const css=await (await fetch(l.href)).text();const parts=css.split(/(?=\/\* [a-z-]+ \*\/)/).filter(b=>/^\/\* (arabic|latin) \*\//.test(b)).join('');
+        const urls=[...new Set(parts.match(/https:\/\/fonts\.gstatic\.com\/[^)'"\s]+/g)||[])],map={};
+        await Promise.all(urls.map(async u=>{const bl=await (await fetch(u)).blob();map[u]=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(bl);});}));
+        out=parts.replace(/https:\/\/fonts\.gstatic\.com\/[^)'"\s]+/g,u=>map[u]||u);}}catch(e){out='';}
+    this._pdfFontCss=out;return out;}
   // Builds a real PDF file from the report sheet HTML and downloads it (no print dialog)
   async pdfSave(html,no,lang){const t=this.T();if(this._pdfBusy)return;this._pdfBusy=true;const dk=document.getElementById('dmc-dark-css');if(dk)dk.disabled=true;this.setState({pdfBusy:true});this.toast(t.pdfMaking);
     let box=null,pin=null;try{
@@ -3169,8 +3177,10 @@ class Component extends DCLogic {
       await Promise.all([...box.querySelectorAll('img')].map(im=>im.complete?0:new Promise(r=>{im.onload=im.onerror=r;})));
       try{await document.fonts.ready;}catch(e){}
       // html2pdf centres its copy of the sheet on the screen; with scale 2 the browser-drawn page is then shifted off the canvas and comes out white on wide screens. Pin the copy to the left edge.
-      pin=document.createElement('style');pin.textContent='.html2pdf__container{margin:0!important;left:0!important;right:auto!important}';document.head.appendChild(pin);
-      await window.html2pdf().set({margin:[10,10,12,10],filename:(no||'weekly-report')+'.pdf',image:{type:'jpeg',quality:0.95},html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',foreignObjectRendering:true},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:['img','[data-avoid]']}}).from(box.firstElementChild.nextElementSibling||box).save();
+      // The page is drawn inside an SVG image, which cannot load web fonts and does not inherit the box's font or direction: copy font + direction onto the sheet and embed the fonts as data.
+      const src=box.firstElementChild.nextElementSibling||box;src.setAttribute('dir',lang==='ar'?'rtl':'ltr');Object.assign(src.style,{fontFamily:box.style.fontFamily,color:'#1d1b18',background:'#fff',padding:'0 6px',boxSizing:'border-box'});
+      pin=document.createElement('style');pin.textContent=(await this.pdfFonts())+'\n.html2pdf__container{margin:0!important;left:0!important;right:auto!important}';document.head.appendChild(pin);
+      await window.html2pdf().set({margin:[10,10,12,10],filename:(no||'weekly-report')+'.pdf',image:{type:'jpeg',quality:0.95},html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',foreignObjectRendering:true},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:['img','[data-avoid]']}}).from(src).save();
       this.toast(t.pdfDone);
     }catch(e){console.error('pdf',e);this.toast(t.pdfFail);}finally{if(box)box.remove();if(pin)pin.remove();if(dk)dk.disabled=false;this._pdfBusy=false;this.setState({pdfBusy:false});}}
   // Planner: download the report currently selected in the Report tab (renders it hidden, then saves)
