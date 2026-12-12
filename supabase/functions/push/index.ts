@@ -199,6 +199,20 @@ async function forReport(rec: any): Promise<[Prof[], Msg] | null> {
   }];
 }
 
+// A team member asked their company admin for help (db/44 / db/46): every admin of that company
+async function forHelp(rec: any): Promise<[Prof[], Msg] | null> {
+  const who = (await profiles((q) => q.eq("id", rec.user_id)))[0];
+  const to = (await profiles((q) => q.eq("role", "admin"))).filter((p) => p.id !== rec.user_id);
+  const name = who ? nameOf(who) : "";
+  const np = rec.kind === "no_project";
+  const note = (rec.note || "").slice(0, 160);
+  return [to, {
+    ar: { title: np ? `${name} مش متضاف على أي مشروع` : `رسالة من ${name}`, body: note || (np ? "افتح المستخدمين وضيفه على مشروع" : "") },
+    en: { title: np ? `${name} is not on any project` : `Message from ${name}`, body: note || (np ? "Open Users and add them to a project" : "") },
+    tag: `help-${rec.id}`,
+  }];
+}
+
 async function send(to: Prof[], msg: Msg) {
   if (!to.length) return { users: 0, sent: 0 };
   const ids = [...new Set(to.map((p) => p.id))];
@@ -245,6 +259,7 @@ Deno.serve(async (req) => {
       if (table === "notifications") return await forNotification(record);
       if (table === "chat_messages") return await forChat(record);
       if (table === "weekly_reports") return await forReport(record);
+      if (table === "help_requests") return await forHelp(record);
       return null;
     });
     if (!r) return json({ skipped: true });
