@@ -1755,6 +1755,14 @@ button{transition:transform .08s ease,background-color .15s ease}button:active{t
                 <div style="font-size:12px;color:#5f5a52">{{ t.pfMailHelp }}</div>
                 <sc-if value="{{ pfm.hasShow }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;background:#fff4d6;border-radius:8px;padding:8px 10px">{{ t.pfPwShow }} <b data-nobidi="1" style="font-family:monospace;user-select:all;direction:ltr">{{ pfm.aShow }}</b></div></sc-if>
                 <button onClick="{{ pfm.mkAdmin }}" style="min-height:44px;padding:0 14px;border-radius:10px;font-weight:700;font-size:13.5px;border:none;background:#145457;color:#fff;align-self:flex-start">{{ t.pfAdmBtn }}</button>
+                <sc-if value="{{ pfm.canDel }}" hint-placeholder-val="{{ true }}">
+                <div style="border:1.5px solid #e3b4b4;background:#fdf3f3;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:8px">
+                  <div style="font-weight:800;font-size:13.5px;color:#a32020">{{ t.pfDelT }}</div>
+                  <div style="font-size:12.5px;color:#5f2a2a;line-height:1.55">{{ pfm.dHelp }}</div>
+                  <label style="display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:#5f5a52">{{ pfm.dType }}<input type="text" autocomplete="off" autocapitalize="none" spellcheck="false" value="{{ pfm.dCode }}" onInput="{{ pfm.onDCode }}" placeholder="{{ pfm.dPh }}" style="min-height:44px;padding:0 12px;border:1px solid #e3b4b4;border-radius:10px;background:#fff;font-size:14px;min-width:0;direction:ltr;font-family:monospace"></label>
+                  <button onClick="{{ pfm.del }}" style="min-height:44px;padding:0 14px;border-radius:10px;font-weight:800;font-size:13.5px;border:1.5px solid #a32020;background:{{ pfm.dBg }};color:{{ pfm.dFg }};opacity:{{ pfm.dOp }};align-self:flex-start">{{ pfm.dLbl }}</button>
+                </div>
+                </sc-if>
               </div>
             </sc-if>
             <div style="border-top:1px dashed #e2ded6;padding-top:10px;font-weight:700;font-size:13px">{{ t.pfNew }}</div>
@@ -3038,7 +3046,10 @@ const PAY_INFO={en:[],ar:[]};
 const FEAT_PLAN={report:'advanced',p6:'pro',qc:'pro'};
 Object.assign(I18N.en,{
 pfRstT:'Admin forgot the password',pfRstHelp:u=>'Gives the company admin ('+u+') a new temporary password and e-mails it to the company contact e-mail. They choose their own at sign-in.',pfRstBtn:'New password for the admin',
-pfRstConf:n=>'Give the admin of "'+n+'" a new temporary password? The old one stops working now.',pfRstOk:u=>'new temporary password for '+u,pfRstNoMail:'no contact e-mail for this company — give them the password yourself',eNoAdmin:'This company has no admin account yet.',
+pfRstConf:n=>'Give the admin of "'+n+'" a new temporary password? The old one stops working now.',pfRstOk:u=>'new temporary password for '+u,pfRstNoMail:'no contact e-mail for this company — give them the password yourself',
+pfDelT:'Delete this company',pfDelHelp:(n,u,p,a)=>'Deletes "'+n+'" for good: '+u+' accounts, '+p+' projects, '+a+' activities and all their updates, reports, chat, tickets and payments. This cannot be undone.',
+pfDelType:'Type the company code to confirm',pfDelBtn:'Delete company for good',pfDelOk:c=>'Company '+c+' deleted',pfDelBad:'The code you typed does not match this company',
+pfDelConf:n=>'Last check: delete "'+n+'" and all its data now? This cannot be undone.',pfDelMain:'The platform company cannot be deleted.',eNoAdmin:'This company has no admin account yet.',
 fpLink:'Forgot your password?',fpTitle:'Reset your password',fpHelp:'Type your username (like admin@yourcompany). If the account has an e-mail on file we send it a link.',fpSend:'Send me a link',
 fpSent:'If this account has an e-mail on file, a link is on its way (check spam too; it works for 30 minutes). No e-mail? Ask your company administrator to give you a new password.',fpBack:'Back to sign in',
 rstTitle:'Choose a new password',rstHelp:'10+ characters with a capital letter, a small letter, a number and a symbol (e.g. @ # $). You will use it with your usual username.',rstPw:'New password',rstPw2:'Type it again',rstSave:'Save the new password',rstMismatch:'The two passwords are not the same.',
@@ -3055,7 +3066,10 @@ gsSteps:['Upload your schedule (Primavera P6 file or Excel). This creates the pr
 });
 Object.assign(I18N.ar,{
 pfRstT:'الأدمن نسي كلمة السر',pfRstHelp:u=>'بيعمل لأدمن الشركة ('+u+') كلمة سر مؤقتة جديدة ويبعتها على إيميل الشركة. وهو بيختار واحدة بتاعته أول ما يدخل.',pfRstBtn:'كلمة سر جديدة للأدمن',
-pfRstConf:n=>'نعمل كلمة سر مؤقتة جديدة لأدمن "'+n+'"؟ القديمة هتبطل تشتغل دلوقتي.',pfRstOk:u=>'كلمة سر مؤقتة جديدة لـ '+u,pfRstNoMail:'الشركة دي ملهاش إيميل — اديله كلمة السر بنفسك',eNoAdmin:'الشركة دي لسه ملهاش حساب أدمن.',
+pfRstConf:n=>'نعمل كلمة سر مؤقتة جديدة لأدمن "'+n+'"؟ القديمة هتبطل تشتغل دلوقتي.',pfRstOk:u=>'كلمة سر مؤقتة جديدة لـ '+u,pfRstNoMail:'الشركة دي ملهاش إيميل — اديله كلمة السر بنفسك',
+pfDelT:'مسح الشركة دي',pfDelHelp:(n,u,p,a)=>'بيمسح "'+n+'" نهائي: '+u+' حساب، '+p+' مشروع، '+a+' نشاط، وكل التحديثات والتقارير والشات والتذاكر والمدفوعات بتاعتها. مفيش رجوع بعد المسح.',
+pfDelType:'اكتب كود الشركة للتأكيد',pfDelBtn:'امسح الشركة نهائي',pfDelOk:c=>'اتمسحت الشركة: '+c,pfDelBad:'الكود اللي كتبته مش مطابق للشركة دي',
+pfDelConf:n=>'آخر تأكيد: نمسح "'+n+'" وكل بياناتها دلوقتي؟ مفيش رجوع.',pfDelMain:'شركة المنصة مينفعش تتمسح.',eNoAdmin:'الشركة دي لسه ملهاش حساب أدمن.',
 fpLink:'نسيت كلمة السر؟',fpTitle:'تغيير كلمة السر',fpHelp:'اكتب اسم المستخدم بتاعك (زي admin@شركتك). لو الحساب عليه إيميل مسجّل هنبعتله لينك.',fpSend:'ابعتلي لينك',
 fpSent:'لو الحساب ده عليه إيميل مسجّل، اللينك في الطريق (بص في الرسائل المزعجة كمان، وشغال ٣٠ دقيقة). مفيش إيميل؟ كلّم أدمن شركتك يعملك كلمة سر جديدة.',fpBack:'رجوع لتسجيل الدخول',
 rstTitle:'اختار كلمة سر جديدة',rstHelp:'١٠ حروف أو أكتر، فيها حرف كابيتال وحرف صغير ورقم ورمز زي @ أو #. هتدخل بيها مع اسم المستخدم بتاعك.',rstPw:'كلمة السر الجديدة',rstPw2:'اكتبها تاني',rstSave:'احفظ كلمة السر',rstMismatch:'الكلمتين مش زي بعض.',
@@ -3647,6 +3661,14 @@ class Component extends DCLogic {
     const ws=X.utils.aoa_to_sheet([t.tmLogins].concat(res.map(r=>[r.full,r.login,r.pw,r.note||url])));ws['!cols']=[{wch:24},{wch:24},{wch:18},{wch:40}];
     const wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,'Logins');X.writeFile(wb,'Injaz_team_logins.xlsx');}
   // platform: the company admin forgot the password (db/42)
+  // db/51: delete a whole company (typed code + one last confirm); never the platform company
+  async pfDelete(){const s=this.state,t=this.T(),c=this.pfCur();if(!c||s.pfBusy)return;
+    if(c.code==='injaz'){this.toast(t.pfDelMain);return;}
+    const typed=String((s.pfE||{}).dCode||'').trim().toLowerCase();if(!typed||typed!==String(c.code).toLowerCase()){this.toast(t.pfDelBad);return;}
+    if(typeof window!=='undefined'&&window.confirm&&!window.confirm(t.pfDelConf(c.name)))return;
+    this.setState({pfBusy:true});let r;try{r=await this._sb.rpc('platform_delete_company',{p_company:c.id,p_confirm:typed});}catch(e){r={error:e};}this.setState({pfBusy:false});
+    if(r.error){const m=String(r.error.message||r.error);this.toast(/CONFIRM_MISMATCH/.test(m)?t.pfDelBad:/CANNOT_DELETE/.test(m)?t.pfDelMain:t.syncErr+' '+m);return;}
+    this.setState({pfSel:null,pfE:{}});this.toast(t.pfDelOk(c.code));await this.pfLoad();this.loadCo();}
   async pfResetAdmin(){const s=this.state,t=this.T(),c=this.pfCur();if(!c||s.pfBusy)return;
     if(typeof window!=='undefined'&&window.confirm&&!window.confirm(t.pfRstConf(c.name)))return;
     this.setState({pfBusy:true});const pw=this.genPw();
@@ -4749,6 +4771,7 @@ class Component extends DCLogic {
     const pfF=PFF[s.pfF]?s.pfF:'all',pfList=(s.pfRows||[]).filter(c=>pfF==='all'||(c.code!=='injaz'&&PFF[pfF](c)));
     const pfTiles=[['all','#1b1a17'],['paid','#1e6b34'],['trial','#145457'],['ending','#b4500a'],['ro','#a32020']].map(([k,fg])=>({n:pfAll.filter(PFF[k]).length,label:t.pfTile[k],fg,
       bg:pfF===k?'#eef6f6':'#fff',bd:pfF===k?'#0f3d3e':'#e2ded6',onClick:()=>this.setState({pfF:k})}));
+    const pfDelOk=!!pfC&&String(pfE.dCode||'').trim().toLowerCase()===String(pfC.code||'').toLowerCase();
     const pfV={show:live&&!!(s.co&&s.co.platform_admin),tiles:pfTiles,empty:!s.pfBusy&&!!s.pfOpen&&!pfList.length,open:!!s.pfOpen,busy:!!s.pfBusy,err:s.pfErr||'',hasErr:!!s.pfErr,load:()=>this.pfLoad(),btn:s.pfOpen?t.al_refresh:t.al_show,
       nCode:pfN.code||'',nName:pfN.name||'',nNameAr:pfN.nameAr||'',onNCode:e=>this.setState({pfN:Object.assign({},pfN,{code:e.target.value})}),
       onNName:e=>this.setState({pfN:Object.assign({},pfN,{name:e.target.value})}),onNNameAr:e=>this.setState({pfN:Object.assign({},pfN,{nameAr:e.target.value})}),
@@ -4768,7 +4791,10 @@ class Component extends DCLogic {
       amt:pfE.amt||'',onAmt:e=>this.pfSet('amt',e.target.value),to:pfE.to||'',onTo:e=>this.pfSet('to',e.target.value),ref:pfE.ref||'',onRef:e=>this.pfSet('ref',e.target.value),
       meths:[['bank',t.pfMeth.bank],['cash',t.pfMeth.cash],['cheque',t.pfMeth.cheque]].map(([k,l])=>chip(l,(pfE.method||'bank')===k,()=>this.pfSet('method',k))),pay:()=>this.pfPay(),
       aUser:pfE.aUser||'',onAUser:e=>this.pfSet('aUser',e.target.value),aName:pfE.aName||'',onAName:e=>this.pfSet('aName',e.target.value),
-      aPw:pfE.aPw||'',onAPw:e=>this.pfSet('aPw',e.target.value),mkAdmin:()=>this.pfAdmin(),aMail:pfE.aMail||'',onAMail:e=>this.pfSet('aMail',e.target.value),genPw:()=>this.pfSet('aPw',this.genPw()),hasShow:!!pfE.aShow,aShow:pfE.aShow||'',rHelp:t.pfRstHelp(pfC&&pfC.owner_email?this.loginOf(pfC.owner_email):t.pfNoAdmin),hasRShow:!!pfE.rShow,rShow:pfE.rShow||'',resetAdm:()=>this.pfResetAdmin(),rLbl:s.pfBusy?t.wait:t.pfRstBtn};
+      aPw:pfE.aPw||'',onAPw:e=>this.pfSet('aPw',e.target.value),mkAdmin:()=>this.pfAdmin(),aMail:pfE.aMail||'',onAMail:e=>this.pfSet('aMail',e.target.value),genPw:()=>this.pfSet('aPw',this.genPw()),hasShow:!!pfE.aShow,aShow:pfE.aShow||'',rHelp:t.pfRstHelp(pfC&&pfC.owner_email?this.loginOf(pfC.owner_email):t.pfNoAdmin),hasRShow:!!pfE.rShow,rShow:pfE.rShow||'',resetAdm:()=>this.pfResetAdmin(),rLbl:s.pfBusy?t.wait:t.pfRstBtn,
+      canDel:!!pfC&&pfC.code!=='injaz',dHelp:pfC?t.pfDelHelp(pfC.name,pfC.users||0,pfC.projects||0,pfC.activities||0):'',dType:t.pfDelType,dPh:pfC?pfC.code:'',
+      dCode:pfE.dCode||'',onDCode:e=>this.pfSet('dCode',e.target.value),del:()=>this.pfDelete(),dLbl:s.pfBusy?t.wait:t.pfDelBtn,
+      dBg:pfDelOk?'#a32020':'#fff',dFg:pfDelOk?'#fff':'#a32020',dOp:pfDelOk?1:0.6};
     // subscription (db/40): my plan, usage, locked features, plans, pay by transfer; platform: trial + payment requests
     const isArS=s.lang==='ar',fmtN=n=>Number(n||0).toLocaleString('en-US'),money=n=>n==null?'—':fmtN(n)+(isArS?' ج':' EGP');
     const sbS=s.sub||{},sbE=s.sbE||{},sbPer=sbE.period||'month',coS=s.co||{},sbPlans=sbS.plans||[];
