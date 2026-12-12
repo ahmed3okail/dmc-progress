@@ -1,0 +1,21 @@
+-- run after db/47 (follows test46)
+create table r47(n serial, k text, v text);
+grant all on r47 to authenticated, anon; grant all on r47_n_seq to authenticated, anon;
+delete from mails;
+update help_requests set status='done';
+select as_user('00000000-0000-0000-0000-0000000000b2'); set role authenticated;
+select user_help_request('no_project', null);
+reset role;
+insert into r47(k,v) values ('mails right after ask (expect 0)', (select count(*)::text from mails));
+select help_mail_fallback((select max(id) from help_requests where status='open'), 2);
+insert into r47(k,v) values ('mails after push reached 2 phones (expect 0)', (select count(*)::text from mails));
+insert into r47(k,v) values ('push_sent saved (expect 2)', (select push_sent::text from help_requests where status='open'));
+update help_requests set mailed_at = now() - interval '31 minutes' where status='open';
+select as_user('00000000-0000-0000-0000-0000000000b2'); set role authenticated;
+select user_help_request('no_project', 'again');
+do $$ begin perform help_mail_fallback(1, 0); insert into r47(k,v) values('user calls fallback','ALLOWED-BAD'); exception when others then insert into r47(k,v) values('user calls fallback','blocked: '||sqlerrm); end $$;
+reset role;
+select help_mail_fallback((select max(id) from help_requests where status='open'), 0);
+insert into r47(k,v) values ('mails after push reached 0 phones (expect 1)', (select count(*)::text from mails));
+insert into r47(k,v) values ('mail kind', (select string_agg(coalesce(body->>'kind', '?'), ',') from mails));
+select k, v from r47 order by n;
