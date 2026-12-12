@@ -3160,7 +3160,7 @@ class Component extends DCLogic {
     this._pdfFontCss=out;return out;}
   // Builds a real PDF file from the report sheet HTML and downloads it (no print dialog)
   async pdfSave(html,no,lang){const t=this.T();if(this._pdfBusy)return;this._pdfBusy=true;const dk=document.getElementById('dmc-dark-css');if(dk)dk.disabled=true;this.setState({pdfBusy:true});this.toast(t.pdfMaking);
-    let box=null,pin=null;try{
+    let box=null,pin=null;const sx=window.scrollX,sy=window.scrollY;try{
       if(!window.html2pdf)await new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='vendor/html2pdf-0.10.1.bundle.min.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc);});
       box=document.createElement('div');box.id='dmc-pdfbox';box.setAttribute('dir',lang==='ar'?'rtl':'ltr');
       box.style.cssText="position:fixed;left:-10000px;top:0;width:760px;background:#fff;color:#1d1b18;font-family:'IBM Plex Sans','Cairo','IBM Plex Sans Arabic',system-ui,sans-serif";
@@ -3179,10 +3179,12 @@ class Component extends DCLogic {
       // html2pdf centres its copy of the sheet on the screen; with scale 2 the browser-drawn page is then shifted off the canvas and comes out white on wide screens. Pin the copy to the left edge.
       // The page is drawn inside an SVG image, which cannot load web fonts and does not inherit the box's font or direction: copy font + direction onto the sheet and embed the fonts as data.
       const src=box.firstElementChild.nextElementSibling||box;src.setAttribute('dir',lang==='ar'?'rtl':'ltr');Object.assign(src.style,{fontFamily:box.style.fontFamily,color:'#1d1b18',background:'#fff',padding:'0 6px',boxSizing:'border-box'});
+      // the renderer also shifts the drawing by the page scroll (times 2): render from the top, scroll back after
+      window.scrollTo(0,0);
       pin=document.createElement('style');pin.textContent=(await this.pdfFonts())+'\n.html2pdf__container{margin:0!important;left:0!important;right:auto!important}';document.head.appendChild(pin);
       await window.html2pdf().set({margin:[10,10,12,10],filename:(no||'weekly-report')+'.pdf',image:{type:'jpeg',quality:0.95},html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',foreignObjectRendering:true},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:['img','[data-avoid]']}}).from(src).save();
       this.toast(t.pdfDone);
-    }catch(e){console.error('pdf',e);this.toast(t.pdfFail);}finally{if(box)box.remove();if(pin)pin.remove();if(dk)dk.disabled=false;this._pdfBusy=false;this.setState({pdfBusy:false});}}
+    }catch(e){console.error('pdf',e);this.toast(t.pdfFail);}finally{if(box)box.remove();if(pin)pin.remove();try{window.scrollTo(sx,sy);}catch(e){}if(dk)dk.disabled=false;this._pdfBusy=false;this.setState({pdfBusy:false});}}
   // Planner: download the report currently selected in the Report tab (renders it hidden, then saves)
   pdfCurrent(){if(this._pdfBusy)return;const was=this.state.report;
     this.setState({report:true,repGhost:!was},()=>setTimeout(async()=>{const el=document.querySelector('#dmc-report [data-sheet]'),info=this._rpInfo||{};const html=el?el.outerHTML:'';
