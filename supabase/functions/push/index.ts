@@ -233,6 +233,14 @@ async function send(to: Prof[], msg: Msg) {
   return { users: ids.length, devices: (subs || []).length, sent };
 }
 
+async function helpFallback(id: number, sent: number) {
+  try {
+    const { data, error } = await sb.rpc("help_mail_fallback", { p_id: id, p_sent: sent });
+    if (error) console.error("help fallback", error.message.slice(0, 200));
+    return !!data;
+  } catch (e) { console.error("help fallback", String(e).slice(0, 200)); return false; }
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return json({ error: "method" }, 405);
@@ -262,8 +270,16 @@ Deno.serve(async (req) => {
       if (table === "help_requests") return await forHelp(record);
       return null;
     });
-    if (!r) return json({ skipped: true });
-    return json(await send(r[0], r[1]));
+    const isHelp = table === "help_requests" && record?.id;
+    if (!r) {
+      if (isHelp) await helpFallback(record.id, 0);
+      return json({ skipped: true });
+    }
+    let out: any;
+    try { out = await send(r[0], r[1]); } catch (e) { if (isHelp) await helpFallback(record.id, 0); throw e; }
+    // Team help request: e-mail the company only when no phone got the notification (db/47)
+    if (isHelp) out.mailed = await helpFallback(record.id, Number(out?.sent) || 0);
+    return json(out);
   } catch (e: any) {
     console.error("push error", String(e?.message || e).slice(0, 500));
     return json({ error: "failed" }, 500);
