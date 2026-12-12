@@ -2767,7 +2767,7 @@ function derive(data,cfg){
     const off=appr[appr.length-1];
     const planned=plannedPct(a,TODAY),actual=off?off.pct:0;
     const pending=ups.find(u=>u.status==='submitted'||u.status==='endorsed')||null;
-    const draft=ups.find(u=>u.status==='draft')||null;
+    const draft=ups.find(u=>u.status==='draft'&&(!cfg.me||!u.byUser||u.byUser===cfg.me))||null;
     const nd=ups.filter(u=>u.status!=='draft');
     const lastSub=nd[nd.length-1]||null;
     const returned=lastSub&&lastSub.status==='returned'?lastSub:null;
@@ -2991,7 +2991,7 @@ const MAP={
    photos:(u.photos||[]).map(p=>({id:p.id,path:p.path||null,caption:p.caption||'',at:p.at||'',lat:p.lat==null?null:p.lat,lng:p.lng==null?null:p.lng,acc:p.acc==null?null:p.acc,geo:p.geo||'none'})),
    status:u.status,created_at:toTs(u.created),submitted_at:toTs(u.submitted),cm_at:toTs(u.cmAt),cm_comment:u.cmComment||'',orig_pct:u.origPct==null?null:u.origPct,orig_qty:u.origQty==null?null:u.origQty,adj_at:toTs(u.adjAt),adj_note:u.adjNote||'',
    reviewed_at:toTs(u.reviewed),reviewer_role:u.reviewer||null,review_comment:u.comment||'',prev_id:u.prevId||null,source:u.src||'user',log:u.log||[]}),
-  from:r=>({id:r.id,actId:r.activity_id,by:r.discipline,pct:r.pct,qty:Number(r.qty),aStart:r.actual_start||'',aFinish:r.actual_finish||'',remarks:r.remarks||'',delay:r.delay_reason||'',party:r.delay_party||'',remD:r.remaining_days==null?null:r.remaining_days,photos:(r.photos||[]).map(p=>Object.assign({src:''},p)),
+  from:r=>({id:r.id,actId:r.activity_id,by:r.discipline,byUser:r.by_user||'',pct:r.pct,qty:Number(r.qty),aStart:r.actual_start||'',aFinish:r.actual_finish||'',remarks:r.remarks||'',delay:r.delay_reason||'',party:r.delay_party||'',remD:r.remaining_days==null?null:r.remaining_days,photos:(r.photos||[]).map(p=>Object.assign({src:''},p)),
    status:r.status,created:fromTs(r.created_at),submitted:fromTs(r.submitted_at),cmAt:fromTs(r.cm_at),cmBy:r.cm_at?'CM':'',cmComment:r.cm_comment||'',origPct:r.orig_pct==null?undefined:r.orig_pct,origQty:r.orig_qty==null?undefined:Number(r.orig_qty),adjAt:fromTs(r.adj_at),adjNote:r.adj_note||'',adjBy:r.adj_at?'CM':'',
    reviewed:fromTs(r.reviewed_at),reviewer:r.reviewer_role||'',comment:r.review_comment||'',prevId:r.prev_id||'',src:r.source||'user',log:r.log||[]})},
  irs:{t:'inspection_requests',to:x=>({id:x.id,activity_id:x.actId,project_id:x.pid,ir_no:x.no,status:x.status,inspect_date:x.date||null,notes:x.notes||'',result_note:x.res||'',created_at:toTs(x.at),result_at:toTs(x.resAt),result_by:x.resBy||null,is_demo:x.src==='demo'}),
@@ -3137,7 +3137,7 @@ class Component extends DCLogic {
   live(){return this.state.mode==='live';}
   dbSet(k){const v=this.live()?this.state.settingsDb[k]:undefined;return v===undefined||v===null?undefined:v;}
   reqCM(){const v=this.dbSet('require_cm');return v!==undefined?(v===true||v==='true'):(this.props.requireCM!==false);}
-  cfg(){const c=Number(this.dbSet('cutoff_dow')??this.state.cutDow??4);return{stale:Number(this.dbSet('stale_days')??this.props.staleDays??7),thr:Number(this.dbSet('delay_threshold')??this.props.delayThreshold??10),cut:c>=0&&c<=6?c:4};}
+  cfg(){const c=Number(this.dbSet('cutoff_dow')??this.state.cutDow??4);return{stale:Number(this.dbSet('stale_days')??this.props.staleDays??7),thr:Number(this.dbSet('delay_threshold')??this.props.delayThreshold??10),cut:c>=0&&c<=6?c:4,me:(this.live()&&this.state.user&&this.state.user.id)||''};}
   // Weekly reports issued by Planning: frozen HTML copy, readable by the CM / PM it was sent to
   wrLocal(){try{return JSON.parse(localStorage.getItem('dmc-erp:wr')||'[]');}catch(e){return [];}}
   async wrLoad(){if(!this.live()||!this._sb)return;const r=await this._sb.from('weekly_reports').select('id,project_id,report_no,period,mode,lang,sent_to,note,created_by,created_at').order('created_at',{ascending:false}).limit(60);
@@ -3221,7 +3221,7 @@ class Component extends DCLogic {
     try{const cf=connCfg(),m=await sbLib(),tmp=m.createClient(cf.url,cf.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'dmc-erp-pwcheck'}});
       const chk=await tmp.auth.signInWithPassword({email,password:c.cur});
       if(chk.error){set({busy:false,err:t.cpwWrong});return;}try{await tmp.auth.signOut({scope:'local'});}catch(e){}
-      const r=await sb.auth.updateUser({password:c.nw});if(r.error){set({busy:false,err:this.errTx(r.error.message)});return;}
+      const r=await sb.auth.updateUser({password:c.nw});if(r.error){set({busy:false,err:this.errTx(r.error.message)});return;}try{await sb.auth.signOut({scope:'others'});}catch(e){}
       this.setState({cpw:{open:false}});this.toast(t.cpwOk);}
     catch(e){set({busy:false,err:(e&&e.message)||String(e)});}}
   idleCheck(){if(!this.pfOnly()||this.state.auth!=='ready')return;if(Date.now()-(this._act||Date.now())>30*60e3){this._act=Date.now();const t=this.T();this.signOut().then(()=>this.toast(t.idleOut));}}
@@ -3503,9 +3503,9 @@ class Component extends DCLogic {
   pwBad(p){p=p||'';return p.length<10||!/[a-z]/.test(p)||!/[A-Z]/.test(p)||!/[0-9]/.test(p)||!/[^A-Za-z0-9]/.test(p);}
   async pfMkAdmin(c,o){const t=this.T(),email=this.mkEmail(o.u,c.code),mail=o.mail||'';
     const login=email.replace(LOCAL_RE,'')+(email.match(LOCAL_RE)&&c.code!=='dmc'?'@'+c.code:'');
-    const al=await this._sb.rpc('platform_allow_admin',{p_company:c.id,p_email:email});if(al.error)throw al.error;
+    const al=await this._sb.rpc('platform_allow_admin',{p_company:c.id,p_email:email});if(al.error)throw al.error;const inv=al.data||'';
     const cf=connCfg(),m=await sbLib(),tmp=m.createClient(cf.url,cf.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'dmc-erp-newuser'}});
-    const r=await tmp.auth.signUp({email,password:o.pw,options:{data:{full_name:(o.name||'').trim()||o.u,temp_pw:true}}});if(r.error)throw r.error;
+    const r=await tmp.auth.signUp({email,password:o.pw,options:{data:{full_name:(o.name||'').trim()||o.u,temp_pw:true,invite:inv}}});if(r.error)throw r.error;
     let sent='',ok=false;if(mail){try{await this._sb.rpc('platform_set_contact',{p_company:c.id,p_email:mail});}catch(e){}
       try{const x=await this._sb.functions.invoke('mailer',{body:{kind:'welcome',to:mail,company:c.name,login,password:o.pw,name:(o.name||'').trim(),lang:this.state.lang==='en'?'en':'ar'}});
         const d=x.data||{};ok=!!d.ok;sent=d.ok?t.pfMailOk(mail):t.pfMailFail(d.error==='not_configured'?t.pfMailNoCfg:(d.error||(x.error&&x.error.message)||''));}catch(err){sent=t.pfMailFail(err.message||'');}}
@@ -3592,8 +3592,8 @@ class Component extends DCLogic {
   async mkUser(f){const name=(f.name||'').trim(),email=this.mkEmail(name,this.coDom());const c=connCfg(),m=await sbLib();
     // separate client without a stored session, so the administrator stays signed in
     const tmp=m.createClient(c.url,c.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'dmc-erp-newuser'}});
-    const full=(f.full||'').trim()||name;const al=await this._sb.rpc('admin_allow_signup',{p_email:email});if(al.error)throw al.error;
-    const r=await tmp.auth.signUp({email,password:f.pw,options:{data:{full_name:full,temp_pw:!f.keep}}});if(r.error)throw r.error;
+    const full=(f.full||'').trim()||name;const al=await this._sb.rpc('admin_allow_signup',{p_email:email});if(al.error)throw al.error;const inv=al.data||'';
+    const r=await tmp.auth.signUp({email,password:f.pw,options:{data:{full_name:full,temp_pw:!f.keep,invite:inv}}});if(r.error)throw r.error;
     const id=r.data&&r.data.user&&r.data.user.id;
     if(id){const u=await this._sb.from('profiles').update({role:f.role,discipline:f.disc||null,full_name:full,email,job_title:(f.title||'').trim()||null,reports_to:f.mgr||null,active:true}).eq('id',id);if(u.error)throw u.error;const cf=await this._sb.rpc('admin_confirm_user',{p_user:id});if(cf.error)console.warn(cf.error);
       const pj=(f.projs||[]).map(pid=>({project_id:pid,user_id:id}));if(pj.length){const pm=await this._sb.from('project_members').insert(pj);if(pm.error)throw pm.error;}}
@@ -3825,7 +3825,7 @@ class Component extends DCLogic {
     catch(e){if(!txt){if(vs)vs.end('');upd({wait:false,err:navigator.onLine===false?'offline':'failed'});return true;}}
     if(tm)clearTimeout(tm);txt=(txt+dec.decode()).replace(/<think>[\s\S]*?<\/think>/g,'').replace(/\*\*/g,'').trim();
     if(!txt){if(vs)vs.end('');upd({wait:false,err:'empty'});return true;}upd({wait:false,ai:txt,left:left==null?undefined:Number(left)});if(vs)vs.end(txt);return true;}
-  D(){const c=this.cfg(),m=this._memo;if(m&&m.data===this.state.data&&m.stale===c.stale&&m.thr===c.thr&&m.cut===c.cut)return m.D;const D=derive(this.state.data,c);this._memo={data:this.state.data,stale:c.stale,thr:c.thr,cut:c.cut,D};return D;}
+  D(){const c=this.cfg(),m=this._memo;if(m&&m.data===this.state.data&&m.stale===c.stale&&m.thr===c.thr&&m.cut===c.cut&&m.me===c.me)return m.D;const D=derive(this.state.data,c);this._memo={data:this.state.data,stale:c.stale,thr:c.thr,cut:c.cut,me:c.me,D};return D;}
   top(){try{window.scrollTo(0,0);}catch(e){}}
   formFrom(a){const src=a.draft||a.returned;
     if(src)return{actId:a.id,draftId:a.draft?a.draft.id:null,prevId:a.draft?(a.draft.prevId||''):a.returned.id,pct:String(src.pct),qty:String(src.qty),aStart:src.aStart||'',aFinish:src.aFinish||'',remD:src.remD==null?'':String(src.remD),remarks:src.remarks||'',delay:src.delay||'',party:src.party||'',photos:src.photos||[]};
@@ -4192,7 +4192,7 @@ class Component extends DCLogic {
         canCorrect:(this.live()?!!(s.profile&&s.profile.role==='admin'):role==='planner')&&!!a.off&&!a.pending,corrOpen:!!s.corrOpen,corrArrow:s.corrOpen?'▾':'▸',corrToggle:()=>this.setState({corrOpen:!s.corrOpen,corrPct:a.actual,corrNote:''}),
         corrPct:s.corrPct==null?a.actual:s.corrPct,corrNote:s.corrNote||'',corrPctOn:e=>this.setState({corrPct:e.target.value}),corrNoteOn:e=>this.setState({corrNote:e.target.value}),corrSave:()=>this.correctProgress(a.id),
         showReturned:!!a.returned&&!a.pending,retBy:a.returned&&a.returned.reviewer?person(a.returned.reviewer):'',retComment:a.returned?a.returned.comment:'',retWhen:a.returned?a.returned.reviewed.replace('T',' '):'',
-        isPending:!!a.pending,canWithdraw:!!a.pending&&own&&a.pending.status==='submitted',awaitTxt:a.pending&&a.pending.status==='endorsed'?t.awaitingPL:t.awaiting,
+        isPending:!!a.pending,canWithdraw:!!a.pending&&own&&a.pending.status==='submitted'&&(!a.pending.byUser||!s.user||a.pending.byUser===s.user.id),awaitTxt:a.pending&&a.pending.status==='endorsed'?t.awaitingPL:t.awaiting,
         pend:a.pending?{pct:a.pending.pct+'%',qty:a.pending.qty+' '+a.unit,dates:(a.pending.aStart||'—')+' → '+(a.pending.aFinish||'—'),remD:a.pending.remD==null||a.pending.remD===''?'—':t.daysN(a.pending.remD),delay:dlP(a.pending),remarks:a.pending.remarks,hasAdj:!!a.pending.adjAt,adj:a.pending.adjAt?t.adjNoteTxt(a.pending.origPct,a.pending.pct)+(a.pending.adjNote?' — '+a.pending.adjNote:''):''}:{},
         canEdit,readOnly:!own,formSrc:fm.draftId?t.formDraft:fm.prevId?t.formRet:t.formNew,
         pctHint:t.pctHint(a.actual,Math.round(a.planned)),pt:a.pt||'P',ptP:(a.pt||'P')==='P',ptD:a.pt==='D',ptNotD:a.pt!=='D',ptU:a.pt==='U',ptL:t.ptK[a.pt||'P'],ptHelp:t.ptHelp[a.pt||'P'](Math.max(1,wdays(a.ps,a.pf,a.wd)||1),a.qty.toLocaleString('en')+' '+a.unit),impliedTxt:t.implied(a.qty?r1(qtyN/a.qty*100):0),realQ:realQ(a)&&(a.pt||'P')==='P',notRealQ:!(realQ(a)&&(a.pt||'P')==='P'),qtyBudget:t.qtyBudget(a.qty.toLocaleString('en'),a.unit),needDelay:a.planned-pctN>cfg.thr};
