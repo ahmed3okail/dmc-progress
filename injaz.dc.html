@@ -3152,7 +3152,7 @@ class Component extends DCLogic {
     if(!rec){this.toast(t.wrMissing);return;}await this.pdfSave(rec.html,rec.report_no,rec.lang);}
   // Builds a real PDF file from the report sheet HTML and downloads it (no print dialog)
   async pdfSave(html,no,lang){const t=this.T();if(this._pdfBusy)return;this._pdfBusy=true;const dk=document.getElementById('dmc-dark-css');if(dk)dk.disabled=true;this.setState({pdfBusy:true});this.toast(t.pdfMaking);
-    let box=null;try{
+    let box=null,pin=null;try{
       if(!window.html2pdf)await new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='vendor/html2pdf-0.10.1.bundle.min.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc);});
       box=document.createElement('div');box.id='dmc-pdfbox';box.setAttribute('dir',lang==='ar'?'rtl':'ltr');
       box.style.cssText="position:fixed;left:-10000px;top:0;width:760px;background:#fff;color:#1d1b18;font-family:'IBM Plex Sans','Cairo','IBM Plex Sans Arabic',system-ui,sans-serif";
@@ -3168,9 +3168,11 @@ class Component extends DCLogic {
         try{const bl=await (await fetch(new URL(src,location.href).href)).blob();im.src=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(bl);});}catch(e){}}));
       await Promise.all([...box.querySelectorAll('img')].map(im=>im.complete?0:new Promise(r=>{im.onload=im.onerror=r;})));
       try{await document.fonts.ready;}catch(e){}
+      // html2pdf centres its copy of the sheet on the screen; with scale 2 the browser-drawn page is then shifted off the canvas and comes out white on wide screens. Pin the copy to the left edge.
+      pin=document.createElement('style');pin.textContent='.html2pdf__container{margin:0!important;left:0!important;right:auto!important}';document.head.appendChild(pin);
       await window.html2pdf().set({margin:[10,10,12,10],filename:(no||'weekly-report')+'.pdf',image:{type:'jpeg',quality:0.95},html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',foreignObjectRendering:true},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:['img','[data-avoid]']}}).from(box.firstElementChild.nextElementSibling||box).save();
       this.toast(t.pdfDone);
-    }catch(e){console.error('pdf',e);this.toast(t.pdfFail);}finally{if(box)box.remove();if(dk)dk.disabled=false;this._pdfBusy=false;this.setState({pdfBusy:false});}}
+    }catch(e){console.error('pdf',e);this.toast(t.pdfFail);}finally{if(box)box.remove();if(pin)pin.remove();if(dk)dk.disabled=false;this._pdfBusy=false;this.setState({pdfBusy:false});}}
   // Planner: download the report currently selected in the Report tab (renders it hidden, then saves)
   pdfCurrent(){if(this._pdfBusy)return;const was=this.state.report;
     this.setState({report:true,repGhost:!was},()=>setTimeout(async()=>{const el=document.querySelector('#dmc-report [data-sheet]'),info=this._rpInfo||{};const html=el?el.outerHTML:'';
