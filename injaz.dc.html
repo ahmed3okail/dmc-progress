@@ -100,6 +100,9 @@ button{transition:transform .08s ease,background-color .15s ease}button:active{t
     <button onClick="{{ signOut }}" style="min-height:40px;border:none;background:transparent;color:#5f5a52;font-size:13.5px;text-decoration:underline">{{ t.signOut }}</button>
   </div></div></sc-if>
   <sc-if value="{{ coBar.show }}" hint-placeholder-val="{{ false }}"><div style="background:{{ coBar.bg }};color:{{ coBar.fg }};font-size:12.5px;font-weight:700;padding:7px 16px;line-height:1.4">{{ coBar.txt }}</div></sc-if>
+  <sc-if value="{{ annV.has }}" hint-placeholder-val="{{ false }}"><sc-for list="{{ annV.rows }}" as="a" hint-placeholder-count="1"><div data-noprint="1" style="background:{{ a.bg }};border-bottom:2px solid {{ a.bd }};padding:8px 16px;display:flex;gap:10px;align-items:center;font-size:13.5px;line-height:1.5">
+    <span aria-hidden="true">{{ a.ic }}</span><div style="flex:1;min-width:0"><b>{{ a.title }}</b><sc-if value="{{ a.hasBody }}" hint-placeholder-val="{{ false }}"><span style="color:#3f3b35"> · {{ a.body }}</span></sc-if></div>
+    <button onClick="{{ a.hide }}" aria-label="{{ annV.hideLbl }}" title="{{ annV.hideLbl }}" style="flex:none;min-width:36px;min-height:36px;border:none;background:transparent;font-size:15px;color:#5f5a52">✕</button></div></sc-for></sc-if>
   <sc-if value="{{ hasLoadErr }}" hint-placeholder-val="{{ false }}"><div style="background:oklch(0.93 0.05 28);color:oklch(0.38 0.15 28);font-size:12.5px;font-weight:600;padding:7px 16px">⚠ {{ t.loadErrTxt }}: {{ loadErr }}</div></sc-if>
 </header>
 <sc-if value="{{ notifOpen }}" hint-placeholder-val="{{ false }}">
@@ -1409,8 +1412,11 @@ button{transition:transform .08s ease,background-color .15s ease}button:active{t
       <div style="font-size:13px;color:#5f5a52">{{ t.cdTkHelp }}</div>
       <sc-if value="{{ cdV.ntOpen }}" hint-placeholder-val="{{ false }}">
       <div style="background:#faf8f4;border:1.5px solid #145457;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px">
+        <div style="font-size:13.5px;font-weight:800;color:#0f3d3e">💡 {{ t.faqT }}</div>
+        <sc-for list="{{ cdV.nt.faq }}" as="f" hint-placeholder-count="5"><div style="border-bottom:1px solid #ece7dc"><button onClick="{{ f.toggle }}" style="width:100%;text-align:start;border:none;background:transparent;font:inherit;font-size:13.5px;font-weight:700;color:#1b1a17;min-height:38px;padding:4px 0">{{ f.mk }}{{ f.q }}</button><sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}"><div style="font-size:13.5px;line-height:1.7;color:#3f3b35;padding:0 0 8px">{{ f.a }}</div></sc-if></div></sc-for>
         <input type="text" maxlength="150" value="{{ cdV.nt.subject }}" onChange="{{ cdV.nt.onSubject }}" placeholder="{{ t.cdTkSubj }}" style="min-height:44px;padding:0 12px;border:1px solid #cfc9bf;border-radius:10px;font-size:15px;min-width:0">
         <textarea value="{{ cdV.nt.body }}" onChange="{{ cdV.nt.onBody }}" placeholder="{{ t.cdTkBody }}" rows="4" maxlength="3000" style="padding:10px 12px;border:1px solid #cfc9bf;border-radius:10px;font:inherit;font-size:15px;resize:vertical"></textarea>
+        <div><label style="display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:999px;border:1px dashed #145457;color:#145457;font-weight:700;font-size:13px;cursor:pointer">{{ cdV.nt.attLbl }}<input type="file" accept="image/jpeg,image/png,image/webp" onChange="{{ cdV.nt.onAtt }}" style="display:none"></label></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button onClick="{{ cdV.nt.urg }}" style="min-height:42px;padding:0 14px;border-radius:999px;border:1px solid #cfc9bf;background:{{ cdV.nt.urgBg }};color:{{ cdV.nt.urgFg }};font-weight:700;font-size:13.5px">{{ cdV.nt.urgLbl }}</button>
           <button onClick="{{ cdV.nt.send }}" style="min-height:44px;padding:0 16px;border-radius:10px;border:none;background:#e85d3c;color:#fff;font-weight:700;font-size:14px">{{ cdV.nt.sendLbl }}</button>
           <button onClick="{{ cdV.nt.cancel }}" style="min-height:42px;padding:0 12px;border:none;background:transparent;color:#5f5a52;font-size:13.5px;text-decoration:underline">{{ t.subCancel }}</button></div>
@@ -1422,7 +1428,8 @@ button{transition:transform .08s ease,background-color .15s ease}button:active{t
           <span data-nobidi="1" style="font-size:12.5px;color:#5f5a52;font-family:monospace">{{ r.no }}</span><b style="flex:1 1 180px">{{ r.subj }}</b>
           <span style="font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;background:{{ r.st.bg }};color:{{ r.st.fg }}">{{ r.st.txt }}</span><span style="font-size:12px;color:#5f5a52">{{ r.when }}</span></button>
         <sc-if value="{{ r.open }}" hint-placeholder-val="{{ false }}">
-          <sc-for list="{{ r.msgs }}" as="m" hint-placeholder-count="2"><div style="background:{{ m.bg }};border-inline-start:3px solid {{ m.bd }};border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;color:#5f5a52">{{ m.who }}</span><span style="white-space:pre-wrap;line-height:1.6">{{ m.body }}</span></div></sc-for>
+          <sc-for list="{{ r.msgs }}" as="m" hint-placeholder-count="2"><div style="background:{{ m.bg }};border-inline-start:3px solid {{ m.bd }};border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;color:#5f5a52">{{ m.who }}</span><span style="white-space:pre-wrap;line-height:1.6">{{ m.body }}</span><sc-if value="{{ m.hasAtt }}" hint-placeholder-val="{{ false }}"><button onClick="{{ m.att }}" style="align-self:flex-start;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid #145457;background:#fff;color:#145457;font-weight:700;font-size:12.5px">{{ m.attLbl }}</button></sc-if></div></sc-for>
+          <div><label style="display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:999px;border:1px dashed #145457;color:#145457;font-weight:700;font-size:13px;cursor:pointer">{{ r.attLbl }}<input type="file" accept="image/jpeg,image/png,image/webp" onChange="{{ r.onAtt }}" style="display:none"></label></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap"><textarea value="{{ r.rep }}" onChange="{{ r.onRep }}" placeholder="{{ t.cdTkRep }}" rows="2" maxlength="3000" style="flex:1 1 220px;padding:10px;border:1px solid #cfc9bf;border-radius:10px;font:inherit;font-size:14px;resize:vertical"></textarea>
           <button onClick="{{ r.send }}" style="min-height:44px;padding:0 16px;border-radius:10px;border:none;background:#145457;color:#fff;font-weight:700;font-size:14px;align-self:flex-end">{{ t.cdTkRepBtn }}</button></div>
         </sc-if>
@@ -1486,6 +1493,15 @@ button{transition:transform .08s ease,background-color .15s ease}button:active{t
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px">
       <sc-for list="{{ pdV.kpi }}" as="k" hint-placeholder-count="9"><button onClick="{{ k.onClick }}" style="text-align:start;background:#fff;border:1px solid #e2ded6;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;font:inherit;color:#1b1a17;min-height:84px"><span style="font-size:12.5px;color:#5f5a52">{{ k.label }}</span><span style="font-size:26px;font-weight:800;color:{{ k.fg }};line-height:1.15">{{ k.n }}</span><span style="font-size:12px;color:#5f5a52">{{ k.sub }}</span></button></sc-for>
     </div>
+    <sc-if value="{{ pdV.hasTodo }}" hint-placeholder-val="{{ true }}"><div style="background:#fff;border:2px solid #ff7a59;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px">
+      <div style="font-size:17px;font-weight:800">🔔 {{ t.pdTodoT }}</div>
+      <sc-if value="{{ pdV.noTodo }}" hint-placeholder-val="{{ false }}"><div style="font-size:13.5px;color:#1e6b34">{{ t.pdTodoNone }}</div></sc-if>
+      <sc-for list="{{ pdV.todo }}" as="r" hint-placeholder-count="3"><div style="display:flex;gap:10px;align-items:center;border-top:1px solid #ece7dc;padding-top:6px;font-size:13.5px">
+        <span style="flex:none;width:10px;height:10px;border-radius:50%;background:{{ r.dot }}"></span>
+        <div style="flex:1;min-width:0;display:flex;flex-direction:column"><span><b>{{ r.kind }}</b> · {{ r.title }}</span><span style="font-size:12.5px;color:#5f5a52">{{ r.sub }}</span></div>
+        <span style="font-size:12px;color:#5f5a52;white-space:nowrap">{{ r.when }}</span>
+        <button onClick="{{ r.go }}" style="flex:none;min-height:38px;padding:0 14px;border-radius:10px;border:1px solid #145457;background:#fff;color:#145457;font-weight:700;font-size:13px">{{ t.pdTodoGo }}</button></div></sc-for>
+    </div></sc-if>
     <nav style="display:flex;gap:6px;overflow-x:auto;padding-bottom:2px"><sc-for list="{{ pdV.secs }}" as="c" hint-placeholder-count="8"><button onClick="{{ c.onClick }}" style="min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #cfd8d8;background:{{ c.bg }};color:{{ c.fg }};font-weight:700;font-size:13px;white-space:nowrap">{{ c.label }}</button></sc-for></nav>
 
     <sc-if value="{{ pdV.sh.req }}" hint-placeholder-val="{{ true }}">
@@ -1530,7 +1546,8 @@ button{transition:transform .08s ease,background-color .15s ease}button:active{t
           <span style="font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;background:{{ r.pr.bg }};color:{{ r.pr.fg }}">{{ r.pr.txt }}</span>
           <span style="font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;background:{{ r.st.bg }};color:{{ r.st.fg }}">{{ r.st.txt }}</span><span style="font-size:12px;color:#5f5a52">{{ r.last }}</span></button>
         <sc-if value="{{ r.open }}" hint-placeholder-val="{{ false }}">
-          <sc-for list="{{ r.msgs }}" as="m" hint-placeholder-count="2"><div style="background:{{ m.bg }};border-inline-start:3px solid {{ m.bd }};border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;color:#5f5a52">{{ m.who }}</span><span style="white-space:pre-wrap;line-height:1.6">{{ m.body }}</span></div></sc-for>
+          <sc-for list="{{ r.msgs }}" as="m" hint-placeholder-count="2"><div style="background:{{ m.bg }};border-inline-start:3px solid {{ m.bd }};border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;color:#5f5a52">{{ m.who }}</span><span style="white-space:pre-wrap;line-height:1.6">{{ m.body }}</span><sc-if value="{{ m.hasAtt }}" hint-placeholder-val="{{ false }}"><button onClick="{{ m.att }}" style="align-self:flex-start;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid #145457;background:#fff;color:#145457;font-weight:700;font-size:12.5px">{{ m.attLbl }}</button></sc-if></div></sc-for>
+          <sc-if value="{{ r.hasTpl }}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span style="font-size:12.5px;color:#5f5a52">{{ t.pdTplUse }}</span><sc-for list="{{ r.tpl }}" as="c" hint-placeholder-count="3"><button onClick="{{ c.onClick }}" style="min-height:34px;padding:0 12px;border-radius:999px;border:1px solid #cfd8d8;background:#f4f8f8;color:#0f3d3e;font-weight:700;font-size:12.5px">{{ c.label }}</button></sc-for></div></sc-if>
           <textarea value="{{ r.rep }}" onChange="{{ r.onRep }}" placeholder="{{ t.pdRepPh }}" rows="3" style="padding:10px;border:1px solid #cfc9bf;border-radius:10px;font:inherit;font-size:14px;resize:vertical"></textarea>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><button onClick="{{ r.send }}" style="min-height:40px;padding:0 14px;border-radius:10px;border:none;background:#145457;color:#fff;font-weight:700;font-size:13.5px">{{ t.pdSend }}</button>
             <span style="font-size:12.5px;color:#5f5a52">{{ t.pdSetSt }}</span><sc-for list="{{ r.sts }}" as="c" hint-placeholder-count="3"><button onClick="{{ c.onClick }}" style="min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #145457;background:{{ c.bg }};color:{{ c.fg }};font-weight:700;font-size:12.5px">{{ c.label }}</button></sc-for></div>
@@ -1595,10 +1612,48 @@ button{transition:transform .08s ease,background-color .15s ease}button:active{t
       <div style="font-size:17px;font-weight:800">👥 {{ pdV.tt.use }}</div><div style="font-size:12.5px;color:#5f5a52">{{ pdV.h.use }}</div>
       <sc-if value="{{ pdV.noUs }}" hint-placeholder-val="{{ false }}"><div style="font-size:13.5px;color:#5f5a52">{{ t.pdNoData }}</div></sc-if>
       <sc-for list="{{ pdV.us }}" as="r" hint-placeholder-count="3"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px solid #ece7dc;padding-top:8px;font-size:13.5px">
-        <div style="flex:1 1 180px;display:flex;flex-direction:column"><b>{{ r.name }}</b><span style="font-size:12.5px;color:#5f5a52">{{ r.plan }}</span></div>
+        <div style="flex:1 1 180px;display:flex;flex-direction:column"><b>{{ r.name }}</b><span style="font-size:12.5px;color:#5f5a52">{{ r.plan }}</span><sc-if value="{{ r.hasH }}" hint-placeholder-val="{{ false }}"><span style="font-size:12.5px;display:inline-flex;align-items:center;gap:6px"><span style="width:9px;height:9px;border-radius:50%;background:{{ r.hDot }}"></span>{{ r.hTx }}</span></sc-if></div>
         <div style="flex:1 1 180px;display:flex;align-items:center;gap:8px"><div style="flex:1;height:9px;border-radius:999px;background:#ece7dc;overflow:hidden"><div style="width:{{ r.w }};height:100%;background:{{ r.c }};border-radius:999px"></div></div><span style="font-size:12.5px;white-space:nowrap">{{ r.txt }}</span></div>
         <span style="font-size:12.5px;color:#166534">{{ r.a7 }}</span><sc-if value="{{ r.hasNv }}" hint-placeholder-val="{{ false }}"><span style="font-size:12.5px;color:#b23c1d">{{ r.nv }}</span></sc-if><span style="font-size:12.5px;color:{{ r.lastC }}">{{ r.last }}</span>
       </div></sc-for>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ pdV.sh.tpl }}" hint-placeholder-val="{{ false }}">
+    <div style="background:#fff;border:1px solid #e2ded6;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><div style="font-size:17px;font-weight:800;flex:1">💬 {{ pdV.tt.tpl }}</div><button onClick="{{ pdV.tplV.add }}" style="min-height:40px;padding:0 14px;border-radius:10px;border:none;background:#145457;color:#fff;font-weight:700;font-size:13.5px">{{ t.pdTplNew }}</button></div>
+      <div style="font-size:12.5px;color:#5f5a52">{{ pdV.h.tpl }}</div>
+      <sc-if value="{{ pdV.tplV.open }}" hint-placeholder-val="{{ false }}"><div style="background:#faf8f4;border:1.5px solid #145457;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px">
+        <input type="text" maxlength="60" value="{{ pdV.tplV.f.title }}" onChange="{{ pdV.tplV.f.onTitle }}" placeholder="{{ t.pdTplTitle }}" style="min-height:42px;padding:0 10px;border:1px solid #cfc9bf;border-radius:10px;font-size:14px;min-width:0">
+        <textarea value="{{ pdV.tplV.f.body }}" onChange="{{ pdV.tplV.f.onBody }}" placeholder="{{ t.pdTplBody }}" rows="4" maxlength="3000" style="padding:10px;border:1px solid #cfc9bf;border-radius:10px;font:inherit;font-size:14px;resize:vertical"></textarea>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button onClick="{{ pdV.tplV.f.save }}" style="min-height:40px;padding:0 14px;border-radius:10px;border:none;background:#145457;color:#fff;font-weight:700;font-size:13.5px">{{ pdV.tplV.f.saveLbl }}</button><button onClick="{{ pdV.tplV.f.cancel }}" style="min-height:40px;padding:0 12px;border:none;background:transparent;color:#5f5a52;font-size:13.5px;text-decoration:underline">{{ t.pdQCancel }}</button></div>
+      </div></sc-if>
+      <sc-if value="{{ pdV.tplV.none }}" hint-placeholder-val="{{ false }}"><div style="font-size:13.5px;color:#5f5a52">{{ t.pdNoData }}</div></sc-if>
+      <sc-for list="{{ pdV.tplV.rows }}" as="r" hint-placeholder-count="3"><div style="display:flex;flex-direction:column;gap:4px;border-top:1px solid #ece7dc;padding-top:8px;font-size:13.5px">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b style="flex:1">{{ r.title }}</b><span style="font-size:12px;color:#5f5a52">{{ r.uses }}</span>
+          <button onClick="{{ r.edit }}" style="min-height:34px;padding:0 12px;border-radius:999px;border:1px solid #145457;background:#fff;color:#145457;font-weight:700;font-size:12.5px">{{ t.pdTplEdit }}</button>
+          <button onClick="{{ r.del }}" style="min-height:34px;padding:0 12px;border-radius:999px;border:1px solid #d9b3ab;background:#fff;color:#a32020;font-weight:700;font-size:12.5px">{{ t.pdTplDel }}</button></div>
+        <div style="white-space:pre-wrap;line-height:1.6;color:#3f3b35">{{ r.body }}</div></div></sc-for>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ pdV.sh.ann }}" hint-placeholder-val="{{ false }}">
+    <div style="background:#fff;border:1px solid #e2ded6;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><div style="font-size:17px;font-weight:800;flex:1">📣 {{ pdV.tt.ann }}</div><button onClick="{{ pdV.annV.add }}" style="min-height:40px;padding:0 14px;border-radius:10px;border:none;background:#145457;color:#fff;font-weight:700;font-size:13.5px">{{ t.pdAnnNew }}</button></div>
+      <div style="font-size:12.5px;color:#5f5a52">{{ pdV.h.ann }}</div>
+      <sc-if value="{{ pdV.annV.open }}" hint-placeholder-val="{{ false }}"><div style="background:#faf8f4;border:1.5px solid #145457;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px">
+        <input type="text" maxlength="80" value="{{ pdV.annV.f.title }}" onChange="{{ pdV.annV.f.onTitle }}" placeholder="{{ t.pdAnnTitle }}" style="min-height:42px;padding:0 10px;border:1px solid #cfc9bf;border-radius:10px;font-size:14px;min-width:0">
+        <textarea value="{{ pdV.annV.f.body }}" onChange="{{ pdV.annV.f.onBody }}" placeholder="{{ t.pdAnnBody }}" rows="2" maxlength="600" style="padding:10px;border:1px solid #cfc9bf;border-radius:10px;font:inherit;font-size:14px;resize:vertical"></textarea>
+        <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ pdV.annV.f.kinds }}" as="c" hint-placeholder-count="3"><button onClick="{{ c.onClick }}" style="min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #145457;background:{{ c.bg }};color:{{ c.fg }};font-weight:700;font-size:12.5px">{{ c.label }}</button></sc-for></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ pdV.annV.f.auds }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #145457;background:{{ c.bg }};color:{{ c.fg }};font-weight:700;font-size:12.5px">{{ c.label }}</button></sc-for></div>
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:#5f5a52">{{ t.pdAnnDays }}<input type="text" inputmode="numeric" maxlength="3" value="{{ pdV.annV.f.days }}" onChange="{{ pdV.annV.f.onDays }}" style="min-height:42px;padding:0 10px;border:1px solid #cfc9bf;border-radius:10px;font-size:14px;min-width:0"></label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button onClick="{{ pdV.annV.f.save }}" style="min-height:40px;padding:0 16px;border-radius:10px;border:none;background:#e85d3c;color:#fff;font-weight:700;font-size:13.5px">{{ pdV.annV.f.saveLbl }}</button><button onClick="{{ pdV.annV.f.cancel }}" style="min-height:40px;padding:0 12px;border:none;background:transparent;color:#5f5a52;font-size:13.5px;text-decoration:underline">{{ t.pdQCancel }}</button></div>
+      </div></sc-if>
+      <sc-if value="{{ pdV.annV.none }}" hint-placeholder-val="{{ false }}"><div style="font-size:13.5px;color:#5f5a52">{{ t.pdNoData }}</div></sc-if>
+      <sc-for list="{{ pdV.annV.rows }}" as="r" hint-placeholder-count="2"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px solid #ece7dc;padding-top:8px;font-size:13.5px">
+        <div style="flex:1 1 220px;display:flex;flex-direction:column;gap:2px"><b>{{ r.title }}</b><sc-if value="{{ r.hasBody }}" hint-placeholder-val="{{ false }}"><span style="color:#3f3b35">{{ r.body }}</span></sc-if><span style="font-size:12px;color:#5f5a52">{{ r.meta }}</span></div>
+        <span style="font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;background:{{ r.st.bg }};color:{{ r.st.fg }}">{{ r.st.txt }}</span>
+        <button onClick="{{ r.tgl }}" style="min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #145457;background:#fff;color:#145457;font-weight:700;font-size:12.5px">{{ r.tglLbl }}</button></div></sc-for>
     </div>
     </sc-if>
 
@@ -1920,6 +1975,8 @@ button{transition:transform .08s ease,background-color .15s ease}button:active{t
       <span style="flex:1;font-size:14px;line-height:1.5">{{ st.tx }}</span>
       <button onClick="{{ st.onClick }}" style="flex:0 0 auto;min-height:40px;padding:0 14px;border-radius:10px;border:none;background:#145457;color:#fff;font-weight:700;font-size:13px">{{ st.btn }}</button>
     </div></sc-for>
+    <sc-if value="{{ gs.demoAsk }}" hint-placeholder-val="{{ false }}"><div style="background:#eef6f6;border:1px dashed #145457;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px"><b style="font-size:14.5px">🧪 {{ t.gsDemoT }}</b><span style="font-size:13px;line-height:1.6;color:#3f3b35">{{ t.gsDemoH }}</span><button onClick="{{ gs.demo }}" style="align-self:flex-start;min-height:42px;padding:0 16px;border-radius:10px;border:1px solid #145457;background:#fff;color:#145457;font-weight:700;font-size:13.5px">{{ gs.demoLbl }}</button></div></sc-if>
+    <sc-if value="{{ gs.demoOn }}" hint-placeholder-val="{{ false }}"><div style="background:#fff4d6;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.6;color:#7a5200">🧪 {{ t.gsDemoOn }}</div></sc-if>
     <button onClick="{{ gs.hide }}" style="align-self:center;border:none;background:transparent;color:#5f5a52;font-size:12.5px;text-decoration:underline;min-height:34px">{{ t.gsHide }}</button>
   </div>
 </sc-if>
@@ -2979,8 +3036,8 @@ gsSteps:['ارفع البرنامج الزمني (ملف بريمافيرا أو
 Object.assign(I18N.en,{pdViewDash:'📊 Dashboard',pdViewCos:'🏢 Companies',pdTitle:'Subscriptions dashboard',pdUpd:x=>'Updated '+x,pdNoData:'Nothing here yet.',
 pdK:{trials:'New trial requests',pays:'Payments to review',quotes:'Open quotations',tickets:'Open support tickets',changes:'Change requests',users:'All users',a7:'Active, last 7 days',a30:'Active, last 30 days',never:'Never signed in'},
 pdKs:{today:n=>n+' in the last 24 h',urgent:n=>n+' urgent',cos:n=>'in '+n+' companies',pct:n=>n+'% of all',inCos:n=>'in '+n+' companies',open:'still open'},
-pdSec:{all:'All',req:'New requests',never:'Never signed in',tic:'Support',chg:'Change requests',quo:'Quotations',use:'Usage',rush:'Rush time'},
-pdSecH:{req:'Trial, payment and upgrade requests in one place',never:'Accounts whose owner never opened the app — contact them',tic:'Tickets from each company admin',chg:'More users or projects, upgrades, new features',quo:'Enterprise plan and every “contact us” request',use:'Users against the plan limit, and real activity',rush:'Sign-ins by day and hour, last 30 days, Cairo time'},
+pdSec:{all:'All',req:'New requests',never:'Never signed in',tic:'Support',chg:'Change requests',quo:'Quotations',use:'Usage',rush:'Rush time',tpl:'Saved replies',ann:'Announcements'},
+pdSecH:{tpl:'Replies you send often. Tap one under a ticket to fill the reply box.',ann:'A short banner at the top of the app for every customer company.',req:'Trial, payment and upgrade requests in one place',never:'Accounts whose owner never opened the app — contact them',tic:'Tickets from each company admin',chg:'More users or projects, upgrades, new features',quo:'Enterprise plan and every “contact us” request',use:'Users against the plan limit, and real activity',rush:'Sign-ins by day and hour, last 30 days, Cairo time'},
 pdTyTrial:'Trial',pdTyPay:'Payment',pdOpen:'Open',pdResend:'New password + e-mail',pdResendConf:n=>'Give '+n+' a new temporary password and send it?',pdResendShow:'Not e-mailed — send this privately:',pdResendOk:'Sent',
 pdRole:{admin:'Company admin',site:'Site engineer',cm:'Construction manager',planner:'Planner',pm:'Project manager',qc:'QC engineer'},
 pdTf:{open:'Open',me:'Waiting for my reply',closed:'Closed'},pdPr:{normal:'Normal',urgent:'Urgent'},pdTst:{new:'New',working:'Working on it',waiting:'Waiting for the customer',closed:'Closed'},
@@ -2991,14 +3048,25 @@ pdQNew:'+ New quotation',pdQst:{draft:'Not sent yet',sent:'Waiting for the custo
 pdUPlan:'Plan',pdUA7:n=>n+' active in 7 days',pdUNever:n=>n+' never signed in',pdULast:x=>'last sign-in '+x,pdUNoLast:'nobody signed in yet',pdSubSt:{trial:'trial',active:'active',past_due:'past due',cancelled:'cancelled'},
 pdPeak:(d,h)=>'Busiest: '+d+', '+h,pdQuiet:(d,h)=>'Quietest for updates and maintenance: '+d+', '+h,pdTotal:n=>n+' sign-ins in 30 days',pdLess:'less',pdMore:'more',pdDays:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
 ago:m=>m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago',
+pdTodoT:'Needs you today',pdTodoNone:'Nothing is waiting for you. 👏',pdTodoGo:'Open',pdTodoK:{trial:'Trial request',pay:'Payment',ticket:'Ticket',change:'Change request',trial_end:'Trial ending',health:'Needs a call',never:'Never signed in'},
+pdTodoEnd:n=>+n<=0?'trial ends today':'trial ends in '+n+' day'+(+n===1?'':'s'),pdTodoNv:n=>n+' account(s) never signed in',
+pdHealth:{green:'Healthy',yellow:'Watch',red:'At risk'},pdWhy:{new:'New, under 3 days',no_login14:'No sign-in for 14 days',no_upd14:'No progress update for 14 days',no_login7:'No sign-in for 7 days',no_schedule:'No schedule uploaded yet',ok:'Active'},
+pdTplUse:'Saved replies:',pdTplNew:'+ New reply',pdTplTitle:'Short title',pdTplBody:'Reply text',pdTplSave:'Save',pdTplDel:'Delete',pdTplEdit:'Edit',pdTplDelQ:'Delete this saved reply?',pdTplUses:n=>'used '+n+'×',
+pdAnnNew:'+ New announcement',pdAnnTitle:'Title (e.g. New: add your team from Excel)',pdAnnBody:'Details (optional)',pdAnnKind:{new:'✨ New',info:'ℹ️ Info',warn:'⚠️ Warning'},pdAnnAud:{all:'Everyone',admins:'Company admins only'},
+pdAnnDays:'Show for how many days (empty = until you stop it)',pdAnnOn:'Showing',pdAnnOff:'Stopped',pdAnnStop:'Stop',pdAnnStart:'Show again',pdAnnSave:'Publish',pdAnnUntil:d=>'until '+d,
+attAdd:'📎 Add a screenshot',attOk:n=>'📎 '+n,attOpen:'📎 Open the screenshot',attBig:'The picture must be JPG, PNG or WEBP and under 5 MB.',attErr:'Could not upload the picture',
+faqT:'Before you write — maybe the answer is here',faq:[['How do I upload my schedule?','Open Import, choose your Primavera P6 file (XER) or Excel, press “Convert and check”, then “Import”.'],['How do I put an engineer on a project?','Users › By project, then tap the engineer next to their discipline in that project.'],['Someone in my team forgot the password','Users › “🔑 New password” next to their name. They will be asked to choose their own at the next sign-in.'],['An engineer sees an empty page','They are not on any project yet. Add them from Users › By project.'],['How do I add more users or projects?','My subscription › Change request › choose a bigger plan.']],
+annHide:'Hide',
+gsDemoT:'Want to look around first?',gsDemoH:'Load a ready sample project (about 1,800 activities, marked “Demo”). Remove it from Settings › “Remove demo data” before you upload your own schedule.',gsDemoBtn:'Load the sample project',gsDemoOn:'The sample project is loaded. Remove it from Settings before you upload your own schedule.',
+eTpl:'Write a title and the reply text.',eAnn:'Write a title for the announcement.',
 cdTkT:'Support',cdTkHelp:'Have a problem or a question? Open a ticket and the Injaz team will answer here and by e-mail.',cdTkNew:'+ New ticket',cdTkSubj:'Subject',cdTkBody:'Describe the problem…',cdTkUrg:'Urgent',cdTkSend:'Send ticket',cdTkOk:'Ticket sent — we will reply soon',cdTkNone:'No tickets yet.',cdTkRep:'Add a reply…',cdTkRepBtn:'Send',
 cdChT:'Upgrade request',cdChHelp:'Need a bigger plan? Pick the plan you want and send the request.',cdChNew:'⬆ Request an upgrade',cdChVal:{users:'How many users in total?',projects:'How many projects in total?',activities:'How many activities in total?',quote:'About how many users?'},cdChDet:'Details (optional)',cdChSend:'Send request',cdChOk:'Request sent',cdChNone:'No requests yet.',cdChFrom:(a,b)=>a+' → '+b,
 eTicket:'Write a subject (3+ characters) and a description.',eTicketBusy:'Too many open tickets — wait for a reply first.',eChange:'Write what you need.',eChangeBusy:'You already have 5 open requests.',eQuote:'Write the company name.'});
 Object.assign(I18N.ar,{pdViewDash:'📊 اللوحة',pdViewCos:'🏢 الشركات',pdTitle:'لوحة إدارة الاشتراكات',pdUpd:x=>'آخر تحديث: '+x,pdNoData:'مفيش حاجة هنا لسه.',
 pdK:{trials:'طلبات تجربة جديدة',pays:'دفعات مستنية مراجعة',quotes:'عروض أسعار مفتوحة',tickets:'تذاكر دعم مفتوحة',changes:'طلبات تغيير',users:'كل المستخدمين',a7:'نشطين آخر ٧ أيام',a30:'نشطين آخر ٣٠ يوم',never:'لسه ما دخلوش ولا مرة'},
 pdKs:{today:n=>n+' آخر ٢٤ ساعة',urgent:n=>n+' منهم عاجلة',cos:n=>'في '+n+' شركة',pct:n=>n+'٪ من الكل',inCos:n=>'في '+n+' شركة',open:'لسه مفتوحة'},
-pdSec:{all:'الكل',req:'الطلبات الجديدة',never:'لسه ما دخلوش',tic:'الدعم الفني',chg:'طلبات التغيير',quo:'عروض الأسعار',use:'الاستخدام',rush:'وقت الذروة'},
-pdSecH:{req:'طلبات التجربة والدفع والترقية في مكان واحد',never:'حسابات اتعملت وصاحبها ما فتحش التطبيق، علشان تكلمهم',tic:'تذاكر من أدمن كل شركة',chg:'زيادة مستخدمين أو مشاريع، ترقية، أو ميزة جديدة',quo:'باقة المؤسسات وأي طلب "كلّمنا"',use:'المستخدمين مقابل حد الباقة، والنشاط الفعلي',rush:'عدد مرات الدخول حسب اليوم والساعة، آخر ٣٠ يوم، بتوقيت القاهرة'},
+pdSec:{all:'الكل',req:'الطلبات الجديدة',never:'لسه ما دخلوش',tic:'الدعم الفني',chg:'طلبات التغيير',quo:'عروض الأسعار',use:'الاستخدام',rush:'وقت الذروة',tpl:'الردود الجاهزة',ann:'الإعلانات'},
+pdSecH:{tpl:'ردود بتبعتها كتير. اضغط على واحد تحت أي تذكرة وهيتكتب في خانة الرد.',ann:'شريط صغير فوق التطبيق بيظهر لكل الشركات العملاء.',req:'طلبات التجربة والدفع والترقية في مكان واحد',never:'حسابات اتعملت وصاحبها ما فتحش التطبيق، علشان تكلمهم',tic:'تذاكر من أدمن كل شركة',chg:'زيادة مستخدمين أو مشاريع، ترقية، أو ميزة جديدة',quo:'باقة المؤسسات وأي طلب "كلّمنا"',use:'المستخدمين مقابل حد الباقة، والنشاط الفعلي',rush:'عدد مرات الدخول حسب اليوم والساعة، آخر ٣٠ يوم، بتوقيت القاهرة'},
 pdTyTrial:'تجربة',pdTyPay:'دفع',pdOpen:'افتح',pdResend:'كلمة سر جديدة وإيميل',pdResendConf:n=>'نعمل لـ '+n+' كلمة سر مؤقتة جديدة ونبعتهاله؟',pdResendShow:'متبعتتش بالإيميل، ابعتله دي في رسالة خاصة:',pdResendOk:'اتبعت',
 pdRole:{admin:'أدمن الشركة',site:'مهندس موقع',cm:'مدير تنفيذ',planner:'مهندس تخطيط',pm:'مدير مشروع',qc:'مهندس جودة'},
 pdTf:{open:'المفتوحة',me:'مستنية ردي',closed:'اتقفلت'},pdPr:{normal:'عادي',urgent:'عاجل'},pdTst:{new:'جديد',working:'بنشتغل عليه',waiting:'مستني العميل',closed:'اتقفلت'},
@@ -3009,6 +3077,17 @@ pdQNew:'+ عرض سعر جديد',pdQst:{draft:'لسه ما اتبعتش',sent:'
 pdUPlan:'الباقة',pdUA7:n=>n+' نشطين آخر ٧ أيام',pdUNever:n=>n+' ما دخلوش',pdULast:x=>'آخر دخول '+x,pdUNoLast:'محدش دخل لسه',pdSubSt:{trial:'تجربة',active:'شغالة',past_due:'متأخرة',cancelled:'ملغية'},
 pdPeak:(d,h)=>'أكتر وقت دخول: '+d+' من '+h,pdQuiet:(d,h)=>'أهدى وقت للتحديثات والصيانة: '+d+' من '+h,pdTotal:n=>n+' مرة دخول في ٣٠ يوم',pdLess:'أقل',pdMore:'أكتر',pdDays:['الأحد','الاتنين','التلات','الأربع','الخميس','الجمعة','السبت'],
 ago:m=>m<1?'دلوقتي':m<60?'من '+m+' دقيقة':m<1440?'من '+Math.round(m/60)+' ساعة':'من '+Math.round(m/1440)+' يوم',
+pdTodoT:'مستنياك النهارده',pdTodoNone:'مفيش حاجة مستنياك. 👏',pdTodoGo:'افتح',pdTodoK:{trial:'طلب تجربة',pay:'دفعة',ticket:'تذكرة',change:'طلب تغيير',trial_end:'تجربة بتخلص',health:'محتاجة مكالمة',never:'ما دخلوش'},
+pdTodoEnd:n=>+n<=0?'التجربة بتخلص النهارده':+n===1?'التجربة بتخلص بكرة':'التجربة بتخلص بعد '+n+' أيام',pdTodoNv:n=>n+' حساب ما دخلوش ولا مرة',
+pdHealth:{green:'كويسة',yellow:'تابعها',red:'في خطر'},pdWhy:{new:'جديدة، أقل من ٣ أيام',no_login14:'محدش دخل من ١٤ يوم',no_upd14:'مفيش تحديث تقدم من ١٤ يوم',no_login7:'محدش دخل من ٧ أيام',no_schedule:'لسه مرفعوش جدول',ok:'شغالة'},
+pdTplUse:'ردود جاهزة:',pdTplNew:'+ رد جديد',pdTplTitle:'عنوان قصير',pdTplBody:'نص الرد',pdTplSave:'احفظ',pdTplDel:'امسح',pdTplEdit:'عدّل',pdTplDelQ:'تمسح الرد الجاهز ده؟',pdTplUses:n=>'استخدمته '+n+' مرة',
+pdAnnNew:'+ إعلان جديد',pdAnnTitle:'العنوان (مثلاً: جديد! ضيف فريقك من ملف إكسل)',pdAnnBody:'التفاصيل (اختياري)',pdAnnKind:{new:'✨ جديد',info:'ℹ️ معلومة',warn:'⚠️ تنبيه'},pdAnnAud:{all:'الكل',admins:'أدمن الشركات بس'},
+pdAnnDays:'يظهر كام يوم (فاضي = لحد ما توقفه)',pdAnnOn:'ظاهر',pdAnnOff:'متوقف',pdAnnStop:'وقّفه',pdAnnStart:'أظهره تاني',pdAnnSave:'انشر',pdAnnUntil:d=>'لحد '+d,
+attAdd:'📎 ضيف صورة للشاشة',attOk:n=>'📎 '+n,attOpen:'📎 افتح الصورة',attBig:'الصورة لازم تكون JPG أو PNG أو WEBP وأقل من ٥ ميجا.',attErr:'الصورة ما اترفعتش',
+faqT:'قبل ما تكتب، يمكن الإجابة هنا',faq:[['إزاي أرفع البرنامج الزمني؟','افتح «استيراد»، واختار ملف بريمافيرا (XER) أو إكسل، واضغط «تحويل وفحص» وبعدين «استيراد».'],['إزاي أحط مهندس على مشروع؟','من «المستخدمين» اختار «حسب المشروع»، واضغط على اسم المهندس جنب تخصصه في المشروع.'],['حد في فريقي نسي كلمة السر','من «المستخدمين» اضغط «🔑 كلمة سر جديدة» جنب اسمه، وهيختار كلمة سر بتاعته أول ما يدخل.'],['مهندس بيشوف صفحة فاضية','لسه مش متضاف على أي مشروع. ضيفه من «المستخدمين» ثم «حسب المشروع».'],['إزاي أزوّد مستخدمين أو مشاريع؟','من «اشتراكي» اضغط «طلب تغيير» واختار باقة أكبر.']],
+annHide:'إخفاء',
+gsDemoT:'عايز تتفرج الأول؟',gsDemoH:'حمّل مشروع تجريبي جاهز (حوالي ١٬٨٠٠ نشاط، مكتوب عليه «تجريبي»). امسحه من الإعدادات، زرار «حذف البيانات التجريبية»، قبل ما ترفع جدولك.',gsDemoBtn:'حمّل المشروع التجريبي',gsDemoOn:'المشروع التجريبي متحمّل. امسحه من الإعدادات قبل ما ترفع جدولك.',
+eTpl:'اكتب عنوان ونص الرد.',eAnn:'اكتب عنوان للإعلان.',
 cdTkT:'الدعم الفني',cdTkHelp:'عندك مشكلة أو سؤال؟ افتح تذكرة وفريق إنجاز هيرد عليك هنا وعلى الإيميل.',cdTkNew:'+ تذكرة جديدة',cdTkSubj:'الموضوع',cdTkBody:'اكتب المشكلة بالتفصيل…',cdTkUrg:'عاجل',cdTkSend:'ابعت التذكرة',cdTkOk:'التذكرة اتبعتت، وهنرد عليك قريب',cdTkNone:'مفيش تذاكر لسه.',cdTkRep:'اكتب رد…',cdTkRepBtn:'ابعت',
 cdChT:'طلب ترقية',cdChHelp:'محتاج باقة أكبر؟ اختار الباقة اللي عايزها وابعت الطلب.',cdChNew:'⬆ اطلب ترقية',cdChVal:{users:'محتاج كام مستخدم في الإجمالي؟',projects:'محتاج كام مشروع في الإجمالي؟',activities:'محتاج كام نشاط في الإجمالي؟',quote:'عدد المستخدمين تقريباً؟'},cdChDet:'التفاصيل (اختياري)',cdChSend:'ابعت الطلب',cdChOk:'الطلب اتبعت',cdChNone:'مفيش طلبات لسه.',cdChFrom:(a,b)=>a+' ← '+b,
 eTicket:'اكتب موضوع (٣ حروف على الأقل) ووصف للمشكلة.',eTicketBusy:'عندك تذاكر مفتوحة كتير، استنى الرد الأول.',eChange:'اكتب إنت محتاج إيه.',eChangeBusy:'عندك ٥ طلبات مفتوحة بالفعل.',eQuote:'اكتب اسم الشركة.'});
@@ -3240,7 +3319,8 @@ class Component extends DCLogic {
   pdS(o){this.setState({pd:Object.assign({},this.state.pd||{},o)});}
   async pdLoad(){const sb=this._sb;if(!sb)return;this.pdS({busy:true});
     try{const r=await Promise.all([sb.rpc('platform_dashboard'),sb.rpc('platform_tickets'),sb.rpc('platform_change_requests'),sb.rpc('platform_quotes')]);
-      const e=r.find(x=>x.error);this.pdS({busy:false,d:r[0].data||null,tk:r[1].data||[],ch:r[2].data||[],qt:r[3].data||[],err:e?e.error.message:''});}
+      const e=r.find(x=>x.error);this.pdS({busy:false,d:r[0].data||null,tk:r[1].data||[],ch:r[2].data||[],qt:r[3].data||[],err:e?e.error.message:''});
+      const x=await Promise.all([sb.rpc('platform_templates'),sb.rpc('platform_announcements')]);this.pdS({tpl:x[0].error?[]:(x[0].data||[]),ann:x[1].error?[]:(x[1].data||[])});}
     catch(err){this.pdS({busy:false,err:String(err.message||err)});}}
   pdMap(k,id,v){const p=this.state.pd||{};this.pdS({[k]:Object.assign({},p[k]||{},{[id]:v})});}
   async pdResend(x){const s=this.state,t=this.T(),p=s.pd||{};if(p.busy)return;
@@ -3273,15 +3353,42 @@ class Component extends DCLogic {
     this.cdS({tk:r[0].error?[]:(r[0].data||[]),ch:r[1].error?[]:(r[1].data||[])});}catch(e){}}
   async cdTkOpen(){const c=this.state.cd||{},n=c.nt||{},t=this.T();if(c.busy)return;
     if(String(n.subject||'').trim().length<3||!String(n.body||'').trim()){this.toast(t.eTicket);return;}this.cdS({busy:true});
-    const r=await this._sb.rpc('company_ticket_open',{p_subject:n.subject,p_body:n.body,p_priority:n.urgent?'urgent':'normal'});this.cdS({busy:false});
-    if(r.error){this.toast(this.errTx(r.error.message));return;}this.cdS({nt:null});this.toast(t.cdTkOk);this.cdLoad();}
-  async cdTkReply(x){const c=this.state.cd||{},t=this.T(),b=String((c.rep||{})[x.id]||'').trim();if(c.busy||!b)return;this.cdS({busy:true});
-    const r=await this._sb.rpc('company_ticket_reply',{p_id:x.id,p_body:b});this.cdS({busy:false});
-    if(r.error){this.toast(this.errTx(r.error.message));return;}this.cdS({rep:Object.assign({},c.rep||{},{[x.id]:''})});this.toast(t.pdSent);this.cdLoad();}
+    let att=null;try{att=await this.attUp('new');}catch(e){this.cdS({busy:false});this.toast(t.attErr+' '+(e.message||''));return;}
+    const r=await this._sb.rpc('company_ticket_open',Object.assign({p_subject:n.subject,p_body:n.body,p_priority:n.urgent?'urgent':'normal'},att?{p_att:att}:{}));this.cdS({busy:false});
+    if(r.error){this.toast(this.errTx(r.error.message));return;}this.attClear('new');this.cdS({nt:null});this.toast(t.cdTkOk);this.cdLoad();}
+  async cdTkReply(x){const c=this.state.cd||{},t=this.T(),b=String((c.rep||{})[x.id]||'').trim(),k='r'+x.id;if(c.busy||(!b&&!(this._att||{})[k]))return;this.cdS({busy:true});
+    let att=null;try{att=await this.attUp(k);}catch(e){this.cdS({busy:false});this.toast(t.attErr+' '+(e.message||''));return;}
+    const r=await this._sb.rpc('company_ticket_reply',Object.assign({p_id:x.id,p_body:b||null},att?{p_att:att}:{}));this.cdS({busy:false});
+    if(r.error){this.toast(this.errTx(r.error.message));return;}this.attClear(k);this.cdS({rep:Object.assign({},c.rep||{},{[x.id]:''})});this.toast(t.pdSent);this.cdLoad();}
   cdOpen(kind){this.cdS({cf:{kind:kind||'users',val:'',det:''}});setTimeout(()=>{try{const el=document.getElementById('cd-change');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}},80);}
   async cdChSend(){const c=this.state.cd||{},f=c.cf||{},t=this.T();if(c.busy)return;if(!String(f.val||'').trim()&&!String(f.det||'').trim()){this.toast(t.eChange);return;}this.cdS({busy:true});
     const r=await this._sb.rpc('company_change_request',{p_kind:f.kind,p_details:String(f.det||'').trim()||null,p_new:String(f.val||'').trim()||null});this.cdS({busy:false});
     if(r.error){this.toast(this.errTx(r.error.message));return;}this.cdS({cf:null});this.toast(t.cdChOk);this.cdLoad();}
+  // db/45: saved replies, announcements, ticket screenshots, banners, sample project
+  pdTplPick(x,tp){const p=this.state.pd||{},cur=String((p.rep||{})[x.id]||'');this.pdMap('rep',x.id,cur?cur+'\n\n'+tp.body:tp.body);try{this._sb.rpc('platform_template_used',{p_id:tp.id});}catch(e){}}
+  async pdTplSave(){const p=this.state.pd||{},f=p.tf2||{},t=this.T();if(p.busy)return;if(String(f.title||'').trim().length<2||String(f.body||'').trim().length<2){this.toast(t.eTpl);return;}this.pdS({busy:true});
+    const r=await this._sb.rpc('platform_template_save',{p_id:f.id||null,p_title:f.title,p_body:f.body});
+    if(r.error){this.pdS({busy:false});this.toast(t.syncErr+' '+this.errTx(r.error.message));return;}this.pdS({tf2:null});this.toast(t.savedOk);await this.pdLoad();}
+  async pdTplDel(tp){const t=this.T();if(typeof window!=='undefined'&&window.confirm&&!window.confirm(t.pdTplDelQ))return;const r=await this._sb.rpc('platform_template_delete',{p_id:tp.id});
+    if(r.error){this.toast(t.syncErr+' '+this.errTx(r.error.message));return;}await this.pdLoad();}
+  async pdAnnSave(){const p=this.state.pd||{},f=p.af||{},t=this.T();if(p.busy)return;if(String(f.title||'').trim().length<2){this.toast(t.eAnn);return;}this.pdS({busy:true});
+    const d=parseInt(String(f.days||'').replace(/[^0-9]/g,''),10);
+    const r=await this._sb.rpc('platform_announce_save',{p_id:f.id||null,p_title:f.title,p_body:String(f.body||'').trim()||null,p_kind:f.kind||'new',p_audience:f.aud||'all',p_days:isFinite(d)&&d>0?d:0,p_active:true});
+    if(r.error){this.pdS({busy:false});this.toast(t.syncErr+' '+this.errTx(r.error.message));return;}this.pdS({af:null});this.toast(t.savedOk);await this.pdLoad();}
+  async pdAnnToggle(a){const t=this.T();const r=await this._sb.rpc('platform_announce_save',{p_id:a.id,p_title:a.title,p_body:a.body||null,p_kind:a.kind,p_audience:a.audience,p_days:null,p_active:!a.active});
+    if(r.error){this.toast(t.syncErr+' '+this.errTx(r.error.message));return;}await this.pdLoad();}
+  async attOpen(path){const w=window.open('','_blank');const r=await this._sb.storage.from('ticket-files').createSignedUrl(path,300);
+    if(r.error||!r.data){if(w)w.close();this.toast(this.T().syncErr+' '+(r.error?r.error.message:''));return;}if(w)w.location=r.data.signedUrl;else window.location.href=r.data.signedUrl;}
+  attPick(key,e){const f=e.target.files&&e.target.files[0];const t=this.T();e.target.value='';
+    if(f&&(!/^image\/(jpeg|png|webp)$/.test(f.type||'')||f.size>5*1048576)){this.toast(t.attBig);return;}
+    this._att=Object.assign({},this._att||{},{[key]:f||null});this.cdS({att:Object.assign({},(this.state.cd||{}).att||{},{[key]:f?f.name:''})});}
+  async attUp(key){const f=(this._att||{})[key],c=this.state.co;if(!f||!c||!c.id)return null;
+    const ext=f.type==='image/png'?'png':f.type==='image/webp'?'webp':'jpg',path=c.id+'/'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,10)+'.'+ext;
+    const up=await this._sb.storage.from('ticket-files').upload(path,f,{contentType:f.type,upsert:false});if(up.error)throw up.error;return path;}
+  attClear(key){if(this._att)delete this._att[key];this.cdS({att:Object.assign({},(this.state.cd||{}).att||{},{[key]:''})});}
+  async annLoad(){const sb=this._sb;if(!sb||!this.live())return;try{const r=await sb.rpc('active_announcements');if(!r.error)this.setState({ann:r.data||[]});}catch(e){}}
+  annHide(a){try{localStorage.setItem('dmc-erp:ann:'+a.id,'1');}catch(e){}this.setState({annOff:Object.assign({},this.state.annOff||{},{[a.id]:true})});}
+  gsDemo(){this.setState({liveArm:'load',gsOpen:false},()=>this.loadDemoToDb());}
   async pfReqLoad(){const sb=this._sb;if(!sb)return;const r=await Promise.all([sb.rpc('platform_trial_requests'),sb.rpc('platform_payment_requests')]);
     this.setState({pfTr:r[0].error?[]:(r[0].data||[]),pfPr:r[1].error?[]:(r[1].data||[])});}
   async pfTrial(x,st){const t=this.T();const r=await this._sb.rpc('platform_trial_decide',{p_id:x.id,p_status:st,p_company:null});if(r.error){this.toast(t.syncErr+' '+r.error.message);return;}this.toast(t.savedOk);this.pfReqLoad();}
@@ -3304,8 +3411,8 @@ class Component extends DCLogic {
     if(adm&&this._setTab){this._setTab('sub')();this.setState({navOpen:false});this.cdS({nt:{subject:'',body:'',urgent:false}});setTimeout(()=>{try{const el=document.getElementById('cd-support');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}},400);return;}
     this.hlpS({open:true,note:''});}
   supHide(v){try{localStorage.setItem('dmc-erp:supBtn',v?'0':'1');}catch(e){}this.setState({supOff:!!v});if(v)this.toast(this.T().supHidden);}
-  async loadCo(){const sb=this._sb;if(!sb)return;try{const r=await sb.rpc('my_company');if(!r.error){const c=r.data||null;this.setState({co:c});if(c&&c.code!=='injaz')this.helpLoad();if(c&&c.platform_admin)this.pfLoad();else if(c&&c.platform_member&&c.code==='injaz')this.mfaInit();}}catch(e){}}
-  errTx(m){if(typeof m!=='string')return m;const t=this.T();if(/HELP_BUSY/.test(m))return t.helpBusy;if(/HELP_FIELDS/.test(m))return t.hlpNeed;if(/weak|should contain|at least one character|Password should be/i.test(m))return t.pwRule;const x=m.match(/PLAN_LIMIT:(\w+):(\d+)/);if(x)return t.planLimit(x[1],x[2]);
+  async loadCo(){const sb=this._sb;if(!sb)return;try{const r=await sb.rpc('my_company');if(!r.error){const c=r.data||null;this.setState({co:c});if(c&&c.code!=='injaz'){this.helpLoad();this.annLoad();}if(c&&c.platform_admin)this.pfLoad();else if(c&&c.platform_member&&c.code==='injaz')this.mfaInit();}}catch(e){}}
+  errTx(m){if(typeof m!=='string')return m;const t=this.T();if(/TICKET_FILE/.test(m))return t.attBig;if(/TPL_FIELDS|TPL_MANY/.test(m))return t.eTpl;if(/ANN_FIELDS/.test(m))return t.eAnn;if(/HELP_BUSY/.test(m))return t.helpBusy;if(/HELP_FIELDS/.test(m))return t.hlpNeed;if(/weak|should contain|at least one character|Password should be/i.test(m))return t.pwRule;const x=m.match(/PLAN_LIMIT:(\w+):(\d+)/);if(x)return t.planLimit(x[1],x[2]);
     if(/co_sub_|Subscription is not active/.test(m))return t.coRO;if(/TRIAL_FIELDS/.test(m))return t.eTrial;if(/TRIAL_BUSY/.test(m))return t.eTrialBusy;if(/PAY_PENDING/.test(m))return t.ePayPend;
     {const y=m.match(/PLAN_SMALL:(\w+):(\d+):(\d+)/);if(y)return t.subTooSmall('',y[1],+y[2],+y[3]);}if(/PLAN_CONTACT/.test(m))return t.subContact;if(/BAD_EMAIL/.test(m))return t.pfMailBad;if(/CODE_TAKEN/.test(m))return t.eCodeTaken;if(/CO_CODE/.test(m))return t.pfNeed;if(/CO_NAME/.test(m))return t.pfNeed;
     if(/TICKET_FIELDS/.test(m))return t.eTicket;if(/TICKET_BUSY/.test(m))return t.eTicketBusy;if(/CHANGE_FIELDS/.test(m))return t.eChange;if(/CHANGE_BUSY/.test(m))return t.eChangeBusy;if(/QUOTE_FIELDS/.test(m))return t.eQuote;if(/plan_feat_report/.test(m))return t.lockHelp(this.planNm('advanced'));if(/plan_feat_qc/.test(m))return t.lockHelp(this.planNm('pro'));return m;}
@@ -3399,6 +3506,12 @@ class Component extends DCLogic {
   openDemo(){const d=load();this.setState({mode:'demo',auth:'none',data:d?d.data:seed(),detail:null,review:null});}
   async loadDemoToDb(){const sb=this._sb,t=this.T();if(this._demoBusy||this.state.syncing)return;if(this.state.liveArm!=='load'){this.setState({liveArm:'load'});return;}this._demoBusy=true;this.setState({liveArm:'',syncing:true});
     try{const d=seed();
+      // another company: its own ids (ids are shared across companies), and no QC rows when the plan has no QC
+      const pre=this.idPre();if(pre){const X=id=>id?(String(id).startsWith('R_seed')?'R_seed'+pre+String(id).slice(6):pre+id):id;
+        d.projects.forEach(p=>{p.id=X(p.id);});d.activities.forEach(a=>{a.id=X(a.id);a.pid=X(a.pid);});
+        d.updates.forEach(u=>{u.id=X(u.id);u.actId=X(u.actId);if(u.prevId)u.prevId=X(u.prevId);});
+        (d.irs||[]).forEach(x=>{x.id=X(x.id);x.actId=X(x.actId);x.pid=X(x.pid);});(d.reminders||[]).forEach(r=>{r.id=X(r.id);r.actIds=(r.actIds||[]).map(X);});}
+      if(!this.feat('qc'))d.irs=[];
       // replace: old demo rows go first (cascades to activities / updates / members)
       let r0=await sb.from('notifications').delete().like('id','R_seed%');if(r0.error)throw r0.error;r0=await sb.from('projects').delete().eq('is_demo',true);if(r0.error)throw r0.error;
       for(const u of d.updates){if(!u.photos.length)continue;try{for(const p of u.photos)p.src=await svgToJpeg(p.src);await this.uploadPhotos(u);}catch(e){u.photos=[];}}
@@ -4639,6 +4752,7 @@ class Component extends DCLogic {
       ['a7',pK.active7,t.pdKs.pct(fmtN(pct(pK.active7,pK.users))),'use',false],['a30',pK.active30,t.pdKs.pct(fmtN(pct(pK.active30,pK.users))),'use',false],
       ['never',pK.never,t.pdKs.inCos(fmtN(pK.never_cos)),'never',pK.never>0]].map(([k,n,sub,go,hot])=>({label:t.pdK[k],n:fmtN(n),sub,fg:hot?'#b23c1d':k==='a7'||k==='a30'?'#166534':'#145457',onClick:pdGo(go)}));
     const pTr=s.pfTr||[],pPr=s.pfPr||[],pdTk=pd.tk||[],pdCh=pd.ch||[],pdQt=pd.qt||[],pdNv=pdD.never||[];
+    const pdTpl=pd.tpl||[],pdAnn=pd.ann||[];
     const tf=pd.tf||'open',tkF=pdTk.filter(x=>tf==='open'?x.status!=='closed':tf==='me'?x.status==='new':x.status==='closed');
     const cnt={req:pTr.filter(x=>x.status==='new').length+pPr.filter(x=>x.status==='pending').length,never:pdNv.length,tic:pdTk.filter(x=>x.status!=='closed').length,
       chg:pdCh.filter(x=>['new','review','wait_pay'].includes(x.status)).length,quo:pdQt.filter(x=>['draft','sent'].includes(x.status)).length};
@@ -4652,8 +4766,8 @@ class Component extends DCLogic {
       hasWa:!!this.waLink(x.phone,x.company),wa:this.waLink(x.phone,x.company),resend:()=>this.pdResend(x),hasPw:!!(pd.pw||{})[x.id],pw:(pd.pw||{})[x.id]||''}));
     const tkRows=tkF.map(x=>{const open=pd.tOpen===x.id;return{no:'T-'+x.id,co:x.company,subj:x.subject,pr:pp(t.pdPr[x.priority]||x.priority,x.priority==='urgent'?'no':'grey'),
       st:pp(t.pdTst[x.status]||x.status,x.status==='new'?'new':x.status==='working'?'wait':x.status==='closed'?'ok':'grey'),last:(x.last_from==='platform'?t.pdYou:t.pdCust)+' · '+pdAgo(x.updated_at),open,
-      toggle:()=>this.pdS({tOpen:open?null:x.id}),msgs:(x.msgs||[]).map(m=>({body:m.body,who:(m.p?t.pdYou:t.pdCust)+' · '+pdAgo(m.at),bg:m.p?'#eef6f6':'#f4f1ea',bd:m.p?'#145457':'#cfc9bf'})),
-      rep:(pd.rep||{})[x.id]||'',onRep:e=>this.pdMap('rep',x.id,e.target.value),send:()=>this.pdTk(x,null),
+      toggle:()=>this.pdS({tOpen:open?null:x.id}),msgs:(x.msgs||[]).map(m=>({body:m.body||'',who:(m.p?t.pdYou:t.pdCust)+' · '+pdAgo(m.at),bg:m.p?'#eef6f6':'#f4f1ea',bd:m.p?'#145457':'#cfc9bf',hasAtt:!!m.att,att:()=>this.attOpen(m.att),attLbl:t.attOpen})),
+      rep:(pd.rep||{})[x.id]||'',onRep:e=>this.pdMap('rep',x.id,e.target.value),send:()=>this.pdTk(x,null),hasTpl:pdTpl.length>0,tpl:pdTpl.map(tp=>({label:tp.title,onClick:()=>this.pdTplPick(x,tp)})),
       sts:['working','waiting','closed'].map(k=>({label:t.pdTst[k],onClick:()=>this.pdTk(x,k),bg:x.status===k?'#145457':'#fff',fg:x.status===k?'#fff':'#145457'}))};});
     const chRows=pdCh.map(x=>{const open=pd.chOpen===x.id,k=x.status==='new'?'new':x.status==='done'?'ok':x.status==='rejected'?'no':'wait';return{no:'C-'+x.id,co:x.company,kind:t.pdCk[x.kind]||x.kind,
       from:(x.cur_val||x.new_val)?t.cdChFrom(x.kind==='upgrade'||x.kind==='quote'?this.planNm(x.cur_val):(x.cur_val||'∞'),x.new_val||'?'):'',hasFrom:!!(x.cur_val||x.new_val),det:x.details||'',hasDet:!!x.details,price:x.price_note||'',hasPrice:!!x.price_note,
@@ -4671,9 +4785,11 @@ class Component extends DCLogic {
       pers:['month','year','once'].map(k=>({label:t.pdQPer[k],onClick:()=>this.pdQSet('period',k),bg:qf.period===k?'#145457':'#fff',fg:qf.period===k?'#fff':'#145457'})),
       sts:['draft','sent','accepted','rejected'].map(k=>({label:t.pdQst[k],onClick:()=>this.pdQSet('status',k),bg:qf.status===k?'#145457':'#fff',fg:qf.status===k?'#fff':'#145457'})),
       note:qf.note,onNote:e=>this.pdQSet('note',e.target.value),save:()=>this.pdQSave(),cancel:()=>this.pdS({qf:null}),saveLbl:pd.busy?t.wait:t.pdQSave}:{};
-    const usRows=(pdD.usage||[]).map(x=>{const m=x.max,u=x.users||0,full=m!=null&&u>=m;return{name:x.name,plan:this.planNm(x.plan)+(x.sub?' · '+(t.pdSubSt[x.sub]||x.sub):''),
+    const HC={green:'#1e8a3c',yellow:'#e0a000',red:'#d93a2b'},HR={red:0,yellow:1,green:2};
+    const usRows=(pdD.usage||[]).slice().sort((a,b)=>(HR[(a.health||{}).h]!=null?HR[(a.health||{}).h]:3)-(HR[(b.health||{}).h]!=null?HR[(b.health||{}).h]:3)).map(x=>{const m=x.max,u=x.users||0,full=m!=null&&u>=m;return{name:x.name,plan:this.planNm(x.plan)+(x.sub?' · '+(t.pdSubSt[x.sub]||x.sub):''),
       txt:m==null?fmtN(u)+' · '+t.subNoLim:fmtN(u)+' / '+fmtN(m),w:(m==null?Math.min(100,u?30:0):Math.min(100,Math.round(100*u/m)))+'%',c:full?'#e85d3c':'#145457',
-      a7:t.pdUA7(fmtN(x.active7)),nv:x.never?t.pdUNever(fmtN(x.never)):'',hasNv:x.never>0,last:x.last?t.pdULast(pdAgo(x.last)):t.pdUNoLast,lastC:!x.last?'#b23c1d':'#5f5a52'};});
+      a7:t.pdUA7(fmtN(x.active7)),nv:x.never?t.pdUNever(fmtN(x.never)):'',hasNv:x.never>0,last:x.last?t.pdULast(pdAgo(x.last)):t.pdUNoLast,lastC:!x.last?'#b23c1d':'#5f5a52',
+      hasH:!!(x.health&&x.health.h),hDot:HC[(x.health||{}).h]||'#cfc9bf',hTx:x.health?(t.pdHealth[x.health.h]||'')+' · '+(t.pdWhy[x.health.why]||x.health.why||''):''};});
     const HB=[0,2,4,6,8,10,12,14,16,18,20,22],DO=[6,0,1,2,3,4,5],hm={};let hMax=0,hTot=0;
     (pdD.heat||[]).forEach(([d,h,n])=>{const k=d+'|'+(h-h%2);hm[k]=(hm[k]||0)+n;hTot+=n;});Object.values(hm).forEach(v=>{if(v>hMax)hMax=v;});
     const hrL=h=>fmtN(h)+'–'+fmtN(h+2),dayT={},colT={};DO.forEach(d=>HB.forEach(h=>{const v=hm[d+'|'+h]||0;dayT[d]=(dayT[d]||0)+v;colT[h]=(colT[h]||0)+v;}));
@@ -4682,19 +4798,38 @@ class Component extends DCLogic {
     const heatV={has:hTot>0,none:!hTot,hrs:HB.map(h=>({l:hrL(h)})),rows:DO.map(d=>({day:t.pdDays[d],cells:HB.map(h=>{const v=hm[d+'|'+h]||0;return{bg:'rgba(20,84,87,'+(v?(0.12+0.83*v/hMax).toFixed(2):'0.05')+')',title:t.pdDays[d]+' '+hrL(h)+': '+fmtN(v)};})})),
       peak:pk?t.pdPeak(t.pdDays[+pk[0].split('|')[0]],hrL(+pk[0].split('|')[1])):'',quiet:hTot?t.pdQuiet(t.pdDays[qDay],hrL(qH)):'',total:t.pdTotal(fmtN(hTot)),
       legend:[0.12,0.4,0.67,0.95].map(a=>({bg:'rgba(20,84,87,'+a+')'}))};
-    const pdV={dash:(pd.view||'dash')==='dash',cos:(pd.view||'dash')==='cos',views:[['dash',t.pdViewDash],['cos',t.pdViewCos]].map(([k,l])=>({label:l,onClick:()=>this.pdS({view:k}),bg:(pd.view||'dash')===k?'#145457':'#fff',fg:(pd.view||'dash')===k?'#fff':'#145457'})),
+    const TG={trial:['cos',null],pay:['cos',null],ticket:['tic','tOpen'],change:['chg','chOpen'],trial_end:['use',null],health:['use',null],never:['never',null]};
+    const todoRows=(pdD.todo||[]).map(x=>{const g=TG[x.k]||['all',null];return{dot:x.u===1?'#d93a2b':x.u===2?'#e0871b':'#8a857c',kind:t.pdTodoK[x.k]||x.k,title:x.t||'—',
+      sub:x.k==='trial_end'?t.pdTodoEnd(x.s):x.k==='health'?(t.pdWhy[x.s]||x.s):x.k==='never'?t.pdTodoNv(x.s):x.k==='change'?String(x.s||'').replace(/^(\w+)/,m=>t.pdCk[m]||m):(x.s||''),
+      when:x.k==='trial_end'?'':pdAgo(x.at),go:()=>{if(g[0]==='cos'){this.pdS({view:'cos'});return;}const o={sec:g[0],view:'dash'};if(g[1])o[g[1]]=+x.id||x.id;this.pdS(o);try{const el=document.getElementById('pd-top');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}}};});
+    const tf2=pd.tf2,af=pd.af;
+    const tplV={rows:pdTpl.map(tp=>({title:tp.title,body:tp.body,uses:t.pdTplUses(fmtN(tp.uses||0)),edit:()=>this.pdS({tf2:{id:tp.id,title:tp.title,body:tp.body}}),del:()=>this.pdTplDel(tp)})),none:!pdTpl.length,
+      add:()=>this.pdS({tf2:{id:null,title:'',body:''}}),open:!!tf2,f:tf2?{title:tf2.title,body:tf2.body,onTitle:e=>this.pdS({tf2:Object.assign({},(this.state.pd||{}).tf2,{title:e.target.value})}),
+        onBody:e=>this.pdS({tf2:Object.assign({},(this.state.pd||{}).tf2,{body:e.target.value})}),save:()=>this.pdTplSave(),cancel:()=>this.pdS({tf2:null}),saveLbl:pd.busy?t.wait:t.pdTplSave}:{}};
+    const annNow=Date.now(),annV={rows:pdAnn.map(a=>{const live=a.active&&(!a.ends_at||new Date(a.ends_at).getTime()>annNow);return{title:a.title,body:a.body||'',hasBody:!!a.body,
+        meta:(t.pdAnnKind[a.kind]||a.kind)+' · '+(t.pdAnnAud[a.audience]||a.audience)+(a.ends_at?' · '+t.pdAnnUntil(String(a.ends_at).slice(0,10)):''),st:pp(live?t.pdAnnOn:t.pdAnnOff,live?'ok':'grey'),
+        tgl:()=>this.pdAnnToggle(a),tglLbl:a.active?t.pdAnnStop:t.pdAnnStart};}),none:!pdAnn.length,
+      add:()=>this.pdS({af:{id:null,title:'',body:'',kind:'new',aud:'all',days:'14'}}),open:!!af,f:af?(()=>{const up=(k,v)=>this.pdS({af:Object.assign({},(this.state.pd||{}).af,{[k]:v})});return{title:af.title,body:af.body,days:af.days,
+        onTitle:e=>up('title',e.target.value),onBody:e=>up('body',e.target.value),onDays:e=>up('days',e.target.value),
+        kinds:['new','info','warn'].map(k=>({label:t.pdAnnKind[k],onClick:()=>up('kind',k),bg:af.kind===k?'#145457':'#fff',fg:af.kind===k?'#fff':'#145457'})),
+        auds:['all','admins'].map(k=>({label:t.pdAnnAud[k],onClick:()=>up('aud',k),bg:af.aud===k?'#145457':'#fff',fg:af.aud===k?'#fff':'#145457'})),
+        save:()=>this.pdAnnSave(),cancel:()=>this.pdS({af:null}),saveLbl:pd.busy?t.wait:t.pdAnnSave};})():{}};
+    const pdV={dash:(pd.view||'dash')==='dash',todo:todoRows,noTodo:!todoRows.length,hasTodo:!!pdD.at,tplV,annV,cos:(pd.view||'dash')==='cos',views:[['dash',t.pdViewDash],['cos',t.pdViewCos]].map(([k,l])=>({label:l,onClick:()=>this.pdS({view:k}),bg:(pd.view||'dash')===k?'#145457':'#fff',fg:(pd.view||'dash')===k?'#fff':'#145457'})),
       load:()=>{this.pfReqLoad();this.pdLoad();},loadLbl:pd.busy?t.wait:t.al_refresh,upd:pdD.at?t.pdUpd(pdAgo(pdD.at)):'',hasErr:!!pd.err,err:pd.err||'',kpi:pdKpi,
-      secs:['all','req','never','tic','chg','quo','use','rush'].map(k=>({label:t.pdSec[k]+(cnt[k]?' ('+fmtN(cnt[k])+')':''),onClick:pdGo(k),bg:pdSec===k?'#145457':'#fff',fg:pdSec===k?'#fff':'#145457'})),
-      sh:{req:shS('req'),never:shS('never'),tic:shS('tic'),chg:shS('chg'),quo:shS('quo'),use:shS('use'),rush:shS('rush')},h:t.pdSecH,tt:t.pdSec,
+      secs:['all','req','never','tic','chg','quo','use','rush','tpl','ann'].map(k=>({label:t.pdSec[k]+(cnt[k]?' ('+fmtN(cnt[k])+')':''),onClick:pdGo(k),bg:pdSec===k?'#145457':'#fff',fg:pdSec===k?'#fff':'#145457'})),
+      sh:{req:shS('req'),never:shS('never'),tic:shS('tic'),chg:shS('chg'),quo:shS('quo'),use:shS('use'),rush:shS('rush'),tpl:pdSec==='tpl',ann:pdSec==='ann'},h:t.pdSecH,tt:t.pdSec,
       req:reqRows,noReq:!reqRows.length,nv:nvRows,noNv:!nvRows.length,tfs:['open','me','closed'].map(k=>({label:t.pdTf[k],onClick:()=>this.pdS({tf:k}),bg:tf===k?'#0f3d3e':'#fff',fg:tf===k?'#fff':'#145457'})),
       tk:tkRows,noTk:!tkRows.length,ch:chRows,noCh:!chRows.length,qt:qtRows,noQt:!qtRows.length,qNew:()=>this.pdQf(null),qfOpen:!!qf,qf:qfV,us:usRows,noUs:!usRows.length,heat:heatV};
     const cd=s.cd||{},cdTk=cd.tk||[],cdCh=cd.ch||[],nt=cd.nt,cf=cd.cf;
     const cdV={tk:cdTk.map(x=>{const open=cd.tOpen===x.id;return{subj:x.subject,no:'T-'+x.id,st:pp(t.pdTst[x.status]||x.status,x.status==='closed'?'ok':x.status==='waiting'?'hot':'wait'),when:pdAgo(x.updated_at),open,
-        toggle:()=>this.cdS({tOpen:open?null:x.id}),msgs:(x.msgs||[]).map(m=>({body:m.body,who:(m.p?'Injaz':t.pdYou)+' · '+pdAgo(m.at),bg:m.p?'#eef6f6':'#f4f1ea',bd:m.p?'#145457':'#cfc9bf'})),
-        rep:(cd.rep||{})[x.id]||'',onRep:e=>this.cdS({rep:Object.assign({},(this.state.cd||{}).rep||{},{[x.id]:e.target.value})}),send:()=>this.cdTkReply(x)};}),noTk:!cdTk.length,
+        toggle:()=>this.cdS({tOpen:open?null:x.id}),msgs:(x.msgs||[]).map(m=>({body:m.body||'',who:(m.p?'Injaz':t.pdYou)+' · '+pdAgo(m.at),bg:m.p?'#eef6f6':'#f4f1ea',bd:m.p?'#145457':'#cfc9bf',hasAtt:!!m.att,att:()=>this.attOpen(m.att),attLbl:t.attOpen})),
+        rep:(cd.rep||{})[x.id]||'',onRep:e=>this.cdS({rep:Object.assign({},(this.state.cd||{}).rep||{},{[x.id]:e.target.value})}),send:()=>this.cdTkReply(x),
+        attLbl:(cd.att||{})['r'+x.id]?t.attOk((cd.att||{})['r'+x.id]):t.attAdd,onAtt:e=>this.attPick('r'+x.id,e)};}),noTk:!cdTk.length,
       newTk:()=>this.cdS({nt:{subject:'',body:'',urgent:false}}),ntOpen:!!nt,nt:nt?{subject:nt.subject,onSubject:e=>this.cdS({nt:Object.assign({},(this.state.cd||{}).nt,{subject:e.target.value})}),
         body:nt.body,onBody:e=>this.cdS({nt:Object.assign({},(this.state.cd||{}).nt,{body:e.target.value})}),urgLbl:(nt.urgent?'🔴 ':'')+t.cdTkUrg,urgBg:nt.urgent?'#fee2e2':'#fff',urgFg:nt.urgent?'#991b1b':'#5f5a52',
-        urg:()=>this.cdS({nt:Object.assign({},(this.state.cd||{}).nt,{urgent:!nt.urgent})}),send:()=>this.cdTkOpen(),sendLbl:cd.busy?t.wait:t.cdTkSend,cancel:()=>this.cdS({nt:null})}:{},
+        urg:()=>this.cdS({nt:Object.assign({},(this.state.cd||{}).nt,{urgent:!nt.urgent})}),send:()=>this.cdTkOpen(),sendLbl:cd.busy?t.wait:t.cdTkSend,cancel:()=>{this.attClear('new');this.cdS({nt:null});},
+        attLbl:(cd.att||{}).new?t.attOk(cd.att.new):t.attAdd,onAtt:e=>this.attPick('new',e),
+        faq:t.faq.map(([q,a],i)=>({q,a,open:cd.faq===i,toggle:()=>this.cdS({faq:(this.state.cd||{}).faq===i?null:i}),mk:(cd.faq===i?'▾ ':'▸ ')}))}:{},
       ch:cdCh.map(x=>({kind:t.pdCk[x.kind]||x.kind,from:(x.cur_val||x.new_val)?t.cdChFrom(x.kind==='upgrade'||x.kind==='quote'?this.planNm(x.cur_val):(x.cur_val||'∞'),x.new_val||'?'):'',det:x.details||'',
         st:pp(t.pdCst[x.status]||x.status,x.status==='new'?'new':x.status==='done'?'ok':x.status==='rejected'?'no':'wait'),when:pdAgo(x.created_at),hasReply:!!(x.reply||x.price_note),reply:[x.price_note,x.reply].filter(Boolean).join(' · ')})),noCh:!cdCh.length,
       newCh:()=>this.cdOpen('upgrade'),cfOpen:!!cf,cf:cf?{kinds:cf.kind==='quote'?[{label:t.pdCk.quote,onClick:()=>{},bg:'#145457',fg:'#fff'}]:(()=>{const PO=['basic','advanced','pro','enterprise'],ci=PO.indexOf((s.co||{}).plan);return PO.filter((k,i)=>i>ci).map(k=>({label:this.planNm(k),onClick:()=>this.cdS({cf:Object.assign({},(this.state.cd||{}).cf,{val:k})}),bg:cf.val===k?'#145457':'#fff',fg:cf.val===k?'#fff':'#145457'}));})(),
@@ -4937,8 +5072,13 @@ class Component extends DCLogic {
       if(!off&&!all&&!this._gsAuto&&nDone===0){this._gsAuto=true;let seen=false;try{seen=localStorage.getItem(this.gsKey()+':seen')==='1';localStorage.setItem(this.gsKey()+':seen','1');}catch(e){}if(!seen)setTimeout(()=>this.setState({gsOpen:true}),0);}
       gsV={pill:!off&&!all&&!s.gsOpen&&(s.wide||role==='admin'),open:!!s.gsOpen,pillTx:t.gsPill(nDone,done.length),pillB:s.wide?'22px':'18px',toggle:()=>this.setState({gsOpen:!s.gsOpen}),close:()=>this.setState({gsOpen:false}),
         hide:()=>{try{localStorage.setItem(this.gsKey(),'off');}catch(e){}this.setState({gsOpen:false});},
-        steps:t.gsSteps.map((x,i)=>({key:'gs'+i,n:done[i]?'✓':String(i+1),tx:x,nBg:done[i]?'#1e6b34':'#145457',op:done[i]?'0.65':'1',btn:done[i]?t.gsDone:t.gsGo,onClick:go[i]}))};}
-    return{gs:gsV,tm:tmV,fp:fpV,rst:rstV,bot,...liveVals,qcV,qcIcon:ico('qc','#0f3d3e'),canPw,usersList,uTree,uViews,uTreeOn:show.users&&s.uView==='tree',uListOn:s.uView!=='tree'&&s.uView!=='proj',uProjOn:show.users&&s.uView==='proj',uProj,uNoTeam,uNoTeamOn:show.users&&uNoTeam.length>0,uNoTeamTxt:t.uNoTeam(uNoTeam.length),uNoTeamCodes:uNoTeam.join(', '),uNoTeamGo:()=>this.setState({uView:'proj'}),edV,usersEmpty:show.users&&!usersList.length,uStats,uq:s.uq,onUq:e=>this.setState({uq:e.target.value}),nuOpen:s.nuOpen,nuBtn:s.nuOpen?t.nuClose:t.nuOpen,toggleNu:()=>this.setState({nuOpen:!s.nuOpen}),nuV,permHead,permCells,
+        steps:t.gsSteps.map((x,i)=>({key:'gs'+i,n:done[i]?'✓':String(i+1),tx:x,nBg:done[i]?'#1e6b34':'#145457',op:done[i]?'0.65':'1',btn:done[i]?t.gsDone:t.gsGo,onClick:go[i]})),
+        demoAsk:!done[0]&&!D.projects.some(p=>p.src==='demo'),demoOn:D.projects.some(p=>p.src==='demo'),demo:()=>this.gsDemo(),demoLbl:s.syncing?t.wait:t.gsDemoBtn};}
+    const annOff=s.annOff||{},annRows=(s.ann||[]).filter(a=>{if(annOff[a.id])return false;try{return localStorage.getItem('dmc-erp:ann:'+a.id)!=='1';}catch(e){return true;}}).slice(0,2)
+      .map(a=>({title:a.title,body:a.body||'',hasBody:!!a.body,bg:a.kind==='warn'?'#fff4d6':a.kind==='info'?'#eef6f6':'#ffe1d6',bd:a.kind==='warn'?'#e0a000':a.kind==='info'?'#145457':'#ff7a59',
+        ic:a.kind==='warn'?'⚠️':a.kind==='info'?'ℹ️':'✨',hide:()=>this.annHide(a)}));
+    const annV={has:annRows.length>0&&!!this.live(),rows:annRows,hideLbl:t.annHide};
+    return{annV,gs:gsV,tm:tmV,fp:fpV,rst:rstV,bot,...liveVals,qcV,qcIcon:ico('qc','#0f3d3e'),canPw,usersList,uTree,uViews,uTreeOn:show.users&&s.uView==='tree',uListOn:s.uView!=='tree'&&s.uView!=='proj',uProjOn:show.users&&s.uView==='proj',uProj,uNoTeam,uNoTeamOn:show.users&&uNoTeam.length>0,uNoTeamTxt:t.uNoTeam(uNoTeam.length),uNoTeamCodes:uNoTeam.join(', '),uNoTeamGo:()=>this.setState({uView:'proj'}),edV,usersEmpty:show.users&&!usersList.length,uStats,uq:s.uq,onUq:e=>this.setState({uq:e.target.value}),nuOpen:s.nuOpen,nuBtn:s.nuOpen?t.nuClose:t.nuOpen,toggleNu:()=>this.setState({nuOpen:!s.nuOpen}),nuV,permHead,permCells,
       db,ch,chatBtnOn:!this.pfOnly(),chatOpen:s.chatOpen,chatUnread,chatHasUnread:chatUnread>0,openChat:()=>{this.setState({chatOpen:true,settings:false});if(this.live())this.reloadChat();},
       photoNote:live?t.photoNoteLive:t.photoNote,retTitle:d.retBy?t.returnedBy(d.retBy):t.returnedNote,importJson:e=>this.importJson(e),t,dir:L==='ar'?'rtl':'ltr',lang:L,today:TODAY,roles,tabs,show,toast:s.toast,hasToast:!!s.toast,
       showPushAsk:live&&s.auth==='ready'&&s.push==='off'&&!s.pushAskHidden&&!s.settings,pushIsOn:s.push==='on',pushIsIOS:s.push==='ios',pushCanOn:s.push==='off'||s.push==='',

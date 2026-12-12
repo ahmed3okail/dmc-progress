@@ -9,6 +9,7 @@
 //     db/43: new_ticket {no,subject,body,urgent,company} / new_change {no,what,details,cur,new,company} → ADMIN_EMAIL
 //            ticket_reply {to,no,subject,body,closed,company} · change_reply {to,no,what,status,reply,price,company}
 //     db/44: user_help {to,what,name,login,note,company} → company contact e-mail
+//     db/45: ticket_ack {to,no,subject,urgent,company} · trial_nudge {to,company} · daily_digest {items,kpi} → ADMIN_EMAIL
 // Reply: { ok: true } | { error }
 // Secrets (set by Ahmed in Supabase › Edge Functions › Secrets, never in chat):
 //   SMTP_HOST (e.g. smtp.gmail.com), SMTP_PORT (465), SMTP_USER, SMTP_PASS (Gmail: an App Password),
@@ -90,7 +91,7 @@ function hookMail(b: Record<string, string>, app: string) {
   } else if (b.kind === "new_ticket") {
     subject = `${b.urgent === "true" || (b.urgent as unknown) === true ? "🔴 عاجل: " : ""}تذكرة دعم جديدة ${b.no} من ${b.company}`;
     inner = P("وصلت تذكرة دعم جديدة على إنجاز:") +
-      table(true, [["الشركة", b.company], ["رقم التذكرة", b.no], ["الموضوع", b.subject]]) +
+      table(true, [["الشركة", b.company], ["رقم التذكرة", b.no], ["الموضوع", b.subject], ["مرفق", String(b.att) === "true" ? "صورة مرفقة 📎" : ""]]) +
       `<div style="white-space:pre-wrap;background:#f4f1ea;border-radius:10px;padding:12px;margin-top:12px;font-size:14px;line-height:1.7">${esc(b.body)}</div>` +
       P("<br>رد عليها من حساب المنصة، قسم: الدعم الفني.");
     btn = "افتح المنصة";
@@ -117,6 +118,39 @@ function hookMail(b: Record<string, string>, app: string) {
       table(true, [["الاسم", b.name], ["اسم المستخدم", b.login], ["الرسالة", b.note]]) +
       P(b.what === "no_project" ? "<br>من تبويب «المستخدمين» اختار «حسب المشروع» وضيفه على المشروع المناسب." : "<br>تقدر تشوف الرسائل من تبويب «المستخدمين».");
     btn = "افتح إنجاز";
+  } else if (b.kind === "ticket_ack") {
+    const urg = String(b.urgent) === "true";
+    subject = ar ? `استلمنا تذكرتك ${b.no}: ${b.subject}` : `We got your ticket ${b.no}: ${b.subject}`;
+    inner = P(ar ? `شكرًا ليك، فريق إنجاز استلم تذكرة الدعم بتاعة <b>${esc(b.company)}</b>.` :
+      `Thank you, the Injaz team received the support ticket of <b>${esc(b.company)}</b>.`) +
+      table(ar, ar ? [["رقم التذكرة", b.no], ["الموضوع", b.subject]] : [["Ticket", b.no], ["Subject", b.subject]]) +
+      P(ar ? (urg ? "<br>التذكرة عاجلة، وهنرد عليك في أسرع وقت النهارده." : "<br>هنرد عليك خلال يوم عمل واحد. هيوصلك إيميل أول ما نرد.") :
+        (urg ? "<br>It is marked urgent; we will answer as soon as possible today." : "<br>We will answer within one working day and e-mail you when we do.")) +
+      P(ar ? "تقدر تتابعها أو تضيف تفاصيل من تبويب «اشتراكي»، ثم «الدعم الفني»." : "You can follow it or add details from “My subscription”, then “Support”.");
+    btn = ar ? "افتح إنجاز" : "Open Injaz";
+  } else if (b.kind === "trial_nudge") {
+    subject = ar ? "خطوة واحدة وتشوف إنجاز شغال على مشروعك" : "One step to see Injaz on your project";
+    inner = P(ar ? `أهلاً فريق <b>${esc(b.company)}</b>،` : `Hello <b>${esc(b.company)}</b> team,`) +
+      P(ar ? "لاحظنا إنكم لسه مرفعتوش جدول المشروع. أسهل بداية:" : "We noticed you haven't uploaded a schedule yet. The easiest start:") +
+      `<ol style="font-size:15px;line-height:1.9;margin:0 0 14px;padding-${ar ? "right" : "left"}:22px">` +
+      (ar ? "<li>افتح تبويب «استيراد» وارفع ملف بريمافيرا أو الإكسل.</li><li>أو جرّب المشروع التجريبي من دليل البداية في التطبيق.</li><li>ضيف فريقك من تبويب «المستخدمين».</li>"
+        : "<li>Open the Import tab and upload your Primavera or Excel file.</li><li>Or load the sample project from the getting-started guide.</li><li>Add your team from the Users tab.</li>") +
+      "</ol>" +
+      P(ar ? "لو محتاج مساعدة رد على الإيميل ده أو افتح تذكرة دعم، وهنساعدك ترفع أول جدول." : "Need help? Reply to this e-mail or open a support ticket and we'll help you upload it.");
+    btn = ar ? "افتح إنجاز" : "Open Injaz";
+  } else if (b.kind === "daily_digest") {
+    const items = (Array.isArray((b as any).items) ? (b as any).items : []) as Record<string, unknown>[];
+    const k = ((b as any).kpi || {}) as Record<string, unknown>;
+    const KL: Record<string, string> = { trial: "طلب تجربة", pay: "طلب دفع", ticket: "تذكرة دعم", change: "طلب تغيير",
+      trial_end: "تجربة بتخلص", health: "شركة محتاجة متابعة", never: "مستخدم مدخلش" };
+    const dot = (u: unknown) => (Number(u) === 1 ? "#d93a2b" : Number(u) === 2 ? "#e0871b" : "#8a857c");
+    subject = `إنجاز النهارده: ${items.length} حاجة محتاجاك`;
+    inner = P("صباح الخير، دي الحاجات اللي مستنياك النهارده:") +
+      table(true, [["الشركات", k.companies as string], ["تجربة", k.trials as string], ["مدفوعة", k.paid as string], ["نشطين آخر ٧ أيام", k.active7 as string]]) +
+      `<div style="margin-top:14px">` + items.slice(0, 30).map((i) =>
+        `<div style="display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #eee"><span style="width:10px;height:10px;border-radius:50%;background:${dot(i.u)};margin-top:6px;flex:none"></span><div><div style="font-weight:700;font-size:14px">${esc(KL[String(i.k)] || i.k)}: ${esc(i.t)}</div>${i.s ? `<div style="font-size:13px;color:#5f5a52">${esc(i.s)}</div>` : ""}</div></div>`).join("") +
+      (items.length > 30 ? P(`<br>و${items.length - 30} حاجة كمان في لوحة المنصة.`) : "") + `</div>`;
+    btn = "افتح المنصة";
   } else return null;
   const html = shell(ar, inner, link, btn);
   return { subject, html, text: text(inner) + "\n" + link };
@@ -176,7 +210,7 @@ Deno.serve(async (req) => {
       const ok = await svc.rpc("mail_hook_ok", { p_secret: hook });
       if (ok.error || ok.data !== true) return json({ error: "forbidden" }, 403);
       if (!host || !user || !pass) { console.log("mail", b.kind, "skipped: not_configured"); return json({ error: "not_configured" }); }
-      const to = (b.kind === "new_trial" || b.kind === "new_ticket" || b.kind === "new_change") ? (Deno.env.get("ADMIN_EMAIL") || "") : String(b.to || "").trim();
+      const to = (b.kind === "new_trial" || b.kind === "new_ticket" || b.kind === "new_change" || b.kind === "daily_digest") ? (Deno.env.get("ADMIN_EMAIL") || "") : String(b.to || "").trim();
       if (!EMAIL.test(to)) return json({ error: "bad_to" }, 400);
       const m = hookMail(b, app);
       if (!m) return json({ error: "kind" }, 400);

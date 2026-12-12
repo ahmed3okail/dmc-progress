@@ -1,0 +1,58 @@
+-- run after db/45 (follows test44)
+create table r45(n serial, k text, v text);
+grant all on r45 to authenticated, anon; grant all on r45_n_seq to authenticated, anon;
+delete from mails;
+-- acme admin opens a ticket with a screenshot in its own folder -> new_ticket + ticket_ack
+select as_user('00000000-0000-0000-0000-0000000000b1'); set role authenticated;
+select set_config('t.co', app_company()::text, false);
+select company_ticket_open('Photos do not load', 'see screenshot', 'normal', current_setting('t.co')||'/shot_abc123.png');
+do $$ begin perform company_ticket_open('Another', 'x', 'normal', '00000000-0000-0000-0000-000000000099/shot_abc123.png'); insert into r45(k,v) values('foreign folder att','ALLOWED-BAD'); exception when others then insert into r45(k,v) values('foreign folder att','blocked: '||sqlerrm); end $$;
+do $$ begin perform company_ticket_open('Another', 'x', 'normal', current_setting('t.co')||'/../x.png'); insert into r45(k,v) values('path trick att','ALLOWED-BAD'); exception when others then insert into r45(k,v) values('path trick att','blocked: '||sqlerrm); end $$;
+select company_ticket_reply((company_tickets()->0->>'id')::bigint, null, current_setting('t.co')||'/second_9876.jpg');
+insert into r45(k,v) values ('ticket att', (select string_agg(coalesce(m->>'att','-'), ' | ') from jsonb_array_elements(company_tickets()->0->'msgs') m));
+insert into r45(k,v) values ('announcements (none yet)', active_announcements()::text);
+do $$ begin perform platform_todo(); insert into r45(k,v) values('company admin todo','ALLOWED-BAD'); exception when others then insert into r45(k,v) values('company admin todo','blocked: '||sqlerrm); end $$;
+do $$ begin perform platform_templates(); insert into r45(k,v) values('company admin templates','ALLOWED-BAD'); exception when others then insert into r45(k,v) values('company admin templates','blocked: '||sqlerrm); end $$;
+do $$ begin perform * from announcements; insert into r45(k,v) values('direct announcements','ALLOWED-BAD'); exception when others then insert into r45(k,v) values('direct announcements','blocked: '||sqlerrm); end $$;
+reset role;
+insert into r45(k,v) values ('mails after ticket', (select string_agg(body->>'kind'||'→'||coalesce(body->>'to','admin'), ', ' order by n) from mails));
+-- platform owner
+select as_user2('00000000-0000-0000-0000-0000000000f1','aal2'); set role authenticated;
+insert into r45(k,v) values ('todo kinds', (select string_agg(distinct x->>'k', ',') from jsonb_array_elements(platform_todo()) x));
+insert into r45(k,v) values ('health in usage', (select string_agg((x->>'code')||'='||(x->'health'->>'h'), ',' order by x->>'code') from jsonb_array_elements(platform_dashboard()->'usage') x));
+insert into r45(k,v) values ('templates seeded', (select jsonb_array_length(platform_templates())::text));
+select platform_template_save(null, 'My reply', 'Hello there');
+select platform_template_used((select (x->>'id')::bigint from jsonb_array_elements(platform_templates()) x where x->>'title'='My reply'));
+insert into r45(k,v) values ('template first by uses', (select platform_templates()->0->>'title'));
+do $$ begin perform platform_template_save(null, '', 'x'); insert into r45(k,v) values('empty template','ALLOWED-BAD'); exception when others then insert into r45(k,v) values('empty template','blocked: '||sqlerrm); end $$;
+select platform_announce_save(null, 'New: Excel team upload', 'Add your whole team from one Excel file.', 'new', 'all', 7, true);
+select platform_announce_save(null, 'Admins only note', null, 'info', 'admins', null, true);
+select platform_announce_save(null, 'Old one', null, 'info', 'all', null, false);
+insert into r45(k,v) values ('platform sees announcements', (select jsonb_array_length(platform_announcements())::text));
+insert into r45(k,v) values ('platform own banner', active_announcements()::text);
+reset role;
+select as_user2('00000000-0000-0000-0000-0000000000f1','aal1'); set role authenticated;
+do $$ begin perform platform_todo(); insert into r45(k,v) values('platform aal1 todo','ALLOWED-BAD'); exception when others then insert into r45(k,v) values('platform aal1 todo','blocked: '||sqlerrm); end $$;
+reset role;
+select as_user('00000000-0000-0000-0000-0000000000b1'); set role authenticated;
+insert into r45(k,v) values ('acme admin banners', (select string_agg(x->>'title', ' | ') from jsonb_array_elements(active_announcements()) x));
+reset role;
+select as_user('00000000-0000-0000-0000-0000000000b2'); set role authenticated;
+insert into r45(k,v) values ('acme engineer no access banners', (select coalesce(string_agg(x->>'title', ' | '),'(none)') from jsonb_array_elements(active_announcements()) x));
+reset role;
+update profiles set discipline='CIV' where id='00000000-0000-0000-0000-0000000000b2';
+select as_user('00000000-0000-0000-0000-0000000000b2'); set role authenticated;
+insert into r45(k,v) values ('acme engineer with access banners', (select coalesce(string_agg(x->>'title', ' | '),'(none)') from jsonb_array_elements(active_announcements()) x));
+reset role;
+update profiles set discipline=null where id='00000000-0000-0000-0000-0000000000b2';
+-- daily job: make acme an old trial company with no schedule -> nudge once + digest
+update companies set created_at = now() - interval '4 days', nudged_at = null where code = 'acme';
+update subscriptions set status = 'trial', ends_at = current_date + 2 where company_id = (select id from companies where code='acme');
+delete from activities where company_id = (select id from companies where code='acme');
+delete from mails;
+insert into r45(k,v) values ('daily run 1 nudges', send_daily_ops()::text);
+insert into r45(k,v) values ('daily run 2 nudges', send_daily_ops()::text);
+insert into r45(k,v) values ('daily mails', (select string_agg(body->>'kind'||'→'||coalesce(body->>'to','admin'), ', ' order by n) from mails));
+insert into r45(k,v) values ('digest items', (select string_agg(distinct x->>'k', ',') from mails m, jsonb_array_elements(m.body->'items') x where m.body->>'kind'='daily_digest'));
+insert into r45(k,v) values ('cron', (select string_agg(jobname||' '||schedule, ', ') from cron.job where jobname like 'injaz-daily%'));
+select k, v from r45 order by n;
